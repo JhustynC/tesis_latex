@@ -30,7 +30,7 @@ El diseño se documenta mediante elementos adaptados de ISO/IEC/IEEE 42010:2022 
 
 \section{Contexto y límites}
 
-ReqLab es una aplicación web local de un solo usuario. Recibe archivos PDF, DOCX, TXT o Markdown y texto pegado; conserva los originales; extrae y segmenta su contenido; conduce una definición interactiva; genera artefactos; y permite revisarlos y exportarlos. DeepSeek se utiliza para definición, generación y propuestas de revisión. Los embeddings, TF--IDF, RRF, persistencia y controles deterministas se ejecutan localmente. El reranking puede realizarse localmente o, de manera opcional, mediante Jev a través de OpenRouter; la validación semántica con Jev constituye otro servicio opcional e independiente.
+ReqLab es una aplicación web local de un solo usuario. El límite del sistema separa la gestión de fuentes, la recuperación híbrida, la persistencia y los controles locales de las llamadas a DeepSeek para definición, generación y revisión. El reordenamiento admite una alternativa local y otra externa, Jev vía OpenRouter. La validación semántica con Jev es opcional e independiente del reordenamiento.
 
 Quedan fuera del límite actual: OCR, transcripción automática de audio, autenticación, edición colaborativa multiusuario, aprobación automática de requisitos, resolución autónoma de conflictos, entrenamiento de modelos y comparación exhaustiva de arquitecturas o LLM. DeepSeek es el proveedor generativo validado. Jev se incorpora solo como opción experimental para reranking y validación semántica en modo observacional; no reemplaza los controles deterministas ni el juicio experto.
 
@@ -94,7 +94,7 @@ Las flechas naranjas representan el contexto acumulado que el orquestador entreg
   \bottomrule
 \end{longtable}
 
-El recuperador y el servicio de extracción son herramientas compartidas, no agentes generativos adicionales. La confirmación del perfil habilita la generación; el agente no recibe el perfil completo como argumento independiente. Las respuestas confirmadas se indexan como fragmentos \codigo{USR-DEF-*} y pueden entrar al contexto cuando son recuperadas. Esta delimitación evita inflar artificialmente el número de agentes y permite asociar cada intervención del LLM con un rol observable.
+La extracción y la recuperación son servicios compartidos, no agentes generadores adicionales. La confirmación del perfil habilita la generación; no entrega el perfil completo a cada agente. Una aclaración humana puede entrar en su contexto si el recuperador selecciona el fragmento \codigo{USR-DEF-*} correspondiente.
 
 \begin{table}[H]
   \centering
@@ -183,7 +183,7 @@ La persistencia se distribuye de acuerdo con la naturaleza de la información:
   \item el sistema de archivos conserva documentos originales y caché local de modelos; las exportaciones se construyen para descarga y no constituyen otro almacén del servidor.
 \end{itemize}
 
-Esta combinación no introduce lógica de dominio. SQLite proporciona integridad transaccional e historial; ChromaDB permite recuperación vectorial; y los originales permanecen disponibles para vista previa y auditoría.
+Esta separación permite consultar el historial transaccional, buscar por similitud y volver al original sin tratar el índice vectorial como fuente documental.
 
 \section{Decisiones arquitectónicas}
 
@@ -226,9 +226,9 @@ Como decisiones complementarias, la validación semántica con Jev se mantiene e
     Interfaz y API & \codigo{frontend/src/app} y \codigo{api/routers}. & Compilación Angular y pruebas de flujo HTTP. \\
     Extracción & \codigo{documents.py}. & Formatos, fuente libre y segmentación por tipo. \\
     Definición & \codigo{agents.py} y \codigo{services.py}. & Cobertura del corpus, preguntas dinámicas y confirmación. \\
-    Recuperación híbrida & \codigo{retrieval.py}, \codigo{vector_store.py} y \codigo{jev\_reranker.py}. & Prefijos, fusión, top--k, reranker local/Jev e indexación incremental. \\
+    Recuperación híbrida & \codigo{retrieval.py}, \codigo{vector_store.py} y \codigo{jev_reranker.py}. & Prefijos, fusión, top--k, reranker local/Jev e indexación incremental. \\
     Generación especializada & Contratos de \codigo{agents.py}. & RF/RNF/HU, citas, relaciones y esquemas tipados. \\
-    Control y revisión & \codigo{validation.py}, \codigo{semantic\_validation.py} y \codigo{RevisionAgent}. & Incidencias, piloto semántico, propuesta, aceptación y versión. \\
+    Control y revisión & \codigo{validation.py}, \codigo{semantic_validation.py} y \codigo{RevisionAgent}. & Incidencias, piloto semántico, propuesta, aceptación y versión. \\
     Persistencia y exportación & \codigo{storage.py} y \codigo{exporters.py}. & Integridad, configuración de corrida y archivos JSON/DOCX. \\
     \bottomrule
   \end{tabularx}
@@ -236,6 +236,6 @@ Como decisiones complementarias, la validación semántica con Jev se mantiene e
 
 \section{Verificación del objetivo específico 1}
 
-El objetivo se verifica mediante una lista de comprobación que confirme interesados, propósito y límites; capas y componentes; agentes y responsabilidades; secuencia e interacción; contratos y flujos de información; persistencia; trazabilidad entre vistas; decisiones y consecuencias; y correspondencia con código y pruebas.
+La lista de comprobación contrasta las vistas entre sí y con la implementación: para cada responsabilidad se busca el componente que la asume, la información que intercambia y la evidencia que permite verificar esa correspondencia.
 
-El criterio del proyecto exige que todos los elementos aplicables estén documentados y que no existan contradicciones sin justificar entre las vistas. ISO/IEC/IEEE 42010 no impone un porcentaje universal. La Tabla~\ref{tab:verificacion-oe1} presenta el resultado y la evidencia de la revisión técnica; la comprobación académica de esa matriz permanece pendiente. La tutora puede asumirla; no se exige incorporar otro grupo de expertos ni repetir el experimento de calidad de artefactos del OE4.
+El criterio del proyecto exige documentar todos los elementos aplicables y justificar cualquier discrepancia entre vistas; no es un porcentaje impuesto por ISO/IEC/IEEE 42010. La Tabla~\ref{tab:verificacion-oe1} presenta las evidencias y el resultado de la revisión técnica. La comprobación académica de la matriz permanece pendiente y es distinta de la evaluación de artefactos del OE4.

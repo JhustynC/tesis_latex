@@ -16,35 +16,35 @@ La transformación no es una paráfrasis mecánica. Puede requerir separar una d
 
 Los RF describen servicios, comportamientos o respuestas que el sistema debe proporcionar. Los RNF expresan cualidades, restricciones o condiciones bajo las cuales se prestan esas funciones. La clasificación depende del significado y del alcance, no únicamente de palabras clave.
 
-En ReqLab, ambos tipos incluyen identificador, título, enunciado, prioridad, procedencia de la prioridad, estado, fragmentos fuente, criterio de verificación y relaciones con otros artefactos. En el RNF se registran además categoría de calidad, métrica, unidad, umbral y método de verificación cuando la evidencia los proporciona. La ausencia de estos datos se conserva como decisión pendiente; el sistema no inventa valores para completar la plantilla.
+Un RF es verificable cuando puede observarse si el sistema responde como se especificó. Para un RNF de rendimiento, por ejemplo, decir «debe ser rápido» no determina qué medir ni qué resultado aceptar. Si la fuente no establece un umbral, este queda pendiente de aclaración.
 
 La redacción de RF adopta los patrones de \emph{Easy Approach to Requirements Syntax} (EARS), cuya forma general combina precondición y desencadenante opcionales con la respuesta que el sistema deberá proporcionar \cite{mavin2009}. Se contemplan los patrones ubicuo, basado en evento, basado en estado, comportamiento no deseado, característica opcional y complejo. EARS se emplea como técnica de redacción controlada y no como metodología completa ni garantía de corrección semántica. En RNF se aplica únicamente cuando existe una respuesta condicionada; las historias de usuario conservan su estructura propia.
 
-La prioridad puede tomar los valores alta, media, baja o no definida. Solo se asigna una de las tres primeras cuando la fuente la establece o cuando el usuario la decide explícitamente; en caso contrario permanece como \emph{No definida}. Esta regla evita presentar una inferencia del modelo como decisión de los interesados. Las alertas automáticas apoyan la revisión, pero la decisión final corresponde al analista.
+La prioridad expresa una decisión de los interesados. Cuando ni la fuente ni el usuario la establecen, se registra como \emph{No definida}; la importancia que el modelo atribuya al enunciado no sustituye esa decisión.
 
 \subsection{Historias de usuario}
 
 Una historia de usuario representa una necesidad desde la perspectiva de un rol y suele adoptar la estructura ``Como [rol], quiero [objetivo], para [beneficio]''. Su calidad no depende únicamente de respetar la plantilla: debe evitar ambigüedad, conservar una finalidad respaldada y disponer de criterios de aceptación observables \cite{lucassen2016}.
 
-El prototipo comprueba su forma mínima y la existencia de criterios de aceptación. La corrección contextual y la utilidad de la historia se determinan posteriormente mediante revisión humana y juicio experto. La estructura común, los campos obligatorios y los campos específicos de RF, RNF y HU se detallan en la Tabla~\ref{tab:contratos-arquitectura}; son contratos del prototipo fundamentados en los conceptos anteriores, no una plantilla universal impuesta por una norma.
+Verificar la estructura de una historia no basta para determinar si el beneficio tiene sentido para el actor. Esa segunda comprobación requiere contrastarla con la evidencia. La Tabla~\ref{tab:contratos-arquitectura} distingue los campos de RF, RNF y HU adoptados por el prototipo; no constituyen una plantilla normativa universal.
 
 \section{Fuentes textuales heterogéneas}
 
 Una fuente textual es una unidad documental con identidad y procedencia. La heterogeneidad se manifiesta en el tipo de archivo, género, propósito, autor, canal, temporalidad, vocabulario, estructura y grado de formalidad. El corpus puede contener correos copiados, entrevistas transcritas, conversaciones, notas, políticas y documentos narrativos sin una plantilla de requisitos.
 
-ReqLab admite PDF con texto seleccionable, DOCX, TXT y Markdown, además de texto pegado directamente en la interfaz. La extracción transforma el contenedor a texto; no presupone que el contenido ya esté clasificado como RF, RNF o HU. El OCR de imágenes y la transcripción automática de audio quedan fuera del alcance, por lo que un PDF escaneado o una grabación deben convertirse previamente en texto.
+El formato del archivo y la estructura de su contenido son propiedades distintas: un documento de texto puede contener tanto una política formal como una conversación sin encabezados. La extracción no presupone que alguien haya clasificado los requisitos de antemano.
 
 \subsection{Fragmento y segmentación}
 
-Un fragmento es la unidad mínima recuperable y citable. Cada fragmento conserva un identificador estable dentro del proyecto, el identificador de su fuente, un encabezado derivado, el texto y su posición. Los identificadores son generados por el sistema, por lo que el usuario no debe incorporarlos en sus documentos.
+El fragmento es la unidad que se recupera y se cita. Su identificador permite volver al pasaje y distinguirlo de otros fragmentos de la misma fuente.
 
-La segmentación busca equilibrar dos propiedades: unidades suficientemente pequeñas para una recuperación precisa y suficientemente completas para conservar sentido local. El procedimiento considera el tipo de fuente. Puede agrupar encabezados de correo, turnos de entrevista o conversación, secciones Markdown y párrafos; cuando una unidad excede el tamaño configurado aplica una ventana con solapamiento. El resultado permanece vinculado al documento original y puede visualizarse desde la interfaz.
+Una unidad demasiado breve puede separar una condición de la acción a la que se refiere; una demasiado extensa incorpora material ajeno a la consulta. Cuando es necesario dividir una unidad, el solapamiento conserva parte del texto en dos ventanas consecutivas para mantener el contexto en el límite.
 
 \section{Definición interactiva del proyecto}
 
-Las fuentes iniciales rara vez contienen todas las decisiones necesarias. La definición interactiva es una etapa de elicitación asistida en la cual el sistema recorre el corpus completo, construye una interpretación provisional e identifica información ausente, ambigua o contradictoria. A partir de ese análisis formula únicamente preguntas relevantes para el proyecto, en lugar de exigir un cuestionario fijo.
+La definición interactiva aborda una dificultad de la elicitación: una omisión documental no autoriza al analista a inventar una decisión. La interpretación del corpus es provisional hasta que el usuario puede corregirla y aclarar los puntos relevantes.
 
-El perfil provisional organiza dimensiones como problema, interesados, alcance, procesos, datos, reglas, restricciones y atributos de calidad. El usuario puede confirmar o corregir la interpretación y responder las decisiones pendientes. Las respuestas confirmadas se convierten en fragmentos identificados como \codigo{USR-DEF-*}. Esto permite utilizarlas como evidencia explícita sin confundirlas con los documentos originales. La definición no aprueba requisitos: reduce incertidumbre antes de generarlos y conserva la decisión humana.
+Hay dos procedencias distintas: lo que consta en las fuentes originales y lo que el usuario establece después, al aclarar el problema, los actores o el alcance. Conservar esa distinción permite justificar un requisito sin atribuir a una entrevista una decisión tomada posteriormente. Confirmar la definición no equivale a aprobar los requisitos.
 
 \section{Recuperación de información y RAG}
 
@@ -63,7 +63,7 @@ donde \(N\) es el número de fragmentos y \(\mathrm{df}(t)\) indica en cuántos 
 
 \subsection{Recuperación semántica e índice vectorial}
 
-La recuperación semántica representa consultas y fragmentos mediante \emph{embeddings}. Sentence-BERT propone representaciones de oraciones que pueden compararse mediante similitud coseno y utilizarse para búsqueda semántica \cite{reimers2019}. En el prototipo, los vectores se calculan localmente y se almacenan en un índice aislado por proyecto. La indexación es incremental: agregar o eliminar una fuente actualiza únicamente sus fragmentos. El nombre de la colección incorpora la configuración del modelo y sus prefijos para evitar mezclar vectores incompatibles.
+La recuperación semántica representa consultas y fragmentos mediante vectores (\emph{embeddings}); así, dos pasajes pueden resultar próximos aunque no compartan las mismas palabras. Sentence-BERT ilustra cómo comparar representaciones de oraciones mediante similitud coseno para realizar búsquedas semánticas \cite{reimers2019}.
 
 \subsection{Fusión híbrida y reranking}
 
@@ -75,21 +75,21 @@ La búsqueda léxica favorece coincidencias terminológicas, mientras que la sem
   w_s\frac{1}{c+r_s(d)},
 \end{equation}
 
-donde \(r_l\) y \(r_s\) son sus posiciones en las listas léxica y semántica, \(w_l\) y \(w_s\) son pesos configurables y \(c\) amortigua las diferencias entre posiciones altas. Después de la fusión puede activarse un \emph{cross-encoder} para reordenar el conjunto candidato según la pareja consulta--fragmento. El reranking es opcional y su beneficio no se presupone; la configuración utilizada debe quedar registrada en cada ejecución.
+En la variante ponderada de ReqLab, \(r_l\) y \(r_s\) son las posiciones del fragmento en las listas léxica y semántica; solo contribuyen las listas en las que aparece. Los pesos \(w_l\) y \(w_s\) regulan su aporte y \(c\) amortigua las diferencias entre posiciones. La fusión reúne candidatos; el reordenamiento opcional (\emph{reranking}) vuelve a valorar cada pareja consulta--fragmento antes de seleccionar la evidencia.
 
 \section{Modelos de lenguaje y generación estructurada}
 
-Un LLM produce texto condicionado por instrucciones y contexto. En la arquitectura, el modelo interviene en tres tareas semánticas: interpretar el corpus y proponer aclaraciones, generar RF/RNF/HU, y preparar propuestas de revisión solicitadas por el usuario. La extracción, persistencia, cálculo de recuperación, comprobación de identificadores, detección heurística de duplicados y exportación se mantienen como operaciones deterministas.
+Un modelo de lenguaje produce texto condicionado por instrucciones y contexto. Interpretar una entrevista o proponer un requisito exige trabajar con su significado; comprobar que un identificador citado existe, en cambio, admite una regla determinista.
 
-La salida del LLM se restringe mediante esquemas tipados. Los datos recibidos se validan antes de incorporarse al proyecto y, cuando incumplen el contrato, se realiza un número limitado de reintentos guiados por el error. Estas medidas reducen fallos de forma, pero no garantizan corrección semántica; por ello se conserva evidencia y revisión humana.
+Un esquema tipado permite rechazar una respuesta mal formada, pero no demuestra que un requisito bien formado esté respaldado por el corpus. Esa distinción fundamenta el uso conjunto de validación automática y revisión humana.
 
-La cantidad solicitada al modelo también requiere control. Un valor fijo puede inducir omisiones en corpus extensos o favorecer fragmentación y relleno en corpus pequeños; en cambio, una salida sin tope puede exceder la ventana de respuesta y producir estructuras incompletas. Por ello se distingue entre \emph{cantidad real de requisitos}, que no puede deducirse mecánicamente del número de fragmentos, y \emph{presupuesto de generación}, entendido como el máximo operativo de elementos que el agente puede proponer en una ejecución. El presupuesto no es una cuota: el agente debe producir menos artefactos cuando la evidencia no sustente más. La completitud continúa siendo una propiedad semántica evaluada por expertos.
+El presupuesto de generación es un máximo operativo, no una cuota ni una estimación del número real de requisitos. Producir menos artefactos que el máximo no prueba una omisión; para juzgar la completitud hay que contrastar la salida con las necesidades documentadas.
 
 \section{Agentes y arquitectura multiagente}
 
-Un agente es un componente con responsabilidad delimitada, contrato de entrada y salida, instrucciones y herramientas. En esta tesis el término no implica autonomía general, negociación libre ni planificación emergente. ReqLab emplea agentes lógicos especializados coordinados de forma centralizada y secuencial: definición, generación de RF, generación de RNF, generación de HU, trazabilidad y consistencia, y revisión.
+En esta tesis, un agente es un componente con una responsabilidad delimitada, entradas, salidas e instrucciones o reglas propias. La especialización no presupone negociación libre ni planificación autónoma.
 
-La especialización se concreta en consultas de recuperación, instrucciones y esquemas propios. Los agentes generadores se ejecutan en el orden RF--RNF--HU; cada agente puede recibir los artefactos previamente generados como contexto para favorecer coherencia. Estos artefactos no se convierten en evidencia documental. La arquitectura tampoco depende de una biblioteca multiagente: el carácter multiagente surge de la separación explícita de roles, contratos y ejecuciones observables dentro de un orquestador.
+La coordinación es centralizada: permite que un agente use el trabajo anterior como contexto sin confundir un artefacto generado con una fuente documental. Lo que distingue a los agentes son sus roles, contratos e intervenciones observables, no la biblioteca utilizada para programarlos.
 
 \section{Trazabilidad, relaciones y procedencia}
 
@@ -121,4 +121,4 @@ El modelo conceptual actualizado se resume en la cadena:
   \rightarrow \text{revisión y evaluación}. \nonumber
 \end{align}
 
-El proyecto delimita el contexto; la ingesta genera unidades citables; la definición incorpora decisiones humanas; la recuperación selecciona evidencia; los agentes producen artefactos especializados; los controles registran incidencias; y el usuario revisa y exporta. Este modelo vincula el marco teórico con la arquitectura, el proceso y las variables metodológicas.
+La distinción central del modelo es la que existe entre una fuente, el artefacto derivado y el enlace que permite contrastarlos. La arquitectura asigna responsables a esas operaciones y el Capítulo~\ref{cap:proceso} especifica cuándo se ejecutan.

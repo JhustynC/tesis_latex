@@ -4,7 +4,7 @@
 
 \section{Propósito y alcance}
 
-Este capítulo define cómo ReqLab transforma fuentes textuales no estructuradas en RF, RNF e historias de usuario. Especifica entradas, operaciones, salidas, controles y medidas para las seis etapas nombradas en el objetivo específico 2: segmentación, recuperación contextual, generación, trazabilidad, validación y verificación de consistencia. La ingesta y definición preparan la entrada; la revisión y exportación controlan la salida. Por tanto, estas actividades amplían la operación del prototipo sin modificar el objetivo aprobado.
+Este capítulo especifica las entradas, operaciones, salidas y controles de las seis etapas del OE2: segmentación, recuperación contextual, generación, trazabilidad, validación y verificación de consistencia. La ingesta precede a la segmentación; la definición se realiza sobre los fragmentos ya indexados y debe confirmarse antes de generar. La revisión y la exportación cierran el recorrido.
 
 La estructura se apoya en ISO/IEC/IEEE 29148:2018 para la especificación, trazabilidad y verificación de requisitos \cite{iso29148}, y en ISO/IEC/IEEE 15939:2017 para definir medidas \cite{iso15939}. La adaptación no constituye certificación.
 
@@ -43,7 +43,7 @@ El usuario revisa el perfil y responde las aclaraciones obligatorias. Al confirm
 
 Si el usuario no puede resolver una contradicción relevante, debe obtener una aclaración del interesado o acordar y registrar que el comportamiento afectado queda fuera del alcance de esta versión; no debe elegir una alternativa arbitrariamente. Si ninguna opción es posible, se pospone la confirmación. Esta es una regla del procedimiento humano: el backend bloquea respuestas obligatorias vacías, pero no determina semánticamente si una respuesta como ``no sé'' resuelve el conflicto y almacena las respuestas confirmadas como decisiones. Por ello, la confirmación exige comprobar su suficiencia antes de generar. Las incertidumbres detectadas después se conservan como observaciones o artefactos que requieren aclaración, sin aprobación automática.
 
-La salida de este control es una interpretación confirmada que se entrega a los agentes de generación. Si cambian las fuentes, debe repetirse la definición. Esta regla evita utilizar respuestas pertenecientes a una versión anterior del corpus.
+La confirmación habilita la generación para esa versión del corpus. Los agentes pueden recuperar las aclaraciones indexadas, pero no reciben el perfil completo como una entrada adicional. Si cambian las fuentes, la definición debe confirmarse de nuevo.
 
 \section{Etapas del objetivo específico 2}
 
@@ -55,7 +55,7 @@ La salida de este control es una interpretación confirmada que se entrega a los
 
 \textbf{Operación.} El segmentador identifica unidades naturales según el tipo: encabezados de correo, turnos de entrevista o conversación, secciones Markdown o párrafos. Las unidades extensas se dividen por tamaño con solapamiento.
 
-\textbf{Parámetros iniciales.} Tamaño máximo de 1,200 caracteres y solapamiento de 180. Son valores configurables que se congelarán antes del experimento.
+\textbf{Parámetros de segmentación.} Ventanas de hasta 1\,200 caracteres, con un solapamiento de 180 cuando se divide una unidad extensa.
 
 \textbf{Salida.} Fragmentos con ID generado, fuente, encabezado, posición y texto.
 
@@ -69,7 +69,7 @@ La salida de este control es una interpretación confirmada que se entrega a los
 
 \textbf{Operación.} Se ejecutan recuperación TF--IDF y búsqueda semántica mediante embeddings. Las posiciones se combinan con RRF usando pesos configurables; un \emph{cross-encoder} local o Jev puede reordenar los candidatos cuando se habilita esa opción.
 
-\textbf{Parámetros candidatos después de la calibración técnica.} \(w_l=0.45\), \(w_s=0.55\), \(top\_k=12\), embeddings \codigo{intfloat/multilingual-e5-base} y reranker desactivado por defecto. E5 Base se seleccionó por su orientación a recuperación multilingüe y una longitud de entrada compatible con los fragmentos del proyecto. Si se habilita una segunda etapa de ordenamiento, el usuario puede seleccionar el modelo local \codigo{cross-encoder/mmarco-mMiniLMv2-L12-H384-v1} o Jev mediante OpenRouter. La configuración finalmente elegida se congelará y almacenará en la ejecución experimental; no se atribuirá beneficio al reranker sin evaluarlo.
+\textbf{Parámetros de recuperación.} La configuración de referencia combina \(w_l=0.45\), \(w_s=0.55\), hasta 12 fragmentos y embeddings \codigo{intfloat/multilingual-e5-base}. El reordenamiento está desactivado por defecto; puede habilitarse con el modelo local \codigo{cross-encoder/mmarco-mMiniLMv2-L12-H384-v1} o con Jev vía OpenRouter. En la generación de T1 se utilizó Jev. Esta ejecución no permite atribuirle por separado un efecto sobre la calidad.
 
 \textbf{Salida.} Lista ordenada de IDs, puntuaciones o posiciones y texto suministrado al agente.
 
@@ -83,11 +83,11 @@ La salida de este control es una interpretación confirmada que se entrega a los
 
 \textbf{Operación.} El orquestador invoca agentes especializados en el orden RF--RNF--HU. Cada agente dispone de una tarea y consulta propia. Los artefactos ya generados se utilizan como contexto de coherencia, pero nunca como citas documentales.
 
-\textbf{Configuración inicial.} Proveedor DeepSeek, modelo DeepSeek-V4.1-Flash mediante el identificador de API \codigo{deepseek-flash}, modo de razonamiento desactivado explícitamente, temperatura 0.1, límite de salida de 12\,000 tokens y hasta tres intentos de validación. Esta configuración busca una salida JSON controlada y reproducible; además, cada ejecución registra el modelo servido, la huella del sistema y el consumo de tokens cuando la API proporciona esos datos. Antes de iniciar, el sistema calcula con \codigo{evidence-budget-v1} un intervalo independiente para RF, RNF y HU según las unidades de evidencia y los indicios generales de cada tipo. La interfaz precarga el valor sugerido y permite al usuario seleccionar un máximo dentro del intervalo. El valor se expresa como ``hasta \(n\)'': no obliga a completar una cuota y el agente debe devolver menos artefactos si carece de sustento.
+\textbf{Configuración.} La generación solicita a DeepSeek el modelo \codigo{deepseek-flash}, con razonamiento desactivado, temperatura 0.1, un máximo de 12\,000 tokens de salida y hasta tres intentos de validación. Antes de generar, \codigo{evidence-budget-v1} recomienda un máximo por tipo a partir de los fragmentos y sus indicios. El usuario puede ajustarlo: «hasta \(n\)» no obliga a producir \(n\) artefactos.
 
 \textbf{Salida.} Objetos tipados con identificador, tipo, título, enunciado, prioridad y su procedencia, estado, citas, relaciones y campos de verificación. Los RF declaran el patrón EARS y criterios de verificación; los RNF añaden categoría de calidad, métrica, unidad, umbral y método de verificación cuando constan en la evidencia; las HU conservan el patrón rol--objetivo--beneficio y criterios de aceptación.
 
-\textbf{Control.} La respuesta debe satisfacer el esquema Pydantic y citar únicamente fragmentos permitidos. Una prioridad sin procedencia explícita se normaliza como \emph{No definida}; no se completa con un valor medio por defecto. El \emph{prompt} enumera los identificadores de evidencia y relación admitidos mediante ejemplos construidos con datos reales de la recuperación, no con marcadores descriptivos. Si la respuesta supera el presupuesto, el exceso se descarta de forma determinista y el evento queda registrado, sin consumir reintentos para corregir solamente la cantidad. El método, sus entradas, la recomendación y la selección quedan almacenados. Al completar RF, RNF o HU se guarda un punto de control con artefactos, recuperación y telemetría. Si la corrida se interrumpe, la reanudación conserva los tipos completados y continúa desde el primer agente pendiente usando los límites y la configuración originales. Agotados los intentos por JSON inválido o incumplimiento del contrato, la etapa falla de forma explícita y conserva el motivo específico del último rechazo.
+\textbf{Control.} La respuesta debe satisfacer el esquema y citar únicamente fragmentos permitidos. Una prioridad sin procedencia queda como \emph{No definida}. Si el número de artefactos supera el máximo elegido, se descarta el exceso y se registra el evento. Al completar cada tipo se guardan artefactos, recuperación y telemetría. Si el proceso se interrumpe, se reanuda desde el primer tipo pendiente con los límites y la configuración originales. Si se agotan los intentos de validación, se conserva el motivo del último rechazo.
 
 \subsection{Etapa 4: construcción de trazabilidad}
 
@@ -131,13 +131,13 @@ La salida de este control es una interpretación confirmada que se entrega a los
 
 \section{Control posterior: revisión y exportación}
 
-El usuario puede editar manualmente un artefacto, cambiar su clasificación o describir qué desea mejorar. En el segundo caso, el agente de revisión recupera evidencia y crea una propuesta separada. La versión vigente solo cambia si el usuario acepta; el rechazo también queda registrado. Las observaciones automáticas enlazan los elementos afectados con estas acciones, pero nunca realizan correcciones autónomas. Cada modificación genera una versión y actualiza la validación. Una reclasificación asigna un identificador coherente con el nuevo tipo y actualiza de forma versionada las relaciones que utilizaban el identificador anterior.
+El usuario puede editar o reclasificar un artefacto, o solicitar una propuesta sustentada. En este último caso, la versión vigente solo cambia al aceptar la propuesta. Una reclasificación actualiza el identificador y las relaciones afectadas; los cambios se versionan y se vuelven a validar. Las observaciones señalan qué revisar, pero no corrigen el contenido por sí solas.
 
-La interfaz ofrece aprobación masiva con confirmación explícita y un gestor de prioridades que permite modificar varios artefactos o aplicar un mismo valor a todos. Cada cambio conserva la procedencia de decisión humana y no elimina la posibilidad de ajustar la prioridad desde la edición individual. Estas operaciones reducen trabajo repetitivo, pero la responsabilidad de revisar los artefactos permanece en el usuario.
+La aprobación conjunta requiere confirmación. Cambiar una prioridad, de forma individual o masiva, registra una decisión humana; aprobar no equivale a resolver las observaciones.
 
 De manera opcional, Jev puede ejecutar una validación semántica separada sobre el respaldo de las citas. Opera exclusivamente en modo \emph{shadow}: clasifica el respaldo y conserva su auditoría, pero no edita, aprueba, rechaza ni reclasifica artefactos. Una modificación posterior del artefacto o de su evidencia marca el informe como obsoleto. Este piloto no sustituye la validación determinista ni el juicio experto del experimento.
 
-La exportación produce JSON para análisis y DOCX para lectura o entrega. En el DOCX, cada RF, RNF y HU se presenta como una tabla de dos columnas adaptada a su tipo; los criterios se muestran como listas dentro de las celdas y los datos no sustentados permanecen explícitamente pendientes. El documento incluye además una matriz tabular artefacto--fragmento con fuente y extracto de evidencia. Ambos formatos conservan procedencia, relaciones y versión; el reporte técnico incorpora la configuración de la ejecución cuando está disponible.
+La exportación produce JSON para análisis y DOCX para lectura. El DOCX presenta cada artefacto en una ficha tabular propia de su tipo y permite contrastar sus citas mediante una matriz con la fuente y el extracto correspondiente. Los datos sin sustento quedan pendientes.
 
 \section{Tratamiento de incidencias}
 

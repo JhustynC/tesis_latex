@@ -23,7 +23,7 @@ Las preguntas organizan el análisis y permiten vincular medidas con los objetiv
 
 El caso definitivo, SIGSAT, representa la información disponible para proponer un sistema de gestión de solicitudes de asistencia técnica y órdenes de trabajo de la organización ficticia ServiTec Mantenimiento. Reproduce materiales que podrían recibirse al iniciar un proyecto real: correos, procedimientos, entrevistas transcritas, conversaciones informales, catálogos, acuerdos de servicio, reportes, minutas, notas técnicas, registros heredados y resultados de un piloto. Las fuentes sintéticas no contienen RF, RNF ni HU preclasificados ni datos personales reales.
 
-La versión congelada \codigo{SIGSAT-1.0} contiene 16 fuentes: 8 TXT, 3 Markdown, 3 DOCX y 2 PDF. Con \codigo{chunk\_size=1200} y \codigo{overlap=180} se extrajeron 112\,606 caracteres, 16\,819 palabras y 135 fragmentos. Quince fuentes son sintéticas y una corresponde a la Resolución SPDP-SPD-2025-0006-R, documento público de la Superintendencia de Protección de Datos Personales del Ecuador \cite{spdp2025}. La resolución se conserva completa para mantener su autenticidad, pero una guía de control delimita las secciones pertinentes; su inclusión no implica que toda cláusula deba convertirse automáticamente en requisito.
+La versión congelada \codigo{SIGSAT-1.0} contiene 16 fuentes: 8 TXT, 3 Markdown, 3 DOCX y 2 PDF. Con \codigo{chunk_size=1200} y \codigo{overlap=180} se extrajeron 112\,606 caracteres, 16\,819 palabras y 135 fragmentos. Quince fuentes son sintéticas y una corresponde a la Resolución SPDP-SPD-2025-0006-R, documento público de la Superintendencia de Protección de Datos Personales del Ecuador \cite{spdp2025}. La resolución se conserva completa para mantener su autenticidad, pero una guía de control delimita las secciones pertinentes; su inclusión no implica que toda cláusula deba convertirse automáticamente en requisito.
 
 El corpus cubre recepción, clasificación, prioridad, acuerdos de servicio, asignación, agenda, trabajo móvil, evidencias, materiales, proveedores, seguimiento, cierre, reapertura, notificaciones, reportes, auditoría y protección de datos. Incluye deliberadamente repeticiones, diferencias terminológicas, propuestas no aprobadas, información distribuida, contradicciones y decisiones pendientes. Estas condiciones deben detectarse durante la definición o mantenerse como incertidumbre; no pueden resolverse silenciosamente.
 
@@ -47,6 +47,22 @@ El corpus cubre recepción, clasificación, prioridad, acuerdos de servicio, asi
   \end{tabularx}
 \end{table}
 
+\begin{table}[htbp]
+  \centering\small
+  \caption{Alcance previsto en la propuesta y realización en SIGSAT}
+  \label{tab:previsto-realizado}
+  \begin{tabularx}{\textwidth}{p{2.2cm}YY}
+    \toprule
+    Aspecto & Propuesta & Realización y alcance \\
+    \midrule
+    Fuentes & De 8 a 10 documentos y de 3 a 5 entrevistas de 10 a 15 minutos. & Tres entrevistas sintéticas y 13 fuentes de otros géneros. Se amplió el componente documental. Las duraciones pertenecen al relato ficticio (SRC-003 indica 52 minutos); no se midieron entrevistas reales. \\
+    Roles & Agentes especializados, entre otros, en segmentación y recuperación. & La segmentación y la recuperación se implementaron como servicios compartidos. Proporcionan unidades citables y evidencia a los roles especializados sin requerir otra llamada generativa. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La resolución pública aporta 50 de los 135 fragmentos: su extensión aumenta el peso documental de un tema, no su importancia como necesidad del sistema. El caso permite contrastar dos procedimientos con las mismas entradas; no representa una muestra de proyectos industriales.
+
 \section{Unidades de análisis}
 
 La unidad de entrada es el fragmento textual identificado por ReqLab, incluido un fragmento de definición confirmada cuando corresponda. La unidad de salida es un artefacto individual RF, RNF o HU. Para la trazabilidad documental, la unidad es el enlace artefacto--fragmento; para la coherencia interna, también se estudia la relación artefacto--artefacto. En la evaluación de conjunto se consideran cobertura, consistencia, duplicación, tiempo y correcciones.
@@ -63,12 +79,12 @@ La unidad de entrada es el fragmento textual identificado por ReqLab, incluido u
     Código & Función & Procedimiento & Evidencia generada \\
     \midrule
     M0 & Línea base manual & Un analista revisa el corpus y la definición confirmada, y produce RF, RNF, HU y trazas con la guía común, sin asistencia generativa. & Artefactos, trazas, tiempo, correcciones y observaciones. \\
-    T1 & Tratamiento multiagente & ReqLab procesa las mismas entradas mediante definición, RAG híbrido, agentes especializados, controles y revisión. & Artefactos, evidencia recuperada, trazas, relaciones, validación y metadatos de ejecución. \\
+    T1 & Tratamiento multiagente & Con la definición ya confirmada, ReqLab recupera evidencia y genera los tres tipos mediante agentes especializados. Se evalúa el contenido original, sin edición posterior. & Artefactos, evidencia recuperada, trazas, relaciones, validación y metadatos de ejecución. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Los archivos manuales creados previamente con apoyo de IA no se utilizarán como M0. La línea base será producida o depurada mediante un procedimiento documentado sin asistencia generativa y con registro de tiempo. Un control de agente único con RAG (B1) y un conjunto adjudicado de referencia ---denominado en algunos textos \emph{Gold Standard}--- son extensiones opcionales. El experimento mínimo no depende de ellos, porque la calidad y la pertinencia semántica serán determinadas mediante juicio experto.
+M0 es la especificación que una analista elaboró manualmente según la guía, no una versión depurada de T1. Los borradores anteriores preparados con IA no forman parte de la línea base. La definición del proyecto, preparada con asistencia generativa y confirmada por el tesista, fue una entrada común: la condición manual se refiere a la producción de los artefactos, no a la preparación de esa entrada. La comparación se limita a M0 y T1; ninguna salida se usó como referencia de verdad.
 
 \section{Variables y controles}
 
@@ -88,7 +104,7 @@ Los archivos manuales creados previamente con apoyo de IA no se utilizarán como
     Dependiente & Calidad & Claridad, singularidad, verificabilidad, corrección y conformidad estructural. \\
     Dependiente & Esfuerzo & Tiempo de producción, revisión y cantidad de correcciones requeridas. \\
     Control & Entrada & Mismo corpus, huellas de archivos, catálogo versionado de fragmentos, perfil confirmado y respuestas de definición. \\
-    Control & Reglas & Mismo esquema, guía de redacción, tipos de artefacto y rúbrica. \\
+    Control & Reglas & Mismos tipos de artefacto, guía y rúbrica. Solo T1 aplica esquemas ejecutables y presupuestos por tipo. \\
     Control & T1 & Versión de código, modelo, \emph{prompts}, recuperación, segmentación y umbrales congelados. \\
     \bottomrule
   \end{tabularx}
@@ -107,45 +123,21 @@ Los archivos manuales creados previamente con apoyo de IA no se utilizarán como
 
 \section{Procedimiento experimental}
 
-\subsection{Preparación y congelamiento del catálogo común de evidencia}
+\subsection{Entradas comunes}
 
-Antes de producir M0 o T1 se construirá un catálogo común de evidencia. Su propósito es proporcionar a ambos procedimientos las mismas unidades de referencia para la trazabilidad y permitir que los evaluadores localicen el pasaje que sustenta cada artefacto. El catálogo no constituye una interpretación del corpus, no contiene requisitos y no se considera una salida experimental.
+La ingesta de las 16 fuentes produjo un catálogo de 135 fragmentos documentales sin intervención generativa. Se conservaron el orden y la huella SHA--256 de cada archivo. Cada fragmento remite al archivo, a su posición y al texto extraído mediante un identificador como \codigo{SRC-002-F001}. La analista manual pudo consultar los originales para elaborar sus fichas y el catálogo para citar un pasaje; el recuperador de ReqLab utilizó los mismos identificadores.
 
-La construcción se realizará sobre un proyecto vacío y comprenderá únicamente la ingesta, extracción y segmentación determinista de las 16 fuentes. En esta actividad no intervendrán el LLM, la recuperación contextual, los agentes de generación ni el validador de artefactos. Primero se fijarán el orden de las fuentes, sus nombres, huellas SHA--256 y códigos \codigo{SRC-001}, \codigo{SRC-002}, etc. Luego se aplicará una configuración congelada de extracción, tamaño de fragmento y solapamiento. Cada unidad resultante recibirá un identificador de la forma \codigo{SRC-001-F001}.
+La definición se preparó una sola vez con asistencia de IA y confirmación del tesista. Las ocho dimensiones base y las diez aclaraciones adaptativas originaron 18 unidades \codigo{USR-DEF-*}, distinguibles de los 135 fragmentos documentales. Ambas condiciones dispusieron del corpus, el perfil, las decisiones confirmadas y la guía de artefactos. Esta igualdad se refiere al material disponible: T1 seleccionó evidencia con RAG y no recibió el perfil íntegro en cada llamada; en M0 la selección correspondió a la analista.
 
-El catálogo se exportará en un formato tabular legible y contendrá, como mínimo:
-
-\begin{itemize}
-  \item identificador del fragmento;
-  \item código y nombre de la fuente original;
-  \item posición del fragmento dentro de la fuente;
-  \item encabezado derivado, cuando exista; y
-  \item texto completo de la unidad de evidencia.
-\end{itemize}
-
-Se comprobará que los identificadores sean únicos, que cada fragmento remita a una fuente registrada y que el texto extraído cubra el contenido utilizable de los documentos. El catálogo, las huellas de los archivos y los parámetros de segmentación se almacenarán como una versión del corpus experimental. Una vez iniciada la producción de M0 o T1 no se permitirá regenerar ni modificar estas unidades. Si cambia una fuente o la configuración de segmentación, se deberá crear una nueva versión y reiniciar el procedimiento comparativo.
-
-El responsable de M0 recibirá los 16 documentos originales y el catálogo. Los documentos originales serán el material principal de lectura; el catálogo se utilizará únicamente para localizar y declarar la evidencia. Por ejemplo, un requisito identificado manualmente podrá citar \codigo{SRC-002-F001} sin que el identificador sugiera cómo interpretar o redactar su contenido. ReqLab utilizará internamente los mismos registros e identificadores, de manera que las trazas de M0 y T1 sean verificables sobre unidades equivalentes.
-
-Después de la definición interactiva se añadirá un anexo de decisiones confirmadas. Cada respuesta aceptada conservará su identificador \codigo{USR-DEF-*}, la pregunta que la originó y la decisión registrada. Este anexo se entregará también al responsable de M0 y quedará disponible para T1. Por tanto, el paquete común de entrada estará compuesto por: documentos originales, catálogo congelado de fragmentos, metadatos iniciales del proyecto, perfil confirmado, anexo de decisiones \codigo{USR-DEF-*} y guía común de producción. Ninguna configuración dispondrá de información de negocio adicional.
-
-Los expertos evaluadores recibirán los documentos originales, el catálogo y el anexo de decisiones junto con las dos especificaciones anonimizadas. Esto les permitirá comprobar por separado la existencia de una cita y su pertinencia semántica: que un identificador exista no implica por sí solo que el pasaje respalde el artefacto.
+\subsection{Secuencia ejecutada y conservación de las salidas}
 
 \begin{enumerate}
-  \item Congelar los 16 archivos del corpus, su orden, nombres, huellas y configuración de extracción y segmentación.
-  \item Cargar las fuentes en un proyecto vacío, ejecutar solamente la ingesta y segmentación, y exportar y verificar el catálogo común de fragmentos.
-  \item Ejecutar la definición interactiva sobre ese corpus, revisar la interpretación provisional y responder las aclaraciones.
-  \item Congelar el perfil confirmado, el anexo de fragmentos \codigo{USR-DEF-*} y el paquete común de entrada para M0 y T1.
-  \item Aprobar la guía común de RF, RNF, HU, trazabilidad y evaluación.
-  \item Ejecutar M0 sin asistencia generativa sobre el paquete común, registrando tiempo, decisiones, correcciones y trazas hacia el catálogo.
-  \item Congelar para T1 el código, proveedor, modelo, \emph{prompts}, parámetros de RAG, segmentación, validación y fecha.
-  \item Ejecutar T1 sobre el mismo paquete y conservar artefactos, fuentes citadas, relaciones, alertas, versiones y metadatos.
-  \item Normalizar la presentación, anonimizar el origen como salida A o B y aleatorizar el orden para reducir sesgo del evaluador.
-  \item Entregar a los expertos ambas salidas y el paquete de evidencia, y aplicar las medidas automáticas y la rúbrica.
-  \item Consolidar resultados, acuerdo entre evaluadores, errores y amenazas a la validez.
+  \item \textbf{Definición y generación.} El 26 de octubre de 2026 (UTC), el primer análisis de definición falló durante la síntesis, antes de generar artefactos. Tras ajustar el límite de síntesis, la siguiente ejecución reutilizó los lotes procesados. Con la definición confirmada, ReqLab generó T1 en el orden RF, RNF y HU. Se conservó la salida original de esa ejecución. La posterior aprobación masiva cambió estado y versión, no el contenido evaluado.
+  \item \textbf{Línea base manual.} T1 ya existía cuando se cerró M0. La analista, que conocía previamente el caso, recibió las entradas y la instrucción de elaborar las fichas sin asistencia generativa; la salida T1 se mantuvo en el material reservado del tesista. Para la comparación se tomaron únicamente las fichas seleccionadas por la autora en la entrega final de noviembre. El anexo de primera captura quedó como respaldo. Se conservaron dos RF con igual enunciado y diferentes criterios, conforme a su decisión.
+  \item \textbf{Preparación de la evaluación.} Se uniformaron los campos y la presentación sin corregir enunciados ni completar datos ausentes. Se asignaron por sorteo los alias A y B a los conjuntos y se indicaron órdenes de lectura opuestos a los evaluadores. El paquete incluyó las fichas, la rúbrica, el catálogo, las decisiones y las fuentes originales. Los códigos ocultan la etiqueta de origen, pero el tamaño o el estilo de los conjuntos pueden dar pistas.
 \end{enumerate}
 
-La definición confirmada se mantiene igual para M0 y T1. Esta decisión evita que una configuración disponga de decisiones de negocio que la otra no recibió; la etapa se trata como condición controlada de entrada y, en T1, además se documenta su funcionamiento técnico.
+La confirmación de la definición en la aplicación precedió a T1. La conservación conjunta de código, huellas y registros se efectuó después de generar: permite inspeccionar las condiciones empleadas, pero no acredita un prerregistro anterior. Las salidas conservadas no se modifican para resolver discrepancias de los evaluadores.
 
 \section{Evaluación de los objetivos}
 
@@ -169,7 +161,7 @@ La definición confirmada se mantiene igual para M0 y T1. Esta decisión evita q
 
 Para OE1 y OE2 se realizó una revisión técnica. Se contrastó cada criterio con el escrito, el código y los registros de ejecución, y se documentaron el resultado y su evidencia. Esta revisión no sustituye el dictamen académico ni el juicio experto que compara M0 y T1.
 
-El instrumento utilizará los estados \emph{Cumple}, \emph{No cumple} y \emph{No aplica}, con justificación de cualquier exclusión. Cada registro identificará objetivo, criterio, evidencia, versión, revisor, fecha y observación. Para cada objetivo se calculará:
+El instrumento utiliza los estados \emph{Cumple}, \emph{No cumple} y \emph{No aplica}, con justificación de cualquier exclusión. Cada registro identifica objetivo, criterio, evidencia, versión, revisor, fecha y observación. Para cada objetivo se aplica:
 
 \begin{equation}
   C_{\mathrm{revision}}=
@@ -205,7 +197,7 @@ Para evitar un límite fijo arbitrario, T1 calcula un presupuesto sugerido para 
   U=\sum_{i=1}^{N}\max\left(1,\left\lceil\frac{\lvert f_i\rvert}{900}\right\rceil\right).
 \end{equation}
 
-Para cada tipo se calcula \(r_t=H_t/N\), donde \(H_t\) es el número de fragmentos que contiene al menos un indicio lingüístico general asociado con funcionalidad, atributo de calidad o actor y valor. La versión inicial del cálculo es:
+Para cada tipo se calcula \(r_t=H_t/N\), donde \(H_t\) es el número de fragmentos que contiene al menos un indicio lingüístico general asociado con funcionalidad, atributo de calidad o actor y valor. La versión utilizada en T1 aplica:
 
 \begin{align}
   s_t &= \operatorname{clamp}\!\left(
@@ -218,15 +210,15 @@ Para cada tipo se calcula \(r_t=H_t/N\), donde \(H_t\) es el número de fragment
 
 donde \(s_t\) es el valor sugerido y \(m_t\) el máximo seleccionable. La raíz cuadrada introduce crecimiento sublineal para que un corpus mayor amplíe el presupuesto sin aumentar la salida de forma proporcional; \(r_t\) ajusta moderadamente cada tipo y los topes protegen el contrato JSON y la ventana de respuesta. La interfaz ofrece el intervalo \([1,m_t]\), precarga \(s_t\) y conserva la decisión humana.
 
-Los coeficientes y topes constituyen una heurística de ingeniería versionada como \codigo{evidence-budget-v1}; no proceden de ISO/IEC/IEEE 29148 ni representan valores normativos. Se comprobarán con una corrida piloto separada de la evaluación final y se congelarán antes de observar las calificaciones de expertos. En cada ejecución se almacenarán \(U\), \(H_t\), \(r_t\), \(s_t\), \(m_t\), la versión del método, el valor seleccionado y si la salida alcanzó ese máximo. Para la comparación final se fijará el presupuesto antes de generar T1 y no se reajustará con base en los resultados. Si una corrida piloto satura el presupuesto, se ajustará antes de congelarlo; la saturación en la corrida final se reportará como posible limitación de cobertura. Los expertos evaluarán omisiones, redundancia y completitud, lo cual permite juzgar las consecuencias de la heurística sin confundir cantidad con calidad.
+La versión \codigo{evidence-budget-v1} emplea coeficientes y topes propios del prototipo, no valores normativos. Para T1 se seleccionó un máximo de 24 por tipo antes de generar. El registro conserva la recomendación, la selección y las cantidades obtenidas. Alcanzar el máximo puede limitar la cobertura; quedar por debajo tampoco prueba completitud. La Tabla~\ref{tab:metricas-automaticas} informa la producción observada.
 
 \section{Juicio de expertos}
 
-Se prevé la participación de dos o más evaluadores con experiencia demostrable en ingeniería de requisitos o análisis de software: docencia en estas áreas o participación en proyectos que incluyan elicitación, especificación y validación. Se registrará su experiencia pertinente, sin imponer una acreditación no exigida por la investigación. Siempre que la disponibilidad lo permita, serán personas distintas de quienes produzcan M0 y no conocerán el origen manual o multiagente de las salidas durante la calificación inicial.
+Se invitó a dos evaluadores distintos de la productora de M0, seleccionados por experiencia en análisis de software o ingeniería de requisitos. El formulario solicitó formación, experiencia, relación con el tesista, exposición previa, orden asignado y tiempo aproximado de revisión. La calificación se registra por código, no por nombre.
 
-La evaluación se realizará en dos niveles. En cada artefacto se examinarán coherencia con la necesidad, completitud de su enunciado y campos pertinentes, claridad, verificabilidad y pertinencia de sus citas. En cada conjunto completo se examinarán coherencia con el alcance, completitud de las necesidades documentadas y consistencia entre RF, RNF y HU. Un artefacto completo no demuestra que el conjunto cubra el corpus. Para calificar completitud del conjunto, el experto señalará las omisiones que encuentre con su fuente o decisión confirmada; no comparará la salida con la cantidad solicitada ni tratará M0 como un \emph{gold standard}. La calidad global se describirá mediante estos criterios, sin añadir un promedio compuesto con pesos arbitrarios.
+La rúbrica distribuida distingue cinco criterios por ficha (coherencia, completitud, claridad, verificabilidad y pertinencia de la traza) y tres por conjunto (coherencia con el alcance, completitud y consistencia). En la ficha se juzga la necesidad expresada y su respaldo; para detectar omisiones del conjunto se contrasta también el perfil con las fuentes, incluidas las necesidades que ninguna ficha cita. Un mayor número de artefactos no implica mayor cobertura.
 
-La rúbrica usa una escala ordinal de 1 a 4: 1, insuficiente; 2, requiere cambios sustanciales; 3, adecuado con ajustes menores; y 4, adecuado sin defectos identificados en el criterio. La Tabla~\ref{tab:rubrica-expertos} fija los descriptores. Los atributos se fundamentan en ISO/IEC/IEEE 29148 y, para HU, en el marco QUS \cite{iso29148,lucassen2016}; la escala y sus descriptores son la operacionalización de este estudio, no una escala normativa ni una garantía de calidad. La rúbrica se confirmará antes de calificar las salidas finales.
+La Tabla~\ref{tab:rubrica-expertos} presenta la escala ordinal aplicada: 1, insuficiente; 2, requiere cambios sustanciales; 3, requiere ajustes menores; y 4, adecuado en el criterio. Los atributos se orientan por ISO/IEC/IEEE 29148 y, para HU, por el marco QUS \cite{iso29148,lucassen2016}. Los descriptores son propios del estudio y no se combinan en un índice global de calidad.
 
 \begingroup
 \small
@@ -242,8 +234,9 @@ La rúbrica usa una escala ordinal de 1 a 4: 1, insuficiente; 2, requiere cambio
   Criterio & 1: insuficiente & 2: cambios sustanciales & 3: ajustes menores & 4: adecuado \\
   \midrule
   \endhead
-  Coherencia & Contradice la necesidad o el alcance confirmado. & Mezcla necesidades o introduce contenido relevante no sustentado. & Responde a la necesidad, con una desviación localizada que no altera su sentido. & Responde a la necesidad y al alcance sin desviaciones identificadas. \\
+  Coherencia del artefacto & Contradice la necesidad o el alcance confirmado. & Mezcla necesidades o introduce contenido relevante no sustentado. & Responde a la necesidad, con una desviación localizada que no altera su sentido. & Responde a la necesidad y al alcance sin desviaciones identificadas. \\
   Completitud del artefacto & No permite identificar la necesidad o el comportamiento requerido. & Faltan condiciones o campos pertinentes que impiden usarlo sin aclaraciones importantes. & Falta un detalle menor; la necesidad y sus condiciones esenciales se entienden. & Incluye los elementos pertinentes sustentados y hace explícitas las decisiones pendientes. \\
+  Coherencia del conjunto & Contradice el alcance confirmado. & Introduce o mezcla necesidades relevantes sin sustento. & Existe una desviación localizada menor. & Alineado con el alcance y las necesidades, sin desviaciones identificadas. \\
   Completitud del conjunto & Omite un proceso o necesidad central del alcance. & Presenta varias omisiones relevantes respaldadas por las fuentes. & Presenta omisiones localizadas que no eliminan un proceso central. & No se identifican omisiones pertinentes al contrastar corpus, alcance y decisiones. \\
   Claridad & Admite interpretaciones incompatibles o carece de sentido preciso. & Contiene ambigüedades importantes o combina varias necesidades sin delimitar. & Se entiende, con una ambigüedad localizada corregible. & Enunciado preciso y comprensible, sin ambigüedades identificadas. \\
   Verificabilidad & No permite determinar cómo comprobar el cumplimiento. & Criterios vagos o incompatibles; faltan datos decisivos. & Existe una comprobación observable con un ajuste menor pendiente. & Criterios observables y pertinentes; datos necesarios sustentados. \\
@@ -253,7 +246,9 @@ La rúbrica usa una escala ordinal de 1 a 4: 1, insuficiente; 2, requiere cambio
 \end{longtable}
 \endgroup
 
-Los evaluadores recibirán el corpus, catálogo común, decisiones confirmadas y ambas salidas anonimizadas. Antes de la evaluación practicarán con ejemplos ajenos a las salidas finales para aclarar los descriptores. Después calificarán independientemente todos los artefactos y ambos conjuntos, registrando ID, criterio, puntuación y evidencia de cada defecto; se conservarán las calificaciones originales antes de discutir discrepancias. Un campo pertinente ausente o un umbral imprescindible sin definir afecta su criterio, aunque el sistema lo haya señalado correctamente. \emph{No aplica} se reservará para criterios realmente ajenos a la unidad y deberá justificarse; no sustituirá una puntuación baja por ausencia de evidencia.
+La guía incluyó un ejemplo ajeno a SIGSAT e indicó calificar individualmente todas las fichas y ambos conjuntos, sin coordinar respuestas. Cada ficha enlaza directamente a los pasajes citados; el índice de consulta permite contrastar el conjunto completo con otras fuentes. A partir de una observación de navegación se simplificaron la guía inicial y la presentación del perfil. No cambiaron las fichas, las escalas, el formulario ni el catálogo.
+
+Las instrucciones piden registrar puntuación y, para cada defecto u omisión, la ficha o evidencia que permita localizarlo. Un umbral imprescindible sin definir afecta la verificabilidad aun cuando el sistema señale su ausencia. La categoría \emph{No aplica} requiere justificación y no sustituye una nota baja. Se conservan las calificaciones originales y se documenta aparte cualquier aclaración posterior.
 
 Para dos evaluadores con datos completos se calculará kappa ponderado por criterio, usando pesos lineales \(w_{ij}=1-|i-j|/3\) para las cuatro categorías ordinales \cite{cohen1968}. Si participan más evaluadores o existen calificaciones faltantes se utilizará alfa de Krippendorff con nivel ordinal \cite{hayes2007}. El acuerdo se calcula entre personas que califican las mismas unidades, no entre artefactos distintos de M0 y T1. Se separarán los resultados por artefacto de los del conjunto: con solo dos conjuntos, su acuerdo tendrá una base demasiado pequeña para una interpretación robusta y se reportarán prioritariamente las calificaciones y discrepancias. Si participa un solo evaluador, se informará como juicio experto individual, sin medida de acuerdo. Estos coeficientes describen reproducibilidad del juicio, no corrección de los artefactos; los valores indefinidos o inestables se declararán sin sustituirlos por un acuerdo perfecto.
 
@@ -286,7 +281,7 @@ El análisis cualitativo clasificará errores como omisión, invención, fusión
   \end{tabularx}
 \end{table}
 
-Las quince fuentes construidas para SIGSAT son ficticias y no contienen datos confidenciales. La fuente normativa es un documento público oficial y se utiliza únicamente en el caso experimental. Se conservarán las huellas de las fuentes, respuestas de definición, versión del código, configuración, resultados y rúbricas. Los servicios externos procesarán solo el contenido del corpus experimental.
+Las quince fuentes construidas para SIGSAT son ficticias y no contienen datos confidenciales. La fuente normativa es un documento público oficial y se utiliza únicamente en el caso experimental. Se conservarán las huellas de las fuentes, respuestas de definición, versión del código, configuración, resultados y rúbricas. En la ejecución se utilizaron fuentes del caso experimental y decisiones confirmadas; no se emplearon entrevistas a personas reales.
 
 \section{Diagrama metodológico}
 

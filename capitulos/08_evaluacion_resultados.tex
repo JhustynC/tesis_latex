@@ -35,7 +35,7 @@ El resultado de OE1 es una descripción de arquitectura centralizada y secuencia
 \end{tabular}
 \end{table}
 
-Resultado de revisión técnica: 10 criterios cumplen, 0 no cumplen, 0 no aplican y 0 incidencias críticas abiertas. El cumplimiento es 10/10, equivalente a 100\,\%. Se compararon las huellas SHA-256 de 73 archivos actuales con el archivo de T1, sin diferencias. Se ejecutaron 67 pruebas de código con conexiones de red bloqueadas: 67 correctas, 0 fallos, 0 errores y 0 omisiones. Estas pruebas respaldan la correspondencia de la descripción con la implementación, no sustituyen la prueba de aceptación humana del OE3. La comprobación académica permanece pendiente; el resultado no constituye certificación ISO/IEC/IEEE 42010.
+Resultado de revisión técnica: 10 criterios cumplen, 0 no cumplen, 0 no aplican y 0 incidencias críticas abiertas. El cumplimiento es 10/10, equivalente a 100\,\%. El 10 de noviembre coincidieron las 73 huellas contrastadas con la copia de T1. Después de la corrección de AT15 coincidieron 71 de 73; los dos archivos distintos corresponden a la corrección de revisión asistida, no a un cambio en T1. Se ejecutaron 67 pruebas de código con conexiones de red bloqueadas: 67 correctas, 0 fallos, 0 errores y 0 omisiones. Estas pruebas respaldan la correspondencia de la descripción con la implementación, no sustituyen la aceptación funcional del OE3. La comprobación académica permanece pendiente; el resultado no constituye certificación ISO/IEC/IEEE 42010.
 
 \section{Resultados del proceso (OE2)}
 
@@ -99,7 +99,7 @@ La consulta completa se reconstruye con el nombre y dominio del proyecto, la con
 
 De los 26 parámetros de configuración, 25 quedaron registrados directamente. El parámetro restante, la temperatura, se verificó en el código de la versión utilizada en T1: la petición a la API incluyó el valor 0,1, aunque este no se guardó en el registro de ejecución.
 
-Se aclararon en el escrito el reranking seleccionable, la lista de parámetros, la diferencia entre confirmar el perfil y enviar evidencia al agente, y el carácter descargable de las exportaciones. No se modificaron el código, las salidas congeladas, las figuras ni los materiales de los evaluadores.
+
 
 \section{Preparación del experimento}
 
@@ -136,57 +136,48 @@ En Docker se probaron Angular, la API y el almacenamiento real en una instancia 
 
 \section{Resultados automáticos}
 
-\pendiente{calcular las medidas sobre las corridas congeladas de M0 y T1. No copiar valores de pruebas preliminares como resultados finales.}
+Se compararon las 20 fichas finales de M0 con los 63 artefactos originales de T1. El cálculo utilizó los enunciados y criterios conservados sin edición, el mismo catálogo de 153 unidades de evidencia y los identificadores internos de cada conjunto. Para la forma de las HU, los pares candidatos a duplicación y las alertas de clasificación se aplicaron a ambos conjuntos las mismas reglas de la versión utilizada en T1. El script \codigo{medir_oe4_salidas.py} reproduce los recuentos sin regenerar las salidas.
 
-\begin{table}[H]
-  \centering
-  \caption{Plantilla de métricas automáticas}
+\begin{table}[htbp]
+  \centering\small
+  \caption{Producción, trazabilidad y controles de forma en las salidas conservadas}
   \label{tab:metricas-automaticas}
-  \small
-  \begin{tabularx}{\textwidth}{Yp{2.5cm}p{2.5cm}Y}
+  \begin{tabularx}{\textwidth}{Yrr}
     \toprule
-    Medida & M0 & T1 & Interpretación \\
+    Medida & M0 manual & T1 ReqLab \\
     \midrule
-    Número de RF & & & \\
-    Número de RNF & & & \\
-    Número de HU & & & \\
-    Cobertura de trazabilidad & & & \\
-    Tasa de citas inválidas & & & \\
-    Conformidad estructural de HU & & & \\
-    Posibles duplicados & & & \\
-    Posibles duplicados cruzados & & & \\
-    Relaciones inexistentes & & & \\
-    Alertas de clasificación & & & \\
-    Tiempo total & & & \\
-    Tokens e intentos de generación & & & \\
+    Requisitos funcionales & 10 & 24 \\
+    Requisitos no funcionales & 7 & 19 \\
+    Historias de usuario & 3 & 20 \\
+    Total de artefactos & 20 & 63 \\
+    \midrule
+    Artefactos con alguna cita válida / total & 20/20 & 63/63 \\
+    Artefactos con alguna cita inválida / total & 0/20 & 0/63 \\
+    Citas declaradas & 28 & 107 \\
+    Identificadores de evidencia distintos citados & 21 & 20 \\
+    Artefactos que citan únicamente decisiones confirmadas & 5 & 1 \\
+    Relaciones internas inexistentes / declaradas & 0/26 & 0/56 \\
+    \midrule
+    HU con forma y criterios mínimos / total de HU & 3/3 & 20/20 \\
+    Pares candidatos a duplicación del mismo tipo & 1 & 0 \\
+    Pares candidatos a duplicación entre tipos & 0 & 2 \\
+    RNF señalados por la regla léxica de clasificación & 0 & 0 \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+Ambos conjuntos alcanzaron el 100\,\% de cobertura formal de trazabilidad y el 0\,\% de artefactos con citas inexistentes. T1 declaró más enlaces, pero estos apuntaron a 20 identificadores distintos, frente a 21 en M0. Además, cinco fichas de M0 y una de T1 remitieron exclusivamente a decisiones confirmadas: tienen evidencia admisible, aunque no una cita directa a un documento original. Ninguno de estos recuentos determina si el pasaje respalda el enunciado ni cuántas necesidades quedaron sin representar.
+
+El control de HU comprueba la forma rol--objetivo--beneficio y la presencia de criterios de aceptación, no su calidad. Con los umbrales de Jaccard de 0,72 dentro de un tipo y 0,55 entre tipos, el control identificó en M0 el par de RF con igual enunciado conservado por la autora. En T1 señaló dos pares RF--HU con coincidencia léxica. Un vínculo entre una función y una historia puede ser legítimo; los pares son avisos para revisión, no defectos confirmados. La ausencia de alertas léxicas de clasificación tampoco demuestra que todos los RNF estén bien clasificados.
+
+\paragraph{Límites de generación, esfuerzo y consumo.}
+T1 alcanzó el máximo seleccionado de 24 RF; produjo 19 RNF y 20 HU frente al máximo de 24 para cada tipo. La saturación en RF es una posible limitación de cobertura, no evidencia de que exista una necesidad omitida concreta. La analista de M0 informó aproximadamente 400 minutos de trabajo, sin desglose verificable por actividad. En T1 transcurrieron 95,13 segundos entre el inicio y fin de la fase de generación: ese intervalo excluye la preparación del corpus, la definición y el trabajo humano. No se estimó un ahorro de tiempo de extremo a extremo. El tiempo dedicado por los evaluadores a calificar las salidas es una actividad distinta.
+
+Las llamadas generativas de RF, RNF y HU registraron 42\,913 tokens y cuatro intentos en total (uno, dos y uno, respectivamente). El reordenamiento con Jev registró por separado 32\,631 tokens. Estos datos describen el consumo de la fase de generación de T1; no se sumaron los registros de cada agente al total del orquestador ni se atribuyó consumo computacional equivalente a M0.
 
 \section{Resultados del juicio experto}
 
-\begin{table}[H]
-  \centering
-  \caption{Plantilla de evaluación experta}
-  \label{tab:juicio-experto}
-  \small
-  \begin{tabularx}{\textwidth}{p{3.0cm}p{2.0cm}p{2.0cm}p{2.4cm}Y}
-    \toprule
-    Criterio & M0 & T1 & Acuerdo & Observaciones \\
-    \midrule
-    Coherencia por artefacto & & & & \\
-    Completitud por artefacto & & & & \\
-    Claridad por artefacto & & & & \\
-    Verificabilidad por artefacto & & & & \\
-    Pertinencia de la traza por artefacto & & & & \\
-    Coherencia del conjunto & & & & \\
-    Completitud del conjunto & & & & \\
-    Consistencia del conjunto & & & & \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-Las puntuaciones por artefacto se resumirán por tipo y configuración, conservando las calificaciones individuales. Las puntuaciones del conjunto se presentarán por evaluador; no se mezclarán con las individuales en un promedio global. Los resultados y las omisiones documentadas se completarán únicamente tras la evaluación, conforme a la Tabla~\ref{tab:rubrica-expertos}.
+Al corte del 22 de noviembre de 2026 se había recibido la primera evaluación individual. Se conserva su formulario original; la segunda evaluación y el contraste entre evaluadores permanecen pendientes. Las notas por artefacto se presentarán por criterio, tipo y procedimiento. Las tres notas globales de cada conjunto se informarán por separado para cada evaluador; no se promediarán con las notas individuales. No se presenta aún una estimación de acuerdo ni una conclusión comparativa de calidad.
 
 \section{Análisis comparativo}
 
