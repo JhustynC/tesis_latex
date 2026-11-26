@@ -1,0 +1,84 @@
+% !TEX root = main.tex
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setmonofont{Courier New}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+% La altura de la cabecera no forma parte del margen del cuerpo.
+\usepackage[a4paper,margin=2.54cm,headheight=42pt,headsep=14.1pt,footskip=34.2pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{booktabs,longtable,array,tabularx,ragged2e,float}
+\usepackage{amsmath,amssymb}
+\usepackage{caption,xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={\tituloTesis},
+  pdfauthor={\autorTesis},
+  pdfsubject={Trabajo de titulación},
+  pdfkeywords={ingeniería de requisitos, sistemas multiagente, recuperación contextual, trazabilidad}
+}
+
+\definecolor{lineaPieUcuenca}{HTML}{4F81BD}
+\newlength{\espacioTrasTituloInstitucional}
+\setlength{\espacioTrasTituloInstitucional}{10pt}
+\makeatletter
+\def\ps@institucional{%
+  \def\@oddhead{\normalfont\normalsize
+    % El JPEG tiene márgenes blancos propios. Tamaño y posición comprobados en Word.
+    \makebox[0pt][l]{\hspace*{-11.2bp}%
+      \raisebox{-13.55bp}[0pt][0pt]{%
+        \includegraphics[width=130.3bp,height=41.15bp]{ucuenca-encabezado.jpg}}}%
+    \hfil\raisebox{-0.75bp}[0pt][0pt]{\thepage}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\normalfont\normalsize
+    \vbox{\hbox to\textwidth{\kern-1.4bp\color{lineaPieUcuenca}%
+      \rule{\dimexpr\textwidth+3.0bp\relax}{0.6bp}\hss}%
+      \kern12.95bp\nointerlineskip\hbox{\autorTesis}}}%
+  \let\@evenfoot\@oddfoot
+}
+\let\ps@plain\ps@institucional
+\newcommand{\prefijoCapitulo}{}
+\AddToHook{cmd/appendix/after}{\gdef\prefijoCapitulo{Anexo\space}}
+\renewcommand{\@makechapterhead}[1]{%
+  {\parindent\z@\raggedright\normalfont\normalsize\bfseries
+   \ifnum\c@secnumdepth>\m@ne\prefijoCapitulo\thechapter.\enspace\fi
+   #1\par\nobreak\vskip10pt}}
+\renewcommand{\@makeschapterhead}[1]{%
+  {\parindent\z@\centering\normalfont\normalsize\bfseries
+   #1\par\nobreak\vskip\espacioTrasTituloInstitucional}}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-10pt}{4pt}{\normalfont\normalsize\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-8pt}{3pt}{\normalfont\normalsize\bfseries}}
+\makeatother
+\pagestyle{institucional}
+
+\addto\captionsspanish{%
+  \renewcommand{\bibname}{Referencias}%
+  \renewcommand{\contentsname}{Índice de contenido}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+  \renewcommand{\listtablename}{Índice de tablas}%
+}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+% Impide que un encabezado de sección quede separado de su figura principal.
+\newcommand{\reservarEspacio}[1]{%
+  \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
+\newcommand{\codigo}[1]{\begingroup\urlstyle{tt}\fontsize{10}{12}\selectfont\nolinkurl{#1}\endgroup}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\newcommand{\pendiente}[1]{\textcolor{red!70!black}{[Pendiente: #1]}}
+\newcommand{\fuenteFigura}[1]{\par\smallskip{\footnotesize\emph{Fuente:} #1\par}}

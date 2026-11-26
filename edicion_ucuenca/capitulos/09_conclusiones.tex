@@ -1,0 +1,47 @@
+% !TEX root = ../main.tex
+\chapter{Conclusiones y trabajo futuro}
+\label{cap:conclusiones}
+
+\section{Conclusiones}
+
+La revisión técnica de OE1 verificó la cobertura de los diez criterios de arquitectura y no identificó incidencias críticas abiertas en la descripción revisada. Los roles y sus interacciones se especificaron como un flujo secuencial coordinado: RF, RNF y HU utilizan evidencia recuperada y contexto de artefactos previos, con procedencias diferenciadas. La correspondencia con la versión conservada se respalda con 73/73 archivos coincidentes y 67/67 pruebas controladas correctas. Este resultado respalda la coherencia del diseño, sin demostrar superioridad frente a otras arquitecturas. La comprobación académica queda pendiente (Tabla~\ref{tab:verificacion-oe1}).
+
+La revisión técnica de OE2 verificó las seis etapas y sus 36 elementos de especificación. La ejecución conservada ofrece respaldo técnico: 135/135 fragmentos documentales cubiertos en definición, 3/3 recuperaciones auditables, 63/63 artefactos aceptados por el esquema y 0/56 relaciones inexistentes. De los 26 parámetros, 25 quedaron registrados directamente y la temperatura solicitada (0,1) se verificó en el código de la versión utilizada en T1. Las observaciones de EARS, medición y duplicación indican qué casos requieren inspección humana; no se interpretan como una aprobación de la calidad de los requisitos. La comprobación académica queda pendiente (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
+
+La evolución desde el prototipo inicial no representa un cambio de problema ni de objetivos. La definición interactiva controla incertidumbres antes de generar; la recuperación híbrida implementa con mayor precisión el mecanismo RAG; y la interfaz, persistencia y revisión convierten el diseño en un prototipo utilizable. Estas decisiones deberán evaluarse como parte de la configuración seleccionada y no presentarse como superioridad universal.
+
+El OE3 se completó técnicamente con 24 de 24 casos de aceptación funcional aprobados. La ejecución de T1 respaldó la generación con el corpus de prueba y el recorrido en Docker comprobó la operación de la interfaz y la persistencia tras reiniciar. Este resultado no establece que los artefactos generados posean mayor calidad que los manuales; esa comparación corresponde a OE4.
+
+En el OE4, M0 y T1 presentaron cobertura formal de citas completa en el catálogo común. T1 produjo 63 artefactos frente a 20 de M0, sin que esa diferencia demuestre mayor completitud. La revisión complementaria con un LLM señaló posibles omisiones y contradicciones y no sustituyó el juicio humano previsto. La evidencia respalda la viabilidad de generar artefactos con procedencia localizable en SIGSAT; no permite cerrar la comparación humana ni afirmar superioridad de un procedimiento.
+
+\section{Cumplimiento de objetivos}
+
+\begin{table}[H]
+  \centering
+  \caption[Estado actual de los objetivos específicos]{Estado actual de los objetivos específicos. Distingue la revisión técnica del diseño y del proceso, la aceptación funcional del prototipo y la comparación de salidas. La última columna identifica las comprobaciones que todavía no se pueden dar por cerradas.}
+  \label{tab:estado-objetivos}
+  \small
+  \begin{tabularx}{\textwidth}{p{1.3cm}p{3.2cm}Yp{3.2cm}}
+    \toprule
+    Obj. & Estado & Evidencia disponible & Pendiente para cierre \\
+    \midrule
+    OE1 & Revisión técnica completa & 10/10 criterios; 0 incidencias críticas abiertas; contraste con código archivado y pruebas. & Comprobación académica y atención de observaciones. \\
+    OE2 & Revisión técnica completa & 6/6 etapas; 36/36 elementos; 0 incidencias críticas abiertas; medidas de ejecución registradas. & Comprobación académica y valoración de la limitación de metadatos. \\
+    OE3 & Aceptación funcional completa & 24/24 casos aprobados; 67/67 pruebas de la suite y 12/12 complementarias. & Sin casos técnicos pendientes en la matriz. \\
+    OE4 & Comparación en curso & Métricas automáticas, un formulario humano y revisión complementaria con un LLM. & Verificar y analizar las devoluciones humanas; cerrar la conclusión comparativa. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\section{Limitaciones}
+
+Las limitaciones incluyen un único caso principalmente sintético en español, un único proveedor generativo utilizado, parámetros de recuperación seleccionados sin comparar todas las alternativas, dependencia de embeddings locales y cantidad limitada de evaluadores. El reranking y la validación semántica con Jev son opciones experimentales y no pueden considerarse mejoras mientras no se evalúen por separado. El prototipo no incorpora OCR, transcripción de audio, autenticación ni colaboración multiusuario. La versión final distinguirá las limitaciones previstas de las observadas durante el experimento.
+
+La construcción del corpus por el investigador puede favorecer el desempeño del prototipo y limita la independencia del caso. Asimismo, la secuencia RF--RNF--HU permite arrastrar errores de interpretación. Estas amenazas no quedan resueltas por una exportación correcta o una cita existente; deberán discutirse con los datos y la revisión experta.
+
+El prototipo conserva documentos localmente, pero la definición y la generación pueden enviar extractos textuales al proveedor del modelo; el reranking externo puede recibir consultas y pasajes candidatos. El experimento no evaluó el manejo de documentos confidenciales ni contó con anonimización previa a esas llamadas. Para usar datos reales se requiere evaluar los flujos de salida y las garantías del proveedor, además de controles de minimización y revisión antes del envío.
+
+\section{Trabajo futuro}
+
+Las extensiones que no deben comprometer el alcance mínimo incluyen evaluar comparativamente los rerankers ya disponibles, estudiar la validación semántica con Jev fuera del modo observacional, comparar recuperadores, probar otros LLM, incorporar un control de agente único con RAG, construir un conjunto adjudicado de referencia, añadir OCR y transcripción, incorporar autenticación y replicar el estudio con proyectos reales. Solo se reportarán como trabajo realizado si se implementan y evalúan dentro del cronograma.

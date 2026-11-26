@@ -1,0 +1,36 @@
+% !TEX root = ../main.tex
+\chapter{Construcción y verificación del corpus SIGSAT}
+\label{anexo:construccion-corpus}
+
+\section{Qué se puede verificar}
+
+La guía del caso delimita un sistema de asistencia técnica, los roles de operación, sus exclusiones y las dificultades previstas. El inventario clasifica las 16 fuentes por procedencia y explica su aporte; el registro de ambigüedades vincula decisiones abiertas con documentos concretos. El manifiesto conserva el orden y las huellas SHA--256 de las 16 fuentes. El reporte de validación registra la extracción y segmentación de 135 fragmentos con un tamaño máximo de 1\,200 caracteres y 180 de solapamiento. El perfil confirmado y las 18 aclaraciones se conservan como insumos diferenciados, junto con las entradas entregadas para la comparación.
+
+La reproducción técnica comienza con los archivos congelados: se comprueban sus huellas, se aplica el mismo orden y la misma configuración de segmentación y se contrastan los identificadores con el catálogo. Para repetir la comparación también se requiere la definición confirmada. El catálogo y el manifiesto permiten comprobar la identidad de las entradas, no reconstruir la interacción generativa con la que se redactaron los textos sintéticos.
+
+\section{Prompts ilustrativos para construir un corpus equivalente}
+
+Las siguientes instrucciones se redactaron retrospectivamente a partir de la guía, el inventario y los controles del caso. Describen una estrategia que puede aplicarse a otro corpus con características similares. No son transcripciones de los prompts originalmente empleados, no acreditan qué modelo o parámetros se usaron para redactar las fuentes y no permiten regenerar \codigo{SIGSAT-1.0} de manera idéntica.
+
+\paragraph{P1. Diseñar el caso y el inventario de fuentes.}
+\begin{quote}
+Representa una organización de mantenimiento que atiende solicitudes y órdenes de trabajo de clientes corporativos. Define los roles de mesa de ayuda, personal técnico, coordinación, cliente y proveedor, y cubre el ciclo desde el registro hasta el cierre y la reapertura. Excluye facturación, contabilidad y gestión empresarial general. Propón un inventario de fuentes que aporte evidencia complementaria: correos, diálogos de entrevista, procedimientos, registros operativos y notas. Indica qué perspectiva aporta cada fuente. No redactes requisitos ni historias de usuario.
+\end{quote}
+
+\paragraph{P2. Redactar cada fuente desde una perspectiva delimitada.}
+\begin{quote}
+Usa la guía del caso y la ficha de la fuente para redactar un texto original en el género asignado. Si es una entrevista, simula un diálogo entre el entrevistador y el rol indicado; incorpora experiencias, dudas y excepciones propias de ese rol. No lo presentes como una entrevista grabada. Si es un correo o registro, utiliza el grado de formalidad habitual de ese género. No incluyas datos personales reales, etiquetas RF, RNF o HU, ni identificadores de fragmento. No inventes cláusulas de documentos públicos ni reescribas la resolución oficial.
+\end{quote}
+
+\clearpage
+\paragraph{P3. Detectar diferencias y revisar sin resolver por intuición.}
+\begin{quote}
+Contrasta cada fuente con la guía y con las demás fuentes. Por tema, registra el documento y un extracto, y distingue una regla explícita, una propuesta sin confirmar, una información ausente y una contradicción. Revisa, por ejemplo, las pausas de acuerdos de servicio, los permisos de proveedores y las condiciones de cierre o reapertura. No unifiques posturas por intuición. Recomienda corregir solo inconsistencias accidentales que rompan el escenario y conserva como preguntas las decisiones abiertas por diseño. No entregues este registro de control como fuente de negocio.
+\end{quote}
+
+\paragraph{P4. Preparar y documentar los controles antes del congelamiento.}
+\begin{quote}
+Produce una lista de comprobación con nombre de archivo, género, formato, procedencia y estado de revisión. Señala aquellos documentos cuyo texto no sea seleccionable o que incluyan requisitos ya clasificados. No declares que las huellas coinciden ni que la segmentación se ejecutó si no hay una salida de la herramienta que lo demuestre. Distingue los resultados comprobados de las verificaciones pendientes.
+\end{quote}
+
+En una réplica, los controles de extracción, identificación y huellas se deben ejecutar con el validador y no delegar al modelo. La bitácora de esa nueva ejecución debe registrar los prompts enviados, el identificador del modelo, los parámetros disponibles, las fechas, las revisiones y las huellas de la salida final. Cualquier nuevo corpus se versiona por separado y no sustituye las entradas de M0 y T1.

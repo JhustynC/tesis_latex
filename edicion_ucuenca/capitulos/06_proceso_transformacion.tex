@@ -1,0 +1,226 @@
+% !TEX root = ../main.tex
+\chapter{Proceso de transformación de fuentes textuales}
+\label{cap:proceso}
+
+\section{Propósito y alcance}
+
+Este capítulo especifica las entradas, operaciones, salidas y controles de las seis etapas del OE2: segmentación, recuperación contextual, generación, trazabilidad, validación y verificación de consistencia. La ingesta precede a la segmentación; la definición se realiza sobre los fragmentos ya indexados y debe confirmarse antes de generar. La revisión y la exportación cierran el recorrido.
+
+La estructura se apoya en ISO/IEC/IEEE 29148:2018 para la especificación, trazabilidad y verificación de requisitos \cite{iso29148}, y en ISO/IEC/IEEE 15939:2017 para definir medidas \cite{iso15939}. La adaptación no constituye certificación.
+
+\section{Condiciones de entrada}
+
+Una ejecución parte de un proyecto con nombre, descripción y dominio. El usuario carga PDF con texto seleccionable, DOCX, TXT o Markdown, o pega directamente un correo, entrevista, conversación, nota u otro texto. No se exige una estructura interna ni identificadores previos. Cada fuente conserva nombre, tipo declarado, huella SHA--256, estado y archivo original cuando corresponda.
+
+El proceso automatiza extracción, segmentación, recuperación, generación y controles. No aprueba requisitos ni elige por sí mismo entre reglas contradictorias. Los artefactos resultantes son propuestas revisables.
+
+\reservarEspacio{0.70\textheight}
+\section{Flujo general}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{proceso_transformacion.png}
+  \caption[Flujo operativo de transformación y controles de entrada y salida]{Flujo operativo de transformación y controles de entrada y salida. Las fuentes se convierten en fragmentos identificables antes de confirmar el perfil. La recuperación alimenta la generación y los controles de trazabilidad y consistencia registran observaciones para revisión, sin aprobar ni corregir automáticamente el contenido.}
+  \label{fig:proceso-transformacion}
+  \fuenteFigura{Elaboración propia.}
+\end{figure}
+
+\section{Controles previos}
+
+\subsection{Ingesta y extracción}
+
+La extracción convierte el contenedor en texto y rechaza formatos no admitidos, fuentes duplicadas o contenido no utilizable. La vista previa permite al usuario verificar el contenido interpretado y eliminar una fuente. Cualquier cambio invalida la definición y los resultados dependientes, evitando conservar artefactos como si provinieran del corpus vigente.
+
+Inmediatamente después se ejecutan la segmentación y la indexación descritas como etapa 1. La definición interactiva opera sobre ese catálogo completo de fragmentos; por tanto, nunca precede a la segmentación ni supone que la información relevante se encuentra en los primeros documentos.
+
+\subsection{Definición interactiva}
+
+El agente de definición recorre todos los fragmentos documentales. Para no enviar el corpus completo en una sola solicitud, agrupa los fragmentos en lotes de hasta 18\,000 caracteres y procesa hasta tres lotes en paralelo. Cada lote produce hallazgos e incertidumbres clasificados por dimensión y acompañados por sus identificadores de evidencia.
+
+Antes de la síntesis global se ejecuta una consolidación local y determinista. El procedimiento normaliza mayúsculas, puntuación y espacios, y solo fusiona textos equivalentes pertenecientes a la misma dimensión; cuando encuentra una coincidencia, conserva un único hallazgo y reúne sus citas. Las formulaciones diferentes y las contradicciones permanecen separadas. Esta estrategia es deliberadamente conservadora: reduce repeticiones exactas sin introducir otra decisión generativa ni arriesgar la pérdida de evidencia. La integración semántica posterior corresponde al LLM de síntesis, que construye el perfil provisional y formula preguntas únicamente para ausencias, baja confianza, contradicciones o decisiones relevantes.
+
+El usuario revisa el perfil y responde las aclaraciones obligatorias. Al confirmar, sus respuestas se persisten e indexan como fragmentos \codigo{USR-DEF-*}.
+
+Si el usuario no puede resolver una contradicción relevante, debe obtener una aclaración del interesado o acordar y registrar que el comportamiento afectado queda fuera del alcance de esta versión; no debe elegir una alternativa arbitrariamente. Si ninguna opción es posible, se pospone la confirmación. Esta es una regla del procedimiento humano: el backend bloquea respuestas obligatorias vacías, pero no determina semánticamente si una respuesta como ``no sé'' resuelve el conflicto y almacena las respuestas confirmadas como decisiones. Por ello, la confirmación exige comprobar su suficiencia antes de generar. Las incertidumbres detectadas después se conservan como observaciones o artefactos que requieren aclaración, sin aprobación automática.
+
+La confirmación habilita la generación para esa versión del corpus. Los agentes pueden recuperar las aclaraciones indexadas, pero no reciben el perfil completo como una entrada adicional. Si cambian las fuentes, la definición debe confirmarse de nuevo.
+
+\section{Etapas del objetivo específico 2}
+
+\subsection{Etapa 1: segmentación}
+
+\textbf{Objetivo.} Convertir el texto extraído en unidades recuperables y citables.
+
+\textbf{Entrada.} Texto de la fuente, código, nombre y tipo declarado.
+
+\textbf{Operación.} El segmentador identifica unidades naturales según el tipo: encabezados de correo, turnos de entrevista o conversación, secciones Markdown o párrafos. Las unidades extensas se dividen por tamaño con solapamiento.
+
+\textbf{Parámetros de segmentación.} Ventanas de hasta 1\,200 caracteres, con un solapamiento de 180 cuando se divide una unidad extensa.
+
+\textbf{Salida.} Fragmentos con ID generado, fuente, encabezado, posición y texto.
+
+\textbf{Control.} Debe existir al menos un fragmento utilizable y sus IDs deben ser únicos dentro del proyecto.
+
+\subsection{Etapa 2: recuperación contextual}
+
+\textbf{Objetivo.} Seleccionar evidencia pertinente para cada agente sin depender del orden de carga ni enviar indiscriminadamente todo el corpus.
+
+\textbf{Entrada.} Fragmentos documentales y de definición, metadatos del proyecto y consulta especializada del agente.
+
+\textbf{Operación.} Se ejecutan recuperación TF--IDF y búsqueda semántica mediante embeddings. Las posiciones se combinan con RRF usando pesos configurables; un \emph{cross-encoder} local o Jev puede reordenar los candidatos cuando se habilita esa opción.
+
+\textbf{Parámetros de recuperación.} La configuración de referencia combina \(w_l=0.45\), \(w_s=0.55\), hasta 12 fragmentos y embeddings \codigo{intfloat/multilingual-e5-base}. El reordenamiento está desactivado por defecto; puede habilitarse con el modelo local \codigo{cross-encoder/mmarco-mMiniLMv2-L12-H384-v1} o con Jev vía OpenRouter. En la generación de T1 se utilizó Jev. Esta ejecución no permite atribuirle por separado un efecto sobre la calidad.
+
+\textbf{Salida.} Lista ordenada de IDs, puntuaciones o posiciones y texto suministrado al agente.
+
+\textbf{Control.} Los IDs recuperados deben pertenecer al proyecto; la colección vectorial se versiona por modelo y prefijos. Cuando se utiliza Jev, se registran para cada candidato su posición RRF, probabilidades devueltas, posición final y selección, además del proveedor, modelo, intentos, latencia, tokens y costo informado. Un fallo se comunica explícitamente y no activa otro reranker de manera silenciosa.
+
+\subsection{Etapa 3: generación estructurada}
+
+\textbf{Objetivo.} Producir propuestas de RF, RNF y HU respaldadas por evidencia.
+
+\textbf{Entrada.} Metadatos del proyecto, evidencia recuperada, contrato tipado, reglas del \emph{prompt} y artefactos generados previamente. La confirmación de la definición es una precondición; las decisiones del usuario participan como fragmentos citables si se recuperan, no mediante el envío íntegro del perfil a cada agente.
+
+\textbf{Operación.} El orquestador invoca agentes especializados en el orden RF--RNF--HU. Cada agente dispone de una tarea y consulta propia. Los artefactos ya generados se utilizan como contexto de coherencia, pero nunca como citas documentales.
+
+\textbf{Configuración.} La generación solicita a DeepSeek el modelo \codigo{deepseek-flash}, con razonamiento desactivado, temperatura 0.1, un máximo de 12\,000 tokens de salida y hasta tres intentos de validación. Antes de generar, \codigo{evidence-budget-v1} recomienda un máximo por tipo a partir de los fragmentos y sus indicios. El usuario puede ajustarlo: «hasta \(n\)» no obliga a producir \(n\) artefactos.
+
+\textbf{Salida.} Objetos tipados con identificador, tipo, título, enunciado, prioridad y su procedencia, estado, citas, relaciones y campos de verificación. Los RF declaran el patrón EARS y criterios de verificación; los RNF añaden categoría de calidad, métrica, unidad, umbral y método de verificación cuando constan en la evidencia; las HU conservan el patrón rol--objetivo--beneficio y criterios de aceptación.
+
+\textbf{Control.} La respuesta debe satisfacer el esquema y citar únicamente fragmentos permitidos. Una prioridad sin procedencia queda como \emph{No definida}. Si el número de artefactos supera el máximo elegido, se descarta el exceso y se registra el evento. Al completar cada tipo se guardan artefactos, recuperación y telemetría. Si el proceso se interrumpe, se reanuda desde el primer tipo pendiente con los límites y la configuración originales. Si se agotan los intentos de validación, se conserva el motivo del último rechazo.
+
+\subsection{Etapa 4: construcción de trazabilidad}
+
+\textbf{Objetivo.} Hacer inspeccionable la procedencia y la correspondencia interna.
+
+\textbf{Entrada.} Artefactos propuestos, catálogo vigente de fragmentos y decisiones confirmadas.
+
+\textbf{Operación.} \codigo{source_fragments} enlaza el artefacto con documentos o decisiones confirmadas; \codigo{related_artifacts} enlaza RF, RNF y HU. Ambos espacios se validan por separado.
+
+\textbf{Regla mínima.} Todo artefacto debe declarar al menos un fragmento existente. Una relación interna debe apuntar a otro artefacto del mismo proyecto. La existencia no prueba pertinencia semántica.
+
+\textbf{Salida.} Evidencia visible por artefacto y relaciones navegables en revisión y exportación.
+
+\textbf{Control.} Se comprueban pertenencia y existencia de los destinos. Las citas documentales y las relaciones entre artefactos no son intercambiables; la pertinencia del enlace requiere revisión humana.
+
+\subsection{Etapa 5: validación estructural}
+
+\textbf{Objetivo.} Comprobar los contratos antes de la evaluación experta.
+
+\textbf{Entrada.} Artefactos, contratos por tipo y catálogo vigente de fragmentos.
+
+\textbf{Operación.} Se identifican citas o relaciones ausentes e inexistentes, valores no permitidos, RF que no cumplen el patrón EARS declarado, RF o RNF sin criterio de verificación, RNF con datos de medición pendientes, prioridades sin procedencia, HU sin estructura mínima y HU sin criterios de aceptación. Parte de estas restricciones se aplica al recibir la salida del LLM y parte se consolida en el reporte del proyecto. Las ausencias producen observaciones para revisión y no provocan que el sistema invente información.
+
+\textbf{Salida.} Resultado general y observaciones asociadas con cada artefacto. El informe no lo modifica automáticamente.
+
+\textbf{Control.} Un incumplimiento del esquema se rechaza o se reintenta al recibir la respuesta; un defecto detectado por el reporte se mantiene como observación identificable para revisión. La conformidad estructural no acredita corrección del contenido.
+
+\subsection{Etapa 6: verificación de consistencia}
+
+\textbf{Objetivo.} Señalar indicios de redundancia o clasificación inconsistente para revisión humana.
+
+\textbf{Entrada.} Conjunto vigente de RF, RNF y HU y umbrales configurados.
+
+\textbf{Operación.} Se calcula similitud de Jaccard entre artefactos del mismo tipo y, con un umbral separado, entre tipos distintos. También se aplican reglas conservadoras para detectar RNF con redacción funcional.
+
+\textbf{Parámetros iniciales.} Umbral de 0.72 para duplicados del mismo tipo y 0.55 para duplicados cruzados. Son heurísticas configurables y no reglas universales de calidad.
+
+\textbf{Salida.} Pares candidatos, puntuación, motivo y observaciones. Ninguna alerta fusiona, reclasifica o descarta un artefacto.
+
+\textbf{Control.} El analista inspecciona los pares y la evidencia antes de decidir un cambio. La ausencia de alertas no garantiza ausencia de contradicciones semánticas, que se examinan en la revisión del conjunto.
+
+\section{Control posterior: revisión y exportación}
+
+El usuario puede editar o reclasificar un artefacto, o solicitar una propuesta sustentada. En este último caso, la versión vigente solo cambia al aceptar la propuesta. Una reclasificación actualiza el identificador y las relaciones afectadas; los cambios se versionan y se vuelven a validar. Las observaciones señalan qué revisar, pero no corrigen el contenido por sí solas.
+
+La aprobación conjunta requiere confirmación. Cambiar una prioridad, de forma individual o masiva, registra una decisión humana; aprobar no equivale a resolver las observaciones.
+
+De manera opcional, Jev puede ejecutar una validación semántica separada sobre el respaldo de las citas. Opera exclusivamente en modo \emph{shadow}: clasifica el respaldo y conserva su auditoría, pero no edita, aprueba, rechaza ni reclasifica artefactos. Una modificación posterior del artefacto o de su evidencia marca el informe como obsoleto. Este piloto no sustituye la validación determinista ni el juicio experto del experimento.
+
+La exportación produce JSON para análisis y DOCX para lectura. El DOCX presenta cada artefacto en una ficha tabular propia de su tipo y permite contrastar sus citas mediante una matriz con la fuente y el extracto correspondiente. Los datos sin sustento quedan pendientes.
+
+\section{Tratamiento de incidencias}
+
+\begin{table}[H]
+  \centering
+  \caption[Reglas de tratamiento de incidencias]{Reglas de tratamiento de incidencias. Indica qué condición debe detener el flujo, cuándo puede reanudarse una etapa y qué observaciones se conservan para revisión humana, en lugar de tratarlas como errores de ejecución.}
+  \label{tab:incidencias-proceso}
+  \small
+  \begin{tabularx}{\textwidth}{p{4.1cm}YY}
+    \toprule
+    Situación & Respuesta automática & Acción posterior \\
+    \midrule
+    Formato no admitido, extracción vacía o fuente duplicada & Rechazar la fuente e informar la causa. & Convertir, corregir o seleccionar otra fuente. \\
+    Cambio de fuente tras definición & Invalidar perfil confirmado y resultados dependientes. & Repetir análisis y confirmación. \\
+    Contradicción sin decisión humana & Bloquear confirmación si falta una respuesta obligatoria; no resolver automáticamente su significado. & Obtener aclaración, confirmar una exclusión explícita del alcance o posponer la confirmación. \\
+    Esquema LLM inválido & Reintentar con el error de validación hasta el máximo. & Corregir configuración o revisar proveedor si falla. \\
+    Interrupción tras completar un lote o agente & Conservar el punto de control compatible. & Reanudar sin repetir los resultados ya validados. \\
+    Cita o relación inválida & Rechazar durante validación tipada o registrar incidencia. & Regenerar o editar con evidencia válida. \\
+    Posible duplicado o clasificación dudosa & Emitir alerta sin modificar. & Revisar y decidir consolidación o clase. \\
+    Cambio de modelo vectorial & Usar una colección versionada compatible. & Reindexar en el nuevo espacio. \\
+    Error de proveedor & Finalizar la ejecución como fallida y conservar el mensaje. & Reintentar cuando el servicio esté disponible. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\section{Registros de evidencia}
+
+\begin{table}[H]
+  \centering
+  \caption[Evidencia conservada por ReqLab]{Evidencia conservada por ReqLab. Relaciona cada evidencia con el registro que permite inspeccionarla: fuente y fragmento, decisión confirmada, contexto recuperado, resultado o incidencia. Estos registros sirven para seguir el proceso, no para certificar la calidad de las salidas.}
+  \label{tab:salidas-corrida}
+  \small
+  \begin{tabularx}{\textwidth}{p{4.0cm}Y}
+    \toprule
+    Registro & Contenido \\
+    \midrule
+    Proyecto y fuentes & Metadatos, originales, tipo, huella, estado y fragmentos. \\
+    Definición & Perfil provisional, evidencia, preguntas, respuestas y confirmación. \\
+    Artefactos y versiones & RF, RNF, HU, citas, relaciones, cambios y origen de revisión. \\
+    Validación & Incidencias, duplicados, umbrales y observaciones por artefacto. \\
+    Ejecuciones & Fase, agente, estado, configuración, latencia, tokens, intentos y errores. \\
+    Puntos de control & Huella de entrada, lote o tipo completado, resultado reutilizable y ejecución de origen. \\
+    Auditoría Jev & Candidatos, posiciones, probabilidades, modelo, proveedor, intentos, consumo, costo informado y latencia. \\
+    Exportaciones & Representación JSON o documento DOCX descargable. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\section{Medidas de verificación}
+
+\begin{longtable}{p{4.0cm}p{5.8cm}p{4.8cm}}
+  \caption[Medidas definidas para verificar el proceso]{Medidas definidas para verificar el proceso. Operacionaliza los controles de cada etapa mediante unidades y reglas de cálculo. Las medidas permiten comprobar integridad y cobertura del proceso; no sustituyen la evaluación semántica de los requisitos.}
+  \label{tab:medidas-proceso}\\
+  \toprule
+  Necesidad & Medida & Criterio del proyecto \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Necesidad & Medida & Criterio del proyecto \\
+  \midrule
+  \endhead
+  Especificación del proceso & Etapas del OE2 con propósito, entrada, operación, salida, control y medida / 6 \(\times 100\) & Meta documental de 100\,\%; no equivale a dictamen favorable. \\
+  Segmentación & Fragmentos con ID único y fuente existente / fragmentos producidos \(\times 100\) & Meta operativa de 100\,\%. \\
+  Recuperación auditable & Llamadas con consulta, configuración y lista de IDs recuperados registrada / llamadas de recuperación \(\times 100\) & Meta de 100\,\% en la corrida experimental. \\
+  Generación conforme & Artefactos aceptados por el esquema tipado / artefactos persistidos \(\times 100\) & Meta estructural de 100\,\%; no demuestra calidad semántica. \\
+  Validación trazable & Artefactos incluidos en el reporte vigente / artefactos del conjunto \(\times 100\) & Meta de 100\,\%; contabilizar por separado los defectos detectados. \\
+  Consistencia inspeccionable & Alertas con IDs de afectados, motivo y puntuación cuando procede / alertas emitidas \(\times 100\) & Meta de 100\,\% si hay alertas; sin alertas, no aplica. \\
+  Cobertura del análisis de definición & Fragmentos documentales analizados / fragmentos disponibles \(\times 100\) & Meta de 100\,\% según el registro de cobertura. \\
+  Cobertura de trazabilidad & Artefactos con al menos una cita válida / total \(\times 100\) & Meta operativa de 100\,\% antes de evaluación. \\
+  Integridad de citas & Artefactos con cita inválida / total \(\times 100\) & Meta de 0\,\%; cualquier caso requiere revisión. \\
+  Integridad de relaciones & Relaciones inexistentes / relaciones declaradas \(\times 100\) & Meta de 0\,\%. \\
+  Conformidad de HU & HU con estructura y criterios válidos / total de HU \(\times 100\) & Meta operativa de 100\,\%. \\
+  Registro de configuración & Parámetros funcionales registrados directamente / parámetros enumerados para la auditoría \(\times 100\) & Meta de 100\,\%; distinguir datos directos de los reconstruidos. \\
+  \bottomrule
+  \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
+\end{longtable}
+
+Los porcentajes son criterios de aceptación de esta investigación. Las normas orientan cómo definir y comunicar medidas, pero no establecen esos umbrales de forma universal.
+
+Para concretar el denominador del registro de configuración se definió retrospectivamente una lista de 26 campos: cinco del LLM (modelo, URL, modo de razonamiento, límite de salida y temperatura), tres de embeddings (modelo y dos prefijos), tres de reranking (habilitación, proveedor y modelo), cuatro de recuperación (método, \(top\_k\) y dos pesos), dos de segmentación (tamaño y solapamiento), tres de definición (límite del lote, trabajadores y máximo de preguntas), dos umbrales de consistencia, la versión común de instrucciones y tres presupuestos de generación. Esta medida inspecciona parámetros funcionales seleccionados; no acredita repetición exacta del resultado ni mide rendimiento del equipo. Su valor se reporta en la Tabla~\ref{tab:medidas-oe2-observadas}.
+
+\section{Verificación del objetivo específico 2}
+
+El objetivo 2 se considera desarrollado cuando sus seis etapas disponen de propósito, entrada, operación, salida, control y medida; se especifica el tratamiento de errores; la definición previa y revisión posterior tienen límites claros; y los contratos permiten seguir la procedencia. La Tabla~\ref{tab:verificacion-oe2} presenta la revisión técnica de suficiencia y continuidad; queda pendiente su comprobación académica. Las medidas de la ejecución conservada ilustran la aplicación del proceso, sin sustituir la revisión de la especificación, la aceptación del prototipo ni la evaluación semántica de OE4. Un denominador vacío se reporta como no aplicable o no calculable, nunca como cumplimiento automático.

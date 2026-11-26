@@ -1,0 +1,89 @@
+% !TEX root = main.tex
+\thispagestyle{empty}
+\begingroup
+  \centering
+  \includegraphics[width=10.28cm]{ucuenca-portada.png}\par
+  \vspace{0.10cm}
+  {\fontsize{18}{22}\selectfont\bfseries\universidad\par}
+  \vspace{0.46cm}
+  {\fontsize{14}{18}\selectfont\facultad\par}
+  \vspace{0.50cm}
+  {\fontsize{14}{18}\selectfont\carrera\par}
+  \vspace{0.5cm}
+  \begin{singlespace}
+    {\fontsize{12}{15}\selectfont\bfseries\tituloTesis\par}
+  \end{singlespace}
+\endgroup
+\vspace{1.00cm}
+\noindent\hfill
+\begin{minipage}{0.372\textwidth}
+  \singlespacing
+  \raggedright
+  Trabajo de titulación previo a la\\
+  obtención del título de\\
+  \tituloProfesional
+\end{minipage}\par
+\vspace{1.45cm}
+\begin{singlespace}
+  \textbf{Autor:}\par
+  \vspace{0.22cm}
+  \autorTesis\par
+  \vspace{0.72cm}
+  \textbf{Directora:}\par
+  \vspace{0.22cm}
+  \tutoraTesis\par
+  \vspace{0.22cm}
+  ORCID: \href{https://orcid.org/\orcidTutora}{%
+    \includegraphics[height=0.42cm]{orcid.png}\hspace{0.15em}\orcidTutora}
+\end{singlespace}
+\vfill
+\begin{center}
+  \textbf{\ciudadTesis}\par
+  \vspace{6bp}
+  \fechaTesis
+\end{center}
+\vspace*{\dimexpr1.1cm+3bp\relax}
+\clearpage
+
+\newcommand{\licenciasInstitucionales}{%
+  \href{https://creativecommons.org/licenses/by-nc/4.0/}{%
+    \includegraphics[width=2.44cm]{cc-marca.png}\enspace
+    \includegraphics[width=2.51cm]{cc-by-nc.png}}%
+  \par\smallskip
+}
+
+{\setlength{\espacioTrasTituloInstitucional}{0pt}\chapter*{Resumen}}
+\phantomsection
+\addcontentsline{toc}{chapter}{Resumen}
+La información para el levantamiento de requisitos suele quedar dispersa en entrevistas, correos y documentos sin una estructura común. Este trabajo diseña e implementa ReqLab, una arquitectura multiagente que genera requisitos funcionales, requisitos no funcionales e historias de usuario mediante recuperación contextual y conserva enlaces entre los artefactos y sus fuentes. Se evaluó su funcionamiento en SIGSAT, un caso de estudio principalmente sintético con 16 fuentes y un catálogo de 135 fragmentos documentales y 18 aclaraciones confirmadas. El prototipo superó 24 de 24 pruebas de aceptación funcional en los escenarios evaluados. La ejecución multiagente produjo 63 artefactos y la elaboración manual produjo 20; todos presentaron al menos una cita a un identificador existente. Esa cobertura formal no demuestra que todas las citas sean pertinentes ni que se hayan representado todas las necesidades. Una revisión complementaria con un modelo de lenguaje identificó posibles omisiones y contradicciones para contrastar con las fuentes y el juicio humano. Los resultados respaldan la viabilidad del flujo y de su trazabilidad formal en el caso estudiado.
+
+\smallskip
+\hspace*{1.27cm}\emph{Palabras clave del autor:} ingeniería de requisitos, sistemas multiagente, recuperación contextual, trazabilidad
+
+\vfill
+\begin{singlespace}
+  \footnotesize
+  \licenciasInstitucionales
+  El contenido de esta obra corresponde al derecho de expresión de los autores y no compromete el pensamiento institucional de la Universidad de Cuenca ni desata su responsabilidad frente a terceros. Los autores asumen la responsabilidad por la propiedad intelectual y los derechos de autor.\par
+  \smallskip
+  \textbf{Repositorio Institucional:} \url{https://dspace.ucuenca.edu.ec/}
+\end{singlespace}
+\clearpage
+
+{\setlength{\espacioTrasTituloInstitucional}{0pt}\chapter*{Abstract}}
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+Requirements elicitation information is often scattered across interviews, emails, and documents without a common structure. This work designs and implements ReqLab, a multi-agent architecture that generates functional requirements, non-functional requirements, and user stories through contextual retrieval and preserves links between artifacts and their sources. Its operation was evaluated on SIGSAT, a primarily synthetic case study with 16 sources and a catalog of 135 document fragments and 18 confirmed clarifications. The prototype passed 24 out of 24 functional acceptance tests in the scenarios evaluated. The multi-agent run produced 63 artifacts and the manual process produced 20; all included at least one citation to an existing identifier. This formal coverage does not show that all citations are relevant or that all needs are represented. An additional review by a language model identified potential omissions and contradictions to check against the sources and human judgments. The results support the feasibility of the workflow and its formal traceability in the case studied.
+
+\smallskip
+\hspace*{1.27cm}\emph{Author Keywords:} requirements engineering, multi-agent systems, contextual retrieval, traceability
+
+\vfill
+\begin{singlespace}
+  \footnotesize
+  \licenciasInstitucionales
+  The content of this work corresponds to the right of expression of the authors and does not compromise the institutional thinking of the University of Cuenca, nor does it release its responsibility before third parties. The authors assume responsibility for the intellectual property and copyrights.\par
+  \smallskip
+  \textbf{Institutional Repository:} \url{https://dspace.ucuenca.edu.ec/}
+\end{singlespace}
+\clearpage

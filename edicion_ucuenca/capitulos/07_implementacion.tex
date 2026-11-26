@@ -1,0 +1,155 @@
+% !TEX root = ../main.tex
+\chapter{Implementación del prototipo}
+\label{cap:implementacion}
+
+\section{Estado y alcance de la implementación}
+
+Este capítulo identifica los módulos que implementan la arquitectura, los datos que conservan y las pruebas que permiten comprobar su funcionamiento. SIGSAT es el caso de evaluación, no una dependencia del núcleo: las fuentes y decisiones de cada proyecto determinan su contenido.
+
+La versión documentada de la API es 0.3.0. El prototipo completó la aceptación funcional de OE3 con la evidencia que se presenta en el Capítulo~\ref{cap:evaluacion}. La versión corregida para el cierre se distingue de la versión utilizada en T1.
+
+\section{Tecnologías y despliegue}
+
+\begin{table}[H]
+  \centering
+  \caption[Tecnologías principales del prototipo]{Tecnologías principales del prototipo. Identifica qué tecnología presta cada servicio y distingue la interfaz, el núcleo local y los proveedores semánticos externos.}
+  \label{tab:tecnologias-prototipo}
+  \small
+  \begin{tabularx}{\textwidth}{p{3.5cm}p{4.0cm}Y}
+    \toprule
+    Capa & Tecnología & Función \\
+    \midrule
+    Presentación & Angular y TypeScript & Interfaz por proyectos y etapas reutilizables. \\
+    API & FastAPI y Pydantic & Servicios HTTP, validación de solicitudes y contratos tipados. \\
+    Aplicación & Python & Orquestación, agentes, extracción, recuperación y validación. \\
+    Persistencia relacional & SQLite & Estado, preguntas, artefactos, versiones, ejecuciones y reportes. \\
+    Persistencia vectorial & ChromaDB & Embeddings e índice semántico aislado por proyecto. \\
+    Procesamiento semántico local & sentence-transformers & Embeddings locales y reranking opcional. \\
+    Servicios semánticos externos & DeepSeek y Jev vía OpenRouter & Interpretación, generación, revisión y opciones de reranking o validación semántica. \\
+    Documentos & pypdf y python-docx & Extracción de PDF/DOCX y exportación DOCX. \\
+    Despliegue & Docker Compose y Nginx & Contenedores de API e interfaz con volumen persistente. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+La clave del proveedor se lee desde variables de entorno y no se incorpora al repositorio ni al documento de tesis. Docker Compose expone la interfaz y la API, y monta el directorio de datos para conservar proyectos entre reinicios.
+
+\section{Organización del código}
+
+\begin{table}[H]
+  \centering
+  \caption[Módulos del prototipo]{Módulos del prototipo. Localiza la implementación de las responsabilidades por módulo. La separación distingue la coordinación de la extracción, la generación, la persistencia y la exportación.}
+  \label{tab:modulos-prototipo}
+  \small
+  \begin{tabularx}{\textwidth}{p{4.8cm}p{3.5cm}Y}
+    \toprule
+    Módulo & Elemento principal & Responsabilidad \\
+    \midrule
+    Frontend Angular & Componentes, rutas y estado & Proyectos, fuentes, definición, generación y revisión. \\
+    \codigo{api/routers} & Rutas FastAPI & Contratos HTTP por recurso y caso de uso. \\
+    \codigo{services.py} & Servicio de aplicación & Coordinación transaccional del flujo. \\
+    \codigo{documents.py} & Extracción y segmentación & PDF, DOCX, TXT, Markdown y texto pegado. \\
+    \codigo{vector_store.py} & Repositorio y recuperador híbrido & Índice, embeddings, RRF y reranking. \\
+    \codigo{retrieval.py} & TfidfRetrievalAgent & Recuperación léxica local. \\
+    \codigo{jev_reranker.py} & JevReranker & Reordenamiento remoto opcional y auditoría de candidatos. \\
+    \codigo{agents.py} & Agentes y contratos & Definición, RF, RNF, HU y revisión. \\
+    \codigo{llm.py} y \codigo{llm_schemas.py} & Cliente y esquemas Pydantic & Invocación, validación, reintentos y telemetría. \\
+    \codigo{validation.py} & Validador de trazabilidad & Citas, relaciones, estructura y duplicados. \\
+    \codigo{semantic_validation.py} y \codigo{typesafe_client.py} & Piloto Jev & Evaluación semántica en modo \emph{shadow} y cliente remoto desacoplado. \\
+    \codigo{storage.py} & SQLiteRepository & Persistencia, migraciones e historial. \\
+    \codigo{exporters.py} & Exportadores & Salidas JSON y DOCX. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\section{Gestión de proyectos y fuentes}
+
+La pantalla inicial permite crear, listar, archivar, desarchivar y eliminar proyectos. El archivado es reversible y no elimina sus datos. Cada proyecto mantiene un estado coherente con el flujo, y se impiden operaciones destructivas mientras la generación está en curso.
+
+Las fuentes pueden cargarse como archivos o registrarse pegando texto con un título y tipo. La extracción admite PDF textual, DOCX, TXT y Markdown. El sistema calcula una huella SHA--256 para evitar duplicados, conserva el original, genera un código de fuente y permite previsualizar o eliminar el documento. Al eliminarlo también se retiran sus vectores y se invalidan la definición y resultados dependientes.
+
+\section{Segmentación e indexación incremental}
+
+\codigo{TextSegmentationService} recibe \codigo{source_kind} y aplica reglas acordes al contenido: correo, entrevista, conversación, notas o documento general. Si una unidad natural excede el tamaño máximo, utiliza ventanas con solapamiento. Cada fragmento conserva un ID generado y la referencia a su fuente.
+
+\codigo{ChromaProjectVectorStore} calcula embeddings locales y realiza \emph{upsert} o eliminación selectiva. De esta forma, una nueva fuente no obliga a recalcular todo el proyecto. La colección incluye una huella del modelo y de los prefijos de consulta/pasaje; si cambia el espacio vectorial se utiliza una colección compatible y se evita mezclar dimensiones.
+
+\section{Etapa de definición}
+
+\codigo{ProjectDefinitionAgent} evita asumir que la información importante se encuentra en los primeros fragmentos. Divide el corpus completo en lotes configurables de 18\,000 caracteres y utiliza hasta tres trabajadores para analizarlos en paralelo. Cada lote completado se almacena como punto de control junto con una huella de su contenido. Después consolida localmente las coincidencias textuales por dimensión, reúne sus citas y conserva por separado las formulaciones distintas. Con esa entrada construye un perfil provisional y formula preguntas para dimensiones ausentes o de baja confianza, contradicciones y decisiones relevantes. Si falla la síntesis final, el siguiente intento reutiliza los lotes cuya huella no cambió y repite únicamente la operación pendiente.
+
+Al confirmar la definición, la API guarda las respuestas en SQLite y las indexa como fragmentos \codigo{USR-DEF-*}. Los campos de definición admiten hasta 20\,000 caracteres. Cambiar una fuente invalida la confirmación. Si ya existen resultados, Angular advierte antes de reiniciar la generación y la API exige \codigo{reset_generation}: se conservan fuentes y respuestas, pero se eliminan los artefactos, versiones, observaciones y ejecuciones de generación anteriores.
+
+La API rechaza respuestas obligatorias vacías; no puede determinar si su contenido resuelve una contradicción. Esa decisión corresponde al usuario, según el procedimiento del Capítulo~\ref{cap:proceso}.
+
+\section{Recuperación híbrida}
+
+\codigo{HybridRetrievalAgent} combina una lista léxica TF--IDF con una lista semántica obtenida desde ChromaDB. Los resultados se fusionan mediante RRF y pesos configurables. El soporte de prefijos distintos para consultas y pasajes permite utilizar correctamente familias de embeddings que requieren esa convención. Cuando el reranker está habilitado, la configuración del proyecto selecciona el \emph{cross-encoder} multilingüe local o Jev vía OpenRouter antes de limitar el contexto. La selección se conserva en SQLite y se incluye en la instantánea experimental.
+
+El reranker Jev registra todos los candidatos considerados, su posición y puntuación RRF, las probabilidades de relevancia y evidencia útil, el promedio aplicado, la posición final y la selección. También conserva modelo solicitado y servido, proveedor, intentos, tokens, costo informado y latencia. Los errores 429 y 5xx se reintentan de forma acotada; si el servicio falla no se sustituye silenciosamente por el modelo local.
+
+Cada contrato define una consulta orientada a su tipo de artefacto. La consulta y el número de fragmentos seleccionados se registran para interpretar la ejecución; la comparación M0--T1 no aísla el efecto de cada consulta.
+
+\section{Generación multiagente}
+
+El servicio ejecuta tres instancias de \codigo{SpecializedGenerationAgent} en secuencia: RF, RNF y HU. Cada una recibe un contrato con identificador, tarea, reglas y consulta de recuperación. Los artefactos consolidados en pasos anteriores se añaden como contexto para reducir aislamiento y favorecer relaciones, pero el \emph{prompt} prohíbe convertirlos en \codigo{source_fragments}. Al completar cada tipo, el servicio persiste sus artefactos, recuperación y telemetría como punto de control. Una ejecución interrumpida puede continuar desde el primer agente pendiente y reutiliza los límites y la configuración de la corrida original.
+
+El módulo \codigo{generation_budget.py} calcula los intervalos por tipo. Angular obtiene las recomendaciones con una petición GET y envía a la API los tres máximos elegidos. El campo \codigo{limit_per_type} se conserva para clientes anteriores. Al finalizar, la pantalla distingue el máximo solicitado de la cantidad efectivamente producida. Ambas cifras quedan disponibles para interpretar la corrida.
+
+Los modelos Pydantic comprueban el contrato específico del tipo de artefacto (Tabla~\ref{tab:contratos-arquitectura}). El ejemplo JSON del \emph{prompt} usa identificadores autorizados para esa consulta. Si una respuesta infringe el esquema, el cliente devuelve el error al modelo para un nuevo intento. Agotado el máximo configurado, se registra el último rechazo; no hay una llamada posterior que permita omitir la validación.
+
+\section{Validación, revisión y exportación}
+
+La secuencia de generación facilita compartir contexto, pero también puede propagar una interpretación errónea de RF hacia RNF o HU. La separación entre contexto generado y fragmentos citables limita la confusión de procedencia, sin eliminar ese riesgo. Su inspección semántica corresponde a la revisión humana y al análisis de errores del experimento.
+
+\codigo{TraceabilityConsistencyAgent} verifica citas y relaciones, conformidad EARS de RF, criterios de verificación, completitud de medición de RNF, procedencia de prioridad, conformidad de HU, indicios de clasificación y duplicación. Los posibles duplicados se separan entre pares del mismo tipo y pares cruzados. Cada observación se asocia con los artefactos correspondientes y la interfaz la presenta como alerta, no como corrección automática.
+
+Cada observación enlaza con el artefacto afectado. La edición manual crea una versión; \codigo{RevisionAgent}, en cambio, guarda una propuesta separada hasta que el usuario la acepta. Una reclasificación también versiona las relaciones afectadas y desencadena una nueva validación.
+
+El gestor de prioridades y la edición individual registran la misma procedencia humana. La aprobación masiva exige confirmación y no elimina el historial de observaciones.
+
+El piloto opcional de validación semántica envía a Jev el artefacto y sus fragmentos citados, y almacena un informe independiente sobre respaldo conjunto y aporte de cada enlace. Funciona solo en modo \emph{shadow}: no cambia contenido, clasificación ni estado, y se marca como obsoleto cuando cambian el artefacto o sus citas.
+
+El módulo \codigo{exporters.py} genera las salidas JSON y DOCX a partir de los artefactos y enlaces persistidos; el formato documental se especifica en el Capítulo~\ref{cap:proceso}.
+
+\section{Observabilidad y reproducibilidad}
+
+Cada agente y el orquestador registran inicio, fin, estado y error. Las llamadas al LLM capturan latencia, tokens reportados por el proveedor e intentos de validación. La ejecución principal agrega esas medidas y almacena una instantánea del modelo, embeddings, prefijos, proveedor y modelo de reranking, pesos de RRF, \(top\_k\), tamaño de fragmento, solapamiento, umbrales y versión de \emph{prompts}. La interfaz separa el consumo registrado para definición, generación, revisiones, validación semántica y Jev.
+
+La telemetría permite auditar costos y comparar ejecuciones, pero no se interpreta como medida directa de calidad. Si el proveedor no informa tokens, el valor se registra como no disponible y no como cero.
+
+\section{Pruebas implementadas}
+
+La suite del repositorio completó 67 de 67 pruebas sin omisiones, incluida la exportación DOCX. Otras 12 pruebas controladas verificaron casos de la matriz, como la igualdad de contenido y procedencia entre exportaciones y el registro de las decisiones de revisión. Estas pruebas no consumen proveedores externos.
+
+\begin{table}[H]
+  \centering
+  \caption[Cobertura actual de pruebas automatizadas]{Cobertura actual de pruebas automatizadas. Agrupa las capacidades verificadas por pruebas automatizadas. No debe confundirse con el recuento de casos de aceptación funcional ni con el juicio experto sobre las salidas.}
+  \label{tab:pruebas-prototipo}
+  \begin{singlespace}
+  \small
+  \begin{tabularx}{\textwidth}{p{5.2cm}Y}
+    \toprule
+    Área & Propiedades verificadas \\
+    \midrule
+    Proyectos y fuentes & Creación, archivo, eliminación, vista previa, duplicados e invalidación. \\
+    Segmentación & Transmisión del tipo de fuente y conservación de unidades contextuales. \\
+    Recuperación & Prefijos de consulta/pasaje, \(top\_k\), reranking local/Jev, auditoría de candidatos e índice incremental. \\
+    Definición & Cobertura de todos los fragmentos por lotes, consolidación local, puntos de control, preguntas, respuestas y fragmentos confirmados. \\
+    Generación & Orden de agentes, esquemas, presupuestos independientes, puntos de control, reanudación, diagnóstico de reintentos y relaciones. \\
+    Telemetría & Latencia, intentos, consumo por fase y agregación sin duplicar ejecuciones reutilizadas. \\
+    Validación y revisión & Citas, relaciones, duplicados, piloto semántico, reinicio explícito, edición, prioridad masiva, aprobación y versiones. \\
+    Flujo web y exportación & Endpoints principales, navegación Angular y exportación tabular JSON/DOCX. \\
+    \bottomrule
+  \end{tabularx}
+  \end{singlespace}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+La compilación de producción de Angular finalizó con un aviso no bloqueante de tamaño. La prueba de navegador en Docker complementó las pruebas automatizadas de código y la ejecución real de T1.
+
+\section{Aceptación funcional del prototipo}
+
+La aceptación reunió tres fuentes: la ejecución real conservada de T1 con el corpus SIGSAT-1.0, pruebas controladas con almacenamiento temporal y un recorrido de navegador en Docker con un volumen exclusivo de prueba. En este último recorrido se simularon las respuestas del modelo y el índice vectorial para verificar las acciones de interfaz y persistencia sin repetir T1. Se conservaron los resultados de los 24 casos y el registro de la incidencia corregida de revisión asistida.
