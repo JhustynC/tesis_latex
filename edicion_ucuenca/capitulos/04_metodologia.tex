@@ -37,11 +37,17 @@ El corpus cubre recepción, clasificación, prioridad, acuerdos de servicio, asi
     Fuentes & Forma & Aporte principal & Dificultad intencional \\
     \midrule
     SRC-001--SRC-002 & Correo TXT y procedimiento DOCX & Problema, alcance, flujo vigente, participantes y excepciones. & Información distribuida entre dirección y operación. \\
+  \separarFila
     SRC-003--SRC-005 & Tres entrevistas simuladas en TXT & Recepción, trabajo de campo, cliente, agenda, evidencias y permisos. & Lenguaje oral, preferencias y decisiones sin confirmar. \\
+  \separarFila
     SRC-006--SRC-008 & Conversación TXT, catálogo DOCX y acuerdo PDF & Práctica cotidiana, prioridades y niveles de servicio. & Terminología variable y reglas condicionales. \\
+  \separarFila
     SRC-009--SRC-011 & Informe y minuta Markdown, correos TXT & Reaperturas, proveedores, acuerdos y exclusiones. & Propuestas no aprobadas y contradicciones. \\
+  \separarFila
     SRC-012--SRC-014 & Nota DOCX y dos registros TXT & Privacidad, seguridad, legado y perspectiva del cliente. & Datos incompletos, repetición y contenido semiestructurado. \\
+  \separarFila
     SRC-015 & Resolución pública PDF & Condiciones sobre transferencia o comunicación de datos personales. & Interpretación normativa dependiente del contexto. \\
+  \separarFila
     SRC-016 & Resultados de piloto Markdown & Conectividad, reintentos, rendimiento, accesibilidad y sesión. & Observaciones técnicas todavía sujetas a decisión. \\
     \bottomrule
   \end{tabularx}
@@ -57,6 +63,7 @@ El corpus cubre recepción, clasificación, prioridad, acuerdos de servicio, asi
     Aspecto & Propuesta & Realización y alcance \\
     \midrule
     Fuentes & De 8 a 10 documentos y de 3 a 5 entrevistas de 10 a 15 minutos. & Tres entrevistas simuladas y 13 fuentes de otros géneros. Se amplió el componente documental. Las duraciones indicadas en los diálogos pertenecen al escenario; no son tiempos medidos (SRC-003 indica 52 minutos). \\
+  \separarFila
     Roles & Agentes especializados, entre otros, en segmentación y recuperación. & La segmentación y la recuperación se implementaron como servicios compartidos. Proporcionan unidades citables y evidencia a los roles especializados sin requerir otra llamada generativa. \\
     \bottomrule
   \end{tabularx}
@@ -89,6 +96,7 @@ La unidad de entrada es el fragmento textual identificado por ReqLab, incluido u
     Código & Función & Procedimiento & Evidencia generada \\
     \midrule
     M0 & Línea base manual & Un analista revisa el corpus y la definición confirmada, y produce RF, RNF, HU y trazas con la guía común, sin asistencia generativa. & Artefactos, trazas, tiempo, correcciones y observaciones. \\
+  \separarFila
     T1 & Tratamiento multiagente & Con la definición ya confirmada, ReqLab recupera evidencia y genera los tres tipos mediante agentes especializados. Se evalúa el contenido original, sin edición posterior. & Artefactos, evidencia recuperada, trazas, relaciones, validación y metadatos de ejecución. \\
     \bottomrule
   \end{tabularx}
@@ -109,13 +117,21 @@ M0 es la especificación que una analista elaboró manualmente según la guía, 
     Tipo & Variable & Operacionalización \\
     \midrule
     Independiente & Procedimiento de producción & M0 o T1. \\
+  \separarFila
     Dependiente & Coherencia & Ausencia de contradicción interna y correspondencia comprensible entre elementos. \\
+  \separarFila
     Dependiente & Completitud & Cobertura de la información relevante identificada por los expertos. \\
+  \separarFila
     Dependiente & Trazabilidad & Existencia y pertinencia de enlaces artefacto--fragmento. \\
+  \separarFila
     Dependiente & Calidad & Claridad, singularidad, verificabilidad, corrección y conformidad estructural. \\
+  \separarFila
     Dependiente & Esfuerzo & Tiempo de producción, revisión y cantidad de correcciones requeridas. \\
+  \separarFila
     Control & Entrada & Mismo corpus, huellas de archivos, catálogo versionado de fragmentos, perfil confirmado y respuestas de definición. \\
+  \separarFila
     Control & Reglas & Mismos tipos de artefacto, guía y rúbrica. Solo T1 aplica esquemas ejecutables y presupuestos por tipo. \\
+  \separarFila
     Control & T1 & Versión de código, modelo, \emph{prompts}, recuperación, segmentación y umbrales congelados. \\
     \bottomrule
   \end{tabularx}
@@ -165,8 +181,11 @@ La confirmación de la definición en la aplicación precedió a T1. La conserva
   \midrule
   \endhead
   OE1 & Arquitectura, agentes, roles, flujos, contratos y decisiones. & Lista de comprobación del estudio, orientada por ISO/IEC/IEEE 42010:2022. Contraste entre diseño, código y pruebas. & Vistas consistentes, responsabilidades cubiertas y revisión académica. \\
+  \separarFila
   OE2 & Proceso de segmentación, recuperación, generación, trazabilidad, validación y consistencia. & Lista de comprobación del estudio, orientada por ISO/IEC/IEEE 29148:2018. Medidas propias del estudio, orientadas por ISO/IEC/IEEE 15939:2017. & Etapas con propósito, entradas, operaciones, salidas, controles y medidas. \\
+  \separarFila
   OE3 & Prototipo funcional web. & Pruebas de aceptación sobre proyectos, ingesta heterogénea, definición, generación, revisión, trazabilidad y exportación. & Matriz de pruebas, registros reproducibles y corrida integral. \\
+  \separarFila
   OE4 & Resultados de M0 y T1. & Métricas automáticas, rúbrica experta, comparación descriptiva y análisis de errores. & Tablas, acuerdo, discusión y amenazas a la validez. \\
   \bottomrule
   \multicolumn{4}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
@@ -248,12 +267,19 @@ La Tabla~\ref{tab:rubrica-expertos} presenta la escala ordinal aplicada: 1, insu
   \midrule
   \endhead
   Coherencia del artefacto & Contradice la necesidad o el alcance confirmado. & Mezcla necesidades o introduce contenido relevante no sustentado. & Responde a la necesidad, con una desviación localizada que no altera su sentido. & Responde a la necesidad y al alcance sin desviaciones identificadas. \\
+  \separarFila
   Completitud del artefacto & No permite identificar la necesidad o el comportamiento requerido. & Faltan condiciones o campos pertinentes que impiden usarlo sin aclaraciones importantes. & Falta un detalle menor; la necesidad y sus condiciones esenciales se entienden. & Incluye los elementos pertinentes sustentados y hace explícitas las decisiones pendientes. \\
+  \separarFila
   Coherencia del conjunto & Contradice el alcance confirmado. & Introduce o mezcla necesidades relevantes sin sustento. & Existe una desviación localizada menor. & Alineado con el alcance y las necesidades, sin desviaciones identificadas. \\
+  \separarFila
   Completitud del conjunto & Omite un proceso o necesidad central del alcance. & Presenta varias omisiones relevantes respaldadas por las fuentes. & Presenta omisiones localizadas que no eliminan un proceso central. & No se identifican omisiones pertinentes al contrastar corpus, alcance y decisiones. \\
+  \separarFila
   Claridad & Admite interpretaciones incompatibles o carece de sentido preciso. & Contiene ambigüedades importantes o combina varias necesidades sin delimitar. & Se entiende, con una ambigüedad localizada corregible. & Enunciado preciso y comprensible, sin ambigüedades identificadas. \\
+  \separarFila
   Verificabilidad & No permite determinar cómo comprobar el cumplimiento. & Criterios vagos o incompatibles; faltan datos decisivos. & Existe una comprobación observable con un ajuste menor pendiente. & Criterios observables y pertinentes; datos necesarios sustentados. \\
+  \separarFila
   Consistencia del conjunto & Contiene reglas mutuamente incompatibles sobre un aspecto central. & Hay conflictos o duplicaciones relevantes entre artefactos. & Hay un conflicto o redundancia localizado, sin incompatibilidad central. & No se identifican conflictos ni duplicaciones injustificadas. \\
+  \separarFila
   Pertinencia de la traza & No hay evidencia o las citas no respaldan el contenido. & La evidencia respalda solo parte esencial del artefacto. & Respaldo suficiente con una cita demasiado general o un detalle menor no respaldado. & Las citas respaldan la necesidad y las condiciones expresadas. \\
   \bottomrule
   \multicolumn{5}{@{}l@{}}{\footnotesize\emph{Fuente:} Rúbrica del estudio, orientada por los referentes citados en esta sección.} \\
@@ -288,12 +314,19 @@ El análisis cualitativo clasificará errores como omisión, invención, fusión
     Amenaza & Riesgo & Mitigación \\
     \midrule
     Validez interna & Ajustar parámetros o presupuestos después de observar los resultados finales. & Congelar corpus, definición, código, modelo, presupuestos, parámetros y \emph{prompts}. \\
+  \separarFila
     Validez de constructo & Confundir estructura válida con corrección semántica. & Separar controles automáticos de juicio experto. \\
+  \separarFila
     Validez de conclusión & Pocos evaluadores o ejecuciones. & Reportar datos crudos, acuerdo y límites; evitar inferencias no sustentadas. \\
+  \separarFila
     Validez externa & Un solo caso sintético y un solo idioma. & Acotar conclusiones y conservar materiales de replicación. \\
+  \separarFila
     Dependencia tecnológica & Cambios en el servicio LLM. & Registrar proveedor, modelo, fecha, temperatura, parámetros y respuestas. \\
+  \separarFila
     Sesgo del investigador & Participación del tesista en M0 o evaluación. & Separar producción y revisión cuando sea posible, anonimizar y declarar solapamientos. \\
+  \separarFila
     Diseño del corpus por el investigador & Seleccionar necesidades, contradicciones o vocabulario favorables al prototipo y sobreestimar su cobertura. & Revisar plausibilidad y diversidad antes del experimento, conservar decisiones de construcción y congelar el corpus; declarar que no representa una muestra industrial independiente. \\
+  \separarFila
     Propagación entre agentes & Un error de RF puede orientar RNF o HU aunque cada salida conserve citas válidas. & Separar contexto generado de evidencia, revisar respaldo semántico y analizar errores relacionados; no atribuir eliminación de este riesgo a los controles de formato. \\
     \bottomrule
   \end{tabularx}
@@ -307,8 +340,8 @@ Las quince fuentes construidas para SIGSAT son sintéticas y no contienen datos 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{metodologia_integral.pdf}
   \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. Sitúa el diseño, la implementación y la evaluación en el mismo recorrido. Ambas ramas de producción parten de entradas comunes; las métricas automáticas y la revisión humana examinan las salidas, no modifican lo ya generado.}
   \label{fig:metodologia}
+  \includegraphics[width=0.97\linewidth]{tesis-metodologia.pdf}
   \fuenteFigura{Elaboración propia.}
 \end{figure}

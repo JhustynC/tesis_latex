@@ -20,9 +20,13 @@ El diseño se documenta mediante elementos adaptados de ISO/IEC/IEEE 42010:2022 
     Interesado & Preocupación & Respuesta del diseño \\
     \midrule
     Usuario o analista & Trabajar por proyectos, aportar fuentes reales, aclarar decisiones y revisar salidas. & Interfaz web por etapas, vista previa, definición adaptativa, revisión y exportación. \\
+  \separarFila
     Experto evaluador & Inspeccionar evidencia y comparar productos de manera consistente. & Esquemas comunes, citas por fragmento, relaciones y reportes de validación. \\
+  \separarFila
     Investigador & Reproducir una corrida y explicar las condiciones utilizadas. & Huellas de fuentes, versiones, parámetros, telemetría y registros de ejecución. \\
+  \separarFila
     Revisor de arquitectura & Comprobar suficiencia de la descripción y correspondencia entre objetivos, diseño e implementación. & Vistas arquitectónicas, contratos, decisiones y matriz de verificación. \\
+  \separarFila
     Desarrollador & Mantener el núcleo independiente del dominio y sustituir componentes. & Capas separadas, configuración externa e interfaces para LLM, recuperación y persistencia. \\
     \bottomrule
   \end{tabularx}
@@ -41,39 +45,20 @@ La figura~\ref{fig:arquitectura-componentes} separa las responsabilidades en cua
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\linewidth]{arquitectura-capas.png}
   \caption[Arquitectura de ReqLab por capas]{Arquitectura de ReqLab por capas. La interfaz concentra las decisiones del usuario, la API valida solicitudes y la capa de aplicación coordina agentes y herramientas. La persistencia conserva el estado y las fuentes; las llamadas a proveedores externos salen desde la capa de aplicación.}
   \label{fig:arquitectura-componentes}
+  \includegraphics[width=0.97\linewidth]{tesis-arquitectura-capas.pdf}
   \fuenteFigura{Elaboración propia.}
 \end{figure}
 
 En la vista integral, las flechas de contexto de RF a RNF y de RF y RNF a HU representan información entregada por el orquestador, no llamadas directas entre agentes. Para identificar el modelo de una corrida se utiliza el identificador de API y la telemetría conservada, no solo la etiqueta descriptiva de la figura.
 
-\begin{table}[H]
-  \centering
-  \caption[Responsabilidades de los componentes principales]{Responsabilidades de los componentes principales. Distingue el resultado que entrega cada componente. Extracción y recuperación son servicios compartidos; los agentes especializados generan propuestas que el usuario revisa y aprueba.}
-  \label{tab:componentes}
-  \small
-  \begin{tabularx}{\textwidth}{p{3.7cm}p{4.1cm}Y}
-    \toprule
-    Componente & Responsabilidad & Resultado \\
-    \midrule
-    Interfaz Angular & Gestionar proyectos y etapas de fuentes, definición, generación y revisión. & Acciones del usuario y visualización de evidencia. \\
-    API FastAPI & Exponer casos de uso y validar solicitudes HTTP. & Contratos de entrada y respuesta. \\
-    Servicio de aplicación & Coordinar transacciones, agentes, progreso, errores, puntos de control y persistencia. & Flujo reproducible y reanudable por proyecto. \\
-    Extracción y segmentación & Convertir fuentes y producir unidades citables según su tipo. & Catálogo de fragmentos. \\
-    Agente de definición & Interpretar todo el corpus por lotes, construir perfil y formular aclaraciones. & Perfil provisional y preguntas; la confirmación corresponde al usuario. \\
-    Recuperador híbrido & Combinar TF--IDF, embeddings y RRF; aplicar reranking local o Jev de forma opcional. & Evidencia ordenada y auditoría de candidatos cuando corresponde. \\
-    Agentes RF, RNF y HU & Generar cada tipo conforme a su contrato y contexto previo. & Artefactos estructurados con citas y relaciones. \\
-    Agente de trazabilidad y consistencia & Comprobar citas, relaciones, estructura, duplicados y clasificación. & Reporte y alertas por artefacto. \\
-    Agente de revisión & Proponer una versión sustentada sin sobrescribir la vigente. & Propuesta aceptable o rechazable por el usuario. \\
-    Persistencia & Guardar estado relacional, originales, vectores y puntos de control. & Historial auditable y recuperación ante fallos. \\
-    \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+La Tabla~\ref{tab:componentes} del Anexo~\ref{anexo:tablas-tecnicas} detalla qué entrega cada componente.
 
+\reservarEspacio{0.24\textheight}
 \section{Agentes, roles y herramientas}
+
+Los seis roles lógicos abarcan definición, generación de RF, RNF e historias de usuario, verificación de trazabilidad y consistencia, y revisión asistida. La Tabla~\ref{tab:agentes-arquitectura} identifica sus entradas y salidas.
 
 \begin{longtable}{p{3.0cm}p{4.0cm}p{3.8cm}p{3.0cm}}
   \caption[Agentes lógicos de la arquitectura]{Agentes lógicos de la arquitectura. Identifica seis roles lógicos mediante sus entradas, herramientas y salidas. La trazabilidad y la consistencia se comprueban mediante reglas deterministas; los otros cinco roles emplean un LLM.}
@@ -87,10 +72,15 @@ En la vista integral, las flechas de contexto de RF a RNF y de RF y RNF a HU rep
   \midrule
   \endhead
   Definición & Metadatos y todos los fragmentos documentales. & Análisis jerárquico por lotes, síntesis y esquema tipado. & Perfil provisional y preguntas trazables. \\
+  \separarFila
   Generación RF & Metadatos y evidencia recuperada tras confirmar la definición. & Consulta funcional, contrato RF y LLM. & Capacidades observables. \\
+  \separarFila
   Generación RNF & Metadatos, evidencia recuperada y RF existentes. & Consulta de calidad, contrato RNF y LLM. & Restricciones y atributos verificables. \\
+  \separarFila
   Generación HU & Metadatos, evidencia recuperada, RF y RNF existentes. & Consulta de actores/valor, contrato HU y LLM. & Historias y criterios de aceptación. \\
+  \separarFila
   Trazabilidad y consistencia & Artefactos y catálogo de fragmentos. & Reglas deterministas y umbrales configurables. & Validación, duplicados y relaciones inválidas. \\
+  \separarFila
   Revisión & Artefacto vigente, instrucción y evidencia recuperada. & Contrato de revisión y LLM. & Propuesta de nueva versión. \\
   \bottomrule
   \multicolumn{4}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
@@ -98,27 +88,21 @@ En la vista integral, las flechas de contexto de RF a RNF y de RF y RNF a HU rep
 
 La extracción y la recuperación son servicios compartidos, no agentes generadores adicionales. La confirmación del perfil habilita la generación; no entrega el perfil completo a cada agente. Una aclaración humana puede entrar en su contexto si el recuperador selecciona el fragmento \codigo{USR-DEF-*} correspondiente.
 
-\begin{table}[H]
-  \centering
-  \caption[Correspondencia de agentes e instrucciones versionadas]{Correspondencia de agentes e instrucciones versionadas. Indica dónde se localizan las instrucciones y cómo rastrear su versión. La etiqueta compartida se complementa con el código y las huellas conservadas; no identifica por sí sola la revisión de cada prompt.}
-  \label{tab:agentes-prompts}
-  \small
-  \begin{tabularx}{\textwidth}{p{2.7cm}Yp{4.5cm}}
-    \toprule
-    Rol & Instrucción y ubicación en \codigo{agents.py} & Identificación de la versión \\
-    \midrule
-    Definición & \codigo{ProjectDefinitionAgent}, métodos \codigo{_analyze_batch} y \codigo{_synthesis_prompt}: hallazgos, citas, perfil y preguntas. & Versión común de prompts y revisión Git del código. \\
-    RF, RNF y HU & \codigo{CONTRACTS}: rol, tarea, consulta y reglas; \codigo{SpecializedGenerationAgent}, método \codigo{_prompt}: evidencia, contexto y contrato JSON. & Agentes \codigo{agent.rf}, \codigo{agent.rnf} y \codigo{agent.hu}; versión común y revisión Git. \\
-    Revisión & \codigo{RevisionAgent}, método \codigo{propose}: artefacto vigente, petición, evidencia y restricciones de cambio. & Versión común y revisión Git. \\
-    Trazabilidad y consistencia & Reglas de \codigo{TraceabilityConsistencyAgent} en \codigo{validation.py}; no utiliza prompt generativo. & Revisión Git y umbrales de validación registrados. \\
-    \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+La Tabla~\ref{tab:agentes-prompts} localiza las instrucciones versionadas y las vincula con los roles que las emplean.
 
 La versión común se obtiene de \codigo{PROMPT_VERSION} y se registra como \codigo{prompt_version} en la configuración experimental; su valor predeterminado es \codigo{reqlab-v2}. Como esa etiqueta no cambia automáticamente al editar una instrucción, la versión de T1 conserva el código de las instrucciones y contratos con sus huellas, además de la revisión Git base. La implementación no mantiene un identificador de versión independiente para cada prompt. Los metadatos y la evidencia recuperada de cada proyecto son entradas variables, no cambios de la plantilla.
 
 \section{Vista de interacción}
+
+La Figura~\ref{fig:orquestacion-resumida} resume el orden de generación. El servicio de aplicación entrega a cada agente la evidencia correspondiente a su tipo de artefacto y las salidas anteriores que sirven de contexto.
+
+\begin{figure}[htbp]
+  \centering
+  \caption[Secuencia de generación y control]{Secuencia de generación y control. El orquestador coordina RF, RNF e historias de usuario. Los controles generan observaciones para la revisión del analista.}
+  \label{fig:orquestacion-resumida}
+  \includegraphics[width=0.97\linewidth]{tesis-orquestacion.pdf}
+  \fuenteFigura{Elaboración propia.}
+\end{figure}
 
 La interacción principal sigue una secuencia controlada:
 
@@ -138,14 +122,14 @@ La interacción principal sigue una secuencia controlada:
 
 Una fuente duplicada se detecta mediante su huella; una extracción vacía, esquema inválido o error de proveedor se informa explícitamente. El análisis de definición conserva un punto de control por lote y la generación guarda la salida al terminar cada agente. Ante una interrupción, una nueva ejecución reutiliza únicamente los lotes o tipos completados cuya entrada y configuración siguen siendo compatibles. Las alertas de contenido no se resuelven silenciosamente y una propuesta de revisión no sustituye al artefacto hasta que el usuario la acepte.
 
-\reservarEspacio{0.75\textheight}
+\reservarEspacio{0.38\textheight}
 \section{Vista de información y trazabilidad}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{trazabilidad_informacion.png}
   \caption[Procedencia documental, relaciones entre artefactos y registro de ejecución]{Procedencia documental, relaciones entre artefactos y registro de ejecución. Distingue los enlaces de un artefacto a un fragmento de evidencia de las relaciones entre artefactos. Vincula ambos con el registro de la ejecución para poder inspeccionar su procedencia.}
   \label{fig:arquitectura-informacion}
+  \includegraphics[width=0.97\linewidth]{tesis-trazabilidad.pdf}
   \fuenteFigura{Elaboración propia.}
 \end{figure}
 
@@ -153,29 +137,7 @@ La procedencia comienza en una fuente original o en una respuesta de definición
 
 \section{Contratos de información}
 
-\begin{longtable}{p{3.1cm}p{5.5cm}p{5.8cm}}
-  \caption[Contratos mínimos entre componentes]{Contratos mínimos entre componentes. Enumera los campos y las restricciones que permiten intercambiar información entre componentes. El contrato distingue la evidencia citable de las relaciones internas y de los metadatos de ejecución.}
-  \label{tab:contratos-arquitectura}\\
-  \toprule
-  Objeto & Campos mínimos & Restricción \\
-  \midrule
-  \endfirsthead
-  \toprule
-  Objeto & Campos mínimos & Restricción \\
-  \midrule
-  \endhead
-  Project & id, name, description, domain, status, definition\_confirmed & El contexto pertenece a un único proyecto. \\
-  Source & source\_code, original\_name, source\_kind, hash, status & La huella no se repite dentro del proyecto. \\
-  Fragment & fragment\_id, source\_id, source\_file, heading, text, position & El ID es único y conserva procedencia. \\
-  Definition profile & dimensiones, valores, evidencia, confianza y confirmación & Las contradicciones no se resuelven sin respuesta del usuario. \\
-  Retrieved evidence & fragment\_id, posición o puntuación, consulta y método & El fragmento debe existir en el catálogo. \\
-  Artifact & artifact\_id, type, title, description, priority, priority\_source, source\_fragments, status, verification\_criteria, acceptance\_criteria, related\_artifacts y campos propios del tipo & Tipo, prioridad, procedencia, patrón EARS, criterios, citas y relaciones se validan; los datos ausentes permanecen explícitamente pendientes. \\
-  Validation report & incidencias, duplicados, relaciones inválidas, umbrales y evaluación por artefacto & Informa; no aprueba ni corrige automáticamente. \\
-  Run & fase, agente, estado, parámetros, métricas, inicio y fin & Conserva una instantánea de la configuración utilizada. \\
-  Checkpoint & ejecución, clave, huella de entrada, resultado y telemetría & Solo se reutiliza cuando la entrada y la configuración siguen siendo compatibles. \\
-  \bottomrule
-  \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
-\end{longtable}
+Los nueve contratos distinguen las entradas comunes, el contexto de artefactos previos y las salidas admisibles. La Tabla~\ref{tab:contratos-arquitectura} del Anexo~\ref{anexo:tablas-tecnicas} detalla los campos y las restricciones de cada intercambio.
 
 \section{Persistencia}
 
@@ -201,14 +163,23 @@ Esta separación permite consultar el historial transaccional, buscar por simili
     Decisión & Justificación & Consecuencia o límite \\
     \midrule
     Orquestación central secuencial & Facilita auditoría, control de estados y correspondencia con el proceso. & Menor autonomía y paralelismo. \\
+  \separarFila
     Agentes lógicos especializados & Separa definición, RF, RNF, HU, control y revisión. & La especialización no demuestra por sí sola mayor calidad. \\
+  \separarFila
     Definición antes de generar & Incorpora decisiones humanas que el corpus no permite inferir. & Añade una interacción obligatoria cuando existen vacíos relevantes. \\
+  \separarFila
     Consolidación determinista en definición & Une únicamente hallazgos textualmente equivalentes de una misma dimensión y acumula sus citas, sin delegar esta operación al LLM. & Puede conservar paráfrasis repetidas, pero evita fusionar por error decisiones o contradicciones diferentes. \\
+  \separarFila
     Recuperación híbrida & Combina coincidencia terminológica y proximidad semántica. & Requiere modelos locales y parámetros que deben registrarse. \\
+  \separarFila
     Reranker opcional y seleccionable & Permite comparar el reordenamiento local con Jev sin volverlo requisito del MVP; cuando se usa Jev se conservan candidatos, posiciones, probabilidades, modelo, consumo y latencia. & Aumenta latencia o costo y debe evaluarse antes de atribuir beneficio. \\
+  \separarFila
     Esquemas tipados y reintentos & Impiden persistir respuestas que violen contratos conocidos. & No garantizan corrección semántica. \\
+  \separarFila
     Evidencia separada de relaciones & Evita tratar artefactos generados como fuentes documentales. & Requiere dos tipos de enlace explícitos. \\
+  \separarFila
     Revisión con aprobación humana & Conserva control sobre cambios y versiones. & El flujo no es completamente autónomo. \\
+  \separarFila
     Aplicación web y Docker & Facilitan demostración y repetición del entorno. & El MVP sigue siendo local y monousuario. \\
     \bottomrule
   \end{tabularx}
@@ -219,26 +190,7 @@ Como decisiones complementarias, la validación semántica con Jev se mantiene e
 
 \section{Correspondencia entre diseño e implementación}
 
-\begin{table}[H]
-  \centering
-  \caption[Correspondencia de arquitectura, código y verificación]{Correspondencia de arquitectura, código y verificación. Vincula las responsabilidades descritas en las vistas con módulos y registros de verificación. Permite comprobar la correspondencia entre el diseño documentado y la versión implementada.}
-  \label{tab:correspondencia-codigo}
-  \small
-  \begin{tabularx}{\textwidth}{p{3.5cm}p{5.1cm}Y}
-    \toprule
-    Elemento & Implementación & Verificación \\
-    \midrule
-    Interfaz y API & \codigo{frontend/src/app} y \codigo{api/routers}. & Compilación Angular y pruebas de flujo HTTP. \\
-    Extracción & \codigo{documents.py}. & Formatos, fuente libre y segmentación por tipo. \\
-    Definición & \codigo{agents.py} y \codigo{services.py}. & Cobertura del corpus, preguntas dinámicas y confirmación. \\
-    Recuperación híbrida & \codigo{retrieval.py}, \codigo{vector_store.py} y \codigo{jev_reranker.py}. & Prefijos, fusión, top--k, reranker local/Jev e indexación incremental. \\
-    Generación especializada & Contratos de \codigo{agents.py}. & RF/RNF/HU, citas, relaciones y esquemas tipados. \\
-    Control y revisión & \codigo{validation.py}, \codigo{semantic_validation.py} y \codigo{RevisionAgent}. & Incidencias, piloto semántico, propuesta, aceptación y versión. \\
-    Persistencia y exportación & \codigo{storage.py} y \codigo{exporters.py}. & Integridad, configuración de corrida y archivos JSON/DOCX. \\
-    \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+La revisión vinculó las vistas de arquitectura con siete grupos de implementación. La Tabla~\ref{tab:correspondencia-codigo} reúne los módulos y el registro de verificación asociado.
 
 \section{Verificación del objetivo específico 1}
 

@@ -2,28 +2,40 @@
 \chapter{Vistas de detalle de la arquitectura}
 \label{anexo:vistas-arquitectura}
 
-Estas vistas amplían la descripción de la Figura~\ref{fig:arquitectura-componentes}. La vista de interfaz sitúa las decisiones humanas; la API delimita los contratos HTTP; la aplicación muestra la coordinación de herramientas y agentes; y la persistencia separa estado relacional, índice vectorial y archivos locales.
+Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura-componentes} y la secuencia de la Figura~\ref{fig:orquestacion-resumida}. La vista integral reúne los componentes y las conexiones en una página apaisada.
 
-\newcommand{\vistaArquitectura}[5][0.93]{%
+\newcommand{\vistaArquitectura}[4]{%
   \begin{figure}[H]
     \centering
-    \includegraphics[width=#1\linewidth,height=0.47\textheight,keepaspectratio]{#2}%
-    \caption[#3]{#3. #4}\label{#5}
+    \caption[#2]{#2. #3}
+    \label{#4}
+    \includegraphics[width=0.97\linewidth]{#1}%
     \fuenteFigura{Elaboración propia.}
   \end{figure}%
 }
-\vistaArquitectura[0.84]{capa-interfaz-web.png}{Vista de la interfaz web}{El analista aporta las fuentes, confirma las aclaraciones y decide qué cambios aceptar; la interfaz no ejecuta la generación.}{fig:anexo-interfaz}
-\vistaArquitectura[0.84]{capa-api.png}{Vista de la capa API}{FastAPI valida y dirige las solicitudes de la interfaz a los casos de uso de la capa de aplicación.}{fig:anexo-api}
-\clearpage
-\vistaArquitectura{capa-aplicacion-orquestacion.png}{Vista de aplicación y orquestación}{El orquestador entrega evidencia recuperada y contexto previo a los agentes de generación; los controles se ejecutan sobre sus salidas.}{fig:anexo-orquestacion}
-\vistaArquitectura{capa-persistencia.png}{Vista de persistencia}{SQLite conserva el estado y el historial; ChromaDB conserva el índice vectorial y los archivos locales mantienen los originales.}{fig:anexo-persistencia}
-\clearpage
+\vistaArquitectura{tesis-detalle-web.pdf}{Vista de la interfaz web}{El analista aporta las fuentes, confirma las aclaraciones y decide qué cambios acepta.}{fig:anexo-interfaz}
+\vistaArquitectura{tesis-detalle-api.pdf}{Vista de la capa API}{FastAPI valida y dirige las solicitudes de la interfaz a los casos de uso.}{fig:anexo-api}
+\vistaArquitectura{tesis-detalle-servicios.pdf}{Vista de aplicación y orquestación}{El servicio coordina las herramientas, los agentes, los esquemas y los controles de calidad.}{fig:anexo-orquestacion}
+\vistaArquitectura{tesis-detalle-persistencia.pdf}{Vista de persistencia}{SQLite conserva el estado y el historial, ChromaDB mantiene el índice y los archivos locales guardan los originales.}{fig:anexo-persistencia}
+
+\begin{landscape}
+\thispagestyle{empty}
+\noindent\makebox[\linewidth]{%
+  \includegraphics[width=3.85cm,trim=10bp 2bp 8bp 2bp,clip]{ucuenca-encabezado.jpg}%
+  \hfill\raisebox{6pt}{\thepage}}\par\nobreak
+\begingroup
+\setlength{\intextsep}{3pt}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{arquitectura-completa-uic2.png}
-  \caption[Vista integral de los componentes y sus interacciones]{Vista integral de los componentes y sus interacciones. Permite seguir el flujo completo desde las acciones del usuario hasta la persistencia y el uso de proveedores externos. El contexto acumulado no implica llamadas directas entre agentes.}
+  \caption[Vista integral de la arquitectura]{Vista integral de la arquitectura. Reúne las capas, los componentes que coordina el orquestador y las conexiones con la persistencia, los proveedores y la exportación.}
   \label{fig:anexo-arquitectura-integral}
+  \includegraphics[width=0.86\linewidth,height=0.72\textheight,keepaspectratio]{tesis-arquitectura-integral.pdf}
   \fuenteFigura{Elaboración propia.}
 \end{figure}
-
-La vista integral permite ubicar los componentes que participan en cada etapa. La capa de aplicación coordina extracción, recuperación y agentes, y delega en los clientes correspondientes las llamadas a servicios externos. La confirmación del perfil y la aceptación de propuestas de revisión son decisiones del usuario. El detalle de responsabilidades y contratos se recoge en el Capítulo~\ref{cap:arquitectura}.
+\endgroup
+\vfill
+\noindent\begin{minipage}{\linewidth}
+  {\color{lineaPieUcuenca}\rule{\linewidth}{0.6bp}}\par
+  \autorTesis
+\end{minipage}\par
+\end{landscape}

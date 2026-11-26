@@ -20,13 +20,21 @@ La versión documentada de la API es 0.3.0. El prototipo completó la aceptació
     Capa & Tecnología & Función \\
     \midrule
     Presentación & Angular y TypeScript & Interfaz por proyectos y etapas reutilizables. \\
+  \separarFila
     API & FastAPI y Pydantic & Servicios HTTP, validación de solicitudes y contratos tipados. \\
+  \separarFila
     Aplicación & Python & Orquestación, agentes, extracción, recuperación y validación. \\
+  \separarFila
     Persistencia relacional & SQLite & Estado, preguntas, artefactos, versiones, ejecuciones y reportes. \\
+  \separarFila
     Persistencia vectorial & ChromaDB & Embeddings e índice semántico aislado por proyecto. \\
+  \separarFila
     Procesamiento semántico local & sentence-transformers & Embeddings locales y reranking opcional. \\
+  \separarFila
     Servicios semánticos externos & DeepSeek y Jev vía OpenRouter & Interpretación, generación, revisión y opciones de reranking o validación semántica. \\
+  \separarFila
     Documentos & pypdf y python-docx & Extracción de PDF/DOCX y exportación DOCX. \\
+  \separarFila
     Despliegue & Docker Compose y Nginx & Contenedores de API e interfaz con volumen persistente. \\
     \bottomrule
   \end{tabularx}
@@ -37,32 +45,7 @@ La clave del proveedor se lee desde variables de entorno y no se incorpora al re
 
 \section{Organización del código}
 
-\begin{table}[H]
-  \centering
-  \caption[Módulos del prototipo]{Módulos del prototipo. Localiza la implementación de las responsabilidades por módulo. La separación distingue la coordinación de la extracción, la generación, la persistencia y la exportación.}
-  \label{tab:modulos-prototipo}
-  \small
-  \begin{tabularx}{\textwidth}{p{4.8cm}p{3.5cm}Y}
-    \toprule
-    Módulo & Elemento principal & Responsabilidad \\
-    \midrule
-    Frontend Angular & Componentes, rutas y estado & Proyectos, fuentes, definición, generación y revisión. \\
-    \codigo{api/routers} & Rutas FastAPI & Contratos HTTP por recurso y caso de uso. \\
-    \codigo{services.py} & Servicio de aplicación & Coordinación transaccional del flujo. \\
-    \codigo{documents.py} & Extracción y segmentación & PDF, DOCX, TXT, Markdown y texto pegado. \\
-    \codigo{vector_store.py} & Repositorio y recuperador híbrido & Índice, embeddings, RRF y reranking. \\
-    \codigo{retrieval.py} & TfidfRetrievalAgent & Recuperación léxica local. \\
-    \codigo{jev_reranker.py} & JevReranker & Reordenamiento remoto opcional y auditoría de candidatos. \\
-    \codigo{agents.py} & Agentes y contratos & Definición, RF, RNF, HU y revisión. \\
-    \codigo{llm.py} y \codigo{llm_schemas.py} & Cliente y esquemas Pydantic & Invocación, validación, reintentos y telemetría. \\
-    \codigo{validation.py} & Validador de trazabilidad & Citas, relaciones, estructura y duplicados. \\
-    \codigo{semantic_validation.py} y \codigo{typesafe_client.py} & Piloto Jev & Evaluación semántica en modo \emph{shadow} y cliente remoto desacoplado. \\
-    \codigo{storage.py} & SQLiteRepository & Persistencia, migraciones e historial. \\
-    \codigo{exporters.py} & Exportadores & Salidas JSON y DOCX. \\
-    \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+El cliente web comunica las decisiones del usuario a la API. El servicio de aplicación coordina el flujo y utiliza módulos específicos para extracción, recuperación, generación, validación, persistencia y exportación. La Tabla~\ref{tab:modulos-prototipo} del Anexo~\ref{anexo:tablas-tecnicas} identifica los archivos y elementos que implementan esas funciones.
 
 \section{Gestión de proyectos y fuentes}
 
@@ -83,6 +66,17 @@ Las fuentes pueden cargarse como archivos o registrarse pegando texto con un tí
 Al confirmar la definición, la API guarda las respuestas en SQLite y las indexa como fragmentos \codigo{USR-DEF-*}. Los campos de definición admiten hasta 20\,000 caracteres. Cambiar una fuente invalida la confirmación. Si ya existen resultados, Angular advierte antes de reiniciar la generación y la API exige \codigo{reset_generation}: se conservan fuentes y respuestas, pero se eliminan los artefactos, versiones, observaciones y ejecuciones de generación anteriores.
 
 La API rechaza respuestas obligatorias vacías; no puede determinar si su contenido resuelve una contradicción. Esa decisión corresponde al usuario, según el procedimiento del Capítulo~\ref{cap:proceso}.
+
+La Figura~\ref{fig:reqlab-definicion} muestra un campo editable, la cita que respalda la interpretación y el estado de confirmación. Las capturas se tomaron en la revisión \codigo{cb060ac} de ReqLab con un proyecto sintético de mesa de ayuda y dobles controlados para el modelo y el índice vectorial.
+
+\begin{figure}[htbp]
+  \centering
+  \caption[Definición en la interfaz de ReqLab]{Definición en la interfaz de ReqLab. El recorte superior muestra la formulación editable y la cita documental. El inferior muestra el estado y las acciones de confirmación.}
+  \label{fig:reqlab-definicion}
+  \includegraphics[width=\linewidth]{reqlab-definicion-formulario.png}\par\smallskip
+  \includegraphics[width=\linewidth]{reqlab-definicion-confirmada.png}
+  \fuenteFigura{Capturas propias de la demostración local.}
+\end{figure}
 
 \section{Recuperación híbrida}
 
@@ -114,6 +108,17 @@ El piloto opcional de validación semántica envía a Jev el artefacto y sus fra
 
 El módulo \codigo{exporters.py} genera las salidas JSON y DOCX a partir de los artefactos y enlaces persistidos; el formato documental se especifica en el Capítulo~\ref{cap:proceso}.
 
+La Figura~\ref{fig:reqlab-trazabilidad} muestra cómo se abre un fragmento desde la matriz de trazabilidad. El Anexo~\ref{anexo:capturas-prototipo} incluye las vistas de fuentes, generación y exportación del mismo proyecto de demostración.
+
+\begin{figure}[htbp]
+  \centering
+  \caption[Matriz de trazabilidad y fragmento de origen]{Matriz de trazabilidad y fragmento de origen. En la tabla, RF-001 enlaza con SRC-001-F001. Al abrir la cita, el panel muestra el archivo y el pasaje original.}
+  \label{fig:reqlab-trazabilidad}
+  \includegraphics[width=\linewidth]{reqlab-trazabilidad.png}\par\smallskip
+  \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{reqlab-fragmento.png}
+  \fuenteFigura{Capturas propias de la demostración local.}
+\end{figure}
+
 \section{Observabilidad y reproducibilidad}
 
 Cada agente y el orquestador registran inicio, fin, estado y error. Las llamadas al LLM capturan latencia, tokens reportados por el proveedor e intentos de validación. La ejecución principal agrega esas medidas y almacena una instantánea del modelo, embeddings, prefijos, proveedor y modelo de reranking, pesos de RRF, \(top\_k\), tamaño de fragmento, solapamiento, umbrales y versión de \emph{prompts}. La interfaz separa el consumo registrado para definición, generación, revisiones, validación semántica y Jev.
@@ -124,29 +129,7 @@ La telemetría permite auditar costos y comparar ejecuciones, pero no se interpr
 
 La suite del repositorio completó 67 de 67 pruebas sin omisiones, incluida la exportación DOCX. Otras 12 pruebas controladas verificaron casos de la matriz, como la igualdad de contenido y procedencia entre exportaciones y el registro de las decisiones de revisión. Estas pruebas no consumen proveedores externos.
 
-\begin{table}[H]
-  \centering
-  \caption[Cobertura actual de pruebas automatizadas]{Cobertura actual de pruebas automatizadas. Agrupa las capacidades verificadas por pruebas automatizadas. No debe confundirse con el recuento de casos de aceptación funcional ni con el juicio experto sobre las salidas.}
-  \label{tab:pruebas-prototipo}
-  \begin{singlespace}
-  \small
-  \begin{tabularx}{\textwidth}{p{5.2cm}Y}
-    \toprule
-    Área & Propiedades verificadas \\
-    \midrule
-    Proyectos y fuentes & Creación, archivo, eliminación, vista previa, duplicados e invalidación. \\
-    Segmentación & Transmisión del tipo de fuente y conservación de unidades contextuales. \\
-    Recuperación & Prefijos de consulta/pasaje, \(top\_k\), reranking local/Jev, auditoría de candidatos e índice incremental. \\
-    Definición & Cobertura de todos los fragmentos por lotes, consolidación local, puntos de control, preguntas, respuestas y fragmentos confirmados. \\
-    Generación & Orden de agentes, esquemas, presupuestos independientes, puntos de control, reanudación, diagnóstico de reintentos y relaciones. \\
-    Telemetría & Latencia, intentos, consumo por fase y agregación sin duplicar ejecuciones reutilizadas. \\
-    Validación y revisión & Citas, relaciones, duplicados, piloto semántico, reinicio explícito, edición, prioridad masiva, aprobación y versiones. \\
-    Flujo web y exportación & Endpoints principales, navegación Angular y exportación tabular JSON/DOCX. \\
-    \bottomrule
-  \end{tabularx}
-  \end{singlespace}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+La Tabla~\ref{tab:pruebas-prototipo} enumera las propiedades cubiertas por la suite automatizada.
 
 La compilación de producción de Angular finalizó con un aviso no bloqueante de tamaño. La prueba de navegador en Docker complementó las pruebas automatizadas de código y la ejecución real de T1.
 

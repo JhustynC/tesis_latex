@@ -4,7 +4,7 @@ Esta carpeta contiene una copia de trabajo independiente del manuscrito con form
 
 ## Compilar el PDF
 
-Ejecutar en esta carpeta, con XeLaTeX y las fuentes Arial y Courier New instaladas:
+Ejecutar en esta carpeta, con XeLaTeX y la fuente Arial instalada:
 
 ~~~powershell
 New-Item -ItemType Directory -Force -Path build,build/capitulos,build/anexos | Out-Null
@@ -21,8 +21,24 @@ Resultado: `build/main.pdf`. Las pasadas múltiples resuelven referencias e índ
 - Formato de Biblioteca: A4 vertical, márgenes de 2,54 cm, Arial 11, interlineado de 1,5, texto justificado y sin sangría. Portada, resumen bilingüe, marca, paginación continua y referencias antes de anexos.
 - La marca, el número de página y el pie se cotejaron con una exportación PDF de la plantilla oficial en Microsoft Word. El margen de 2,54 cm aplica al cuerpo: los ajustes de la cabecera no lo desplazan.
 - Los recursos de marca, ORCID y licencia se tomaron de la plantilla Word. El nombre y ORCID de la directora se cotejaron con su [perfil institucional](https://investigacion.ucuenca.edu.ec/en/persons/ana-gabriela-nu%C3%B1ez-avila/).
-- Vista principal por capas en arquitectura. Cuatro vistas de detalle y la vista integral en el Anexo B. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
+- Vistas simplificadas en el cuerpo y vista integral apaisada en el Anexo B. Las tablas de respaldo técnico están en el Anexo D. El capítulo de implementación muestra la definición y la trazabilidad del prototipo, con capturas complementarias en el Anexo E. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
 - Los resultados del juez LLM están diferenciados de la comparación humana. Se integró una tabla de resultados descriptivos por ficha y por conjunto, y dos ejemplos del informe de evaluación complementaria. El formulario humano original y los registros reservados no están en esta carpeta.
+
+## Revisión del 26 de noviembre de 2026
+
+Trabaja en la carpeta **edicion_ucuenca** después de sincronizar la rama **main**. El PDF se genera en **edicion_ucuenca/build/main.pdf** siguiendo las tres pasadas indicadas arriba. El archivo compilado queda en **build/** y el repositorio contiene los archivos fuente y los recursos necesarios para reproducirlo.
+
+| Ubicación | Cambio |
+| --- | --- |
+| [Configuración institucional](configuracion.tex) | Arial en el texto, las tablas y los identificadores. Se conserva el interlineado de 1,5 y se añade separación entre párrafos, espacio entre filas y divisiones suaves en las tablas. |
+| [Capítulo 4](capitulos/04_metodologia.tex) | La figura 4.1 conserva las seis fases agrupadas en fundamentación y diseño, y construcción y evaluación. |
+| [Capítulo 5](capitulos/05_arquitectura_multiagente.tex) | Las figuras 5.1 a 5.3 muestran la arquitectura por capas, la generación secuencial y el recorrido de la evidencia. |
+| [Capítulo 6](capitulos/06_proceso_transformacion.tex) | La figura 6.1 presenta los doce pasos de preparación, transformación y control humano. Los números de esta figura y de la metodología se alinean en la esquina superior izquierda de cada tarjeta. |
+| [Anexo B](anexos/anexo_b_vistas_arquitectura.tex) | Contiene las vistas de interfaz web, API, aplicación y persistencia. La figura B.5 presenta la arquitectura integral en una página apaisada. Las diez figuras de la revisión son PDF vectoriales con rótulos en Arial. |
+| [Anexo D](anexos/anexo_d_tablas_tecnicas.tex) | Reúne diez tablas de respaldo, incluidas las de contratos, módulos, registros y matrices técnicas. Sus etiquetas y datos se conservaron. Los indicadores y resultados comparativos se consultan en el capítulo 8. |
+| [Capítulo 7](capitulos/07_implementacion.tex) y [Anexo E](anexos/anexo_e_capturas_prototipo.tex) | Las capturas de definición y trazabilidad acompañan su explicación en el cuerpo. Las vistas de fuentes, generación y exportación amplían la demostración en el anexo. Se capturaron con ReqLab en el commit **cb060ac**, usando el proyecto sintético de mesa de ayuda y dobles controlados para el modelo y el índice vectorial. |
+
+La comprobación de esta revisión dio un PDF de **89 páginas**, con el índice de figuras actualizado, las referencias resueltas y las diez figuras junto a sus pies. La validación de los resultados humanos del OE4 sigue descrita entre los pendientes.
 
 ## Antes de depositar
 

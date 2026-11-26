@@ -10,59 +10,11 @@ Este capítulo distingue la revisión técnica de diseño y especificación (OE1
 
 El resultado de OE1 es una descripción de arquitectura centralizada y secuencial, con agentes especializados, herramientas compartidas, contratos y mecanismos de interacción. La Tabla~\ref{tab:verificacion-oe1} recoge el contraste de su contenido con la implementación, no solo la presencia de documentos. Se considera crítica una contradicción que impida interpretar el flujo, determine responsabilidades incompatibles o rompa la procedencia. Los resultados corresponden al escrito tras aclarar las diferencias documentales detectadas.
 
-\begin{table}[H]
-\centering
-\small
-\setstretch{1.06}
-\setlength{\tabcolsep}{4pt}
-\caption[Matriz de revisión técnica del OE1]{Matriz de revisión técnica del OE1. Los 10 criterios se cumplieron en la revisión técnica que contrastó las vistas, los contratos y el código. El resultado no constituye dictamen académico ni certificación de conformidad con una norma.}
-\label{tab:verificacion-oe1}
-\begin{tabular}{p{0.9cm}>{\RaggedRight\arraybackslash}p{3.7cm}>{\RaggedRight\arraybackslash}p{7.1cm}p{1.8cm}}
-  \toprule
-  ID & Criterio & Evidencia y resultado observado & Resultado \\
-  \midrule
-  A01 & Propósito, contexto y límites. & El Capítulo~\ref{cap:arquitectura} delimita entradas, RF/RNF/HU, ejecución monousuario, proveedores externos y exclusiones. & Cumple \\
-  A02 & Interesados y preocupaciones. & Cinco de cinco interesados tienen una preocupación y respuesta en el diseño (Tabla~\ref{tab:interesados-arquitectura}). & Cumple \\
-  A03 & Componentes y responsabilidades. & Diez de diez grupos tienen responsabilidad y resultado; se distinguen cliente, coordinación, agentes, herramientas, datos y servicios externos. Véanse la Figura~\ref{fig:arquitectura-componentes} y la Tabla~\ref{tab:componentes}. & Cumple \\
-  A04 & Roles, entradas, herramientas y salidas. & Seis de seis roles especificados: cinco generativos y uno determinista. El recuperador y el extractor son herramientas (Tabla~\ref{tab:agentes-arquitectura}). & Cumple \\
-  A05 & Instrucciones localizables y versionadas. & Cinco de cinco roles generativos se localizan en \codigo{agents.py}; la etiqueta \codigo{reqlab-v2} se complementa con las huellas del código (Tabla~\ref{tab:agentes-prompts}). & Cumple \\
-  A06 & Orden, intercambio y decisión humana. & \codigo{services.py} confirma definición y ejecuta RF--RNF--HU. El orquestador entrega artefactos anteriores como contexto; revisión y aprobación no se delegan al LLM. & Cumple \\
-  A07 & Contratos y procedencia. & Nueve de nueve contratos tienen campos y restricciones. Las citas a evidencia y las relaciones entre salidas son distintas y se comprueban en \codigo{llm_schemas.py} (Tabla~\ref{tab:contratos-arquitectura}). & Cumple \\
-  A08 & Persistencia, versiones y reanudación. & \codigo{storage.py} y \codigo{services.py} conservan origen de cambios, estados y puntos de control. Las pruebas verifican reanudación compatible e historial. & Cumple \\
-  A09 & Razones y consecuencias del diseño. & Diez de diez decisiones principales explicitan razón y límite sin atribuir superioridad a un componente no comparado (Tabla~\ref{tab:decisiones-arquitectura}). & Cumple \\
-  A10 & Correspondencia entre vistas y código. & Se localizaron siete de siete grupos de implementación. Coinciden 73/73 archivos con las huellas conservadas y pasaron 67/67 pruebas controladas (Tabla~\ref{tab:correspondencia-codigo}). & Cumple \\
-  \bottomrule
-\end{tabular}
-  \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE1.}
-\end{table}
-
 Resultado de revisión técnica: 10 criterios cumplen, 0 no cumplen, 0 no aplican y 0 incidencias críticas abiertas. El cumplimiento es 10/10, equivalente a 100\,\%. El 10 de noviembre coincidieron las 73 huellas contrastadas con la copia de T1. Después de la corrección de AT15 coincidieron 71 de 73; los dos archivos distintos corresponden a la corrección de revisión asistida, no a un cambio en T1. Se ejecutaron 67 pruebas de código con conexiones de red bloqueadas: 67 correctas, 0 fallos, 0 errores y 0 omisiones. Estas pruebas respaldan la correspondencia de la descripción con la implementación, no sustituyen la aceptación funcional del OE3. La comprobación académica permanece pendiente; el resultado no constituye certificación ISO/IEC/IEEE 42010.
 
 \section{Resultados del proceso (OE2)}
 
 El resultado de OE2 es la especificación del proceso del Capítulo~\ref{cap:proceso}: seis etapas enlazadas, condiciones previas y posteriores, contratos, controles, incidencias y medidas. Se comprobó que las salidas de segmentación alimenten la recuperación, que la evidencia recuperada alimente la generación y que artefactos y catálogo permitan verificar procedencia, estructura y consistencia. La ingesta y la definición preparan el flujo; la revisión y la exportación lo completan. No se consideran etapas adicionales del objetivo.
-
-\begin{table}[H]
-\centering
-\small
-\setstretch{1.06}
-\setlength{\tabcolsep}{4pt}
-\caption[Matriz de revisión técnica del OE2]{Matriz de revisión técnica del OE2. La revisión verificó las seis etapas de la propuesta y sus controles. Los registros de T1 complementan la comprobación documental, sin demostrar que el proceso capturara todas las necesidades del caso.}
-\label{tab:verificacion-oe2}
-\begin{tabular}{>{\RaggedRight\arraybackslash}p{2.4cm}>{\RaggedRight\arraybackslash}p{6.2cm}>{\RaggedRight\arraybackslash}p{3.1cm}p{1.8cm}}
-  \toprule
-  Etapa & Especificación y control comprobados & Evidencia observada & Resultado \\
-  \midrule
-  P01. Segmentación & Unidades naturales, tamaño, solapamiento, fuente y posición. \codigo{documents.py} produce unidades citables. & 135/135 IDs únicos y con fuente existente. & Cumple \\
-  P02. Recuperación & Consulta por tipo, TF--IDF, embeddings, RRF y reranking opcional local o Jev. \codigo{vector_store.py} devuelve evidencia ordenada. & 3/3 recuperaciones auditables. & Cumple \\
-  P03. Generación & Precondición de confirmación, evidencia recuperada, orden RF--RNF--HU, contratos, presupuestos y reanudación. & 63/63 conformes al esquema y tres puntos de control. & Cumple \\
-  P04. Trazabilidad & Se comprueba existencia de destinos; citas y relaciones se registran por separado. La pertinencia requiere revisión humana. & 63/63 con cita existente; 0/56 relaciones inexistentes. & Cumple \\
-  P05. Validación & \codigo{validation.py} registra estructura, campos y observaciones por artefacto; no corrige el contenido automáticamente. & Informe para 63/63 y 20/20 HU con forma y criterios mínimos. & Cumple \\
-  P06. Consistencia & Umbrales, pares candidatos, puntuaciones y revisión humana. No se fusiona ni se reclasifica automáticamente. & 2/2 alertas de duplicación inspeccionables. & Cumple \\
-  \bottomrule
-\end{tabular}
-  \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE2.}
-\end{table}
 
 Resultado de revisión técnica: 6 etapas cumplen, 0 no cumplen, 0 no aplican y 0 incidencias críticas abiertas. El cumplimiento de la especificación es 6/6, equivalente a 100\,\%. Se comprobaron 36/36 elementos: propósito, entrada, operación, salida, control y medida por etapa. Las medidas se definen en la Tabla~\ref{tab:medidas-proceso} y las incidencias en la Tabla~\ref{tab:incidencias-proceso}. Queda pendiente la comprobación académica de esta matriz.
 
@@ -82,16 +34,27 @@ Como contraste técnico se inspeccionó la ejecución original de T1, con 24 RF,
   Indicador & Valor & Base de comprobación \\
   \midrule
   Etapas especificadas & 6/6 (100\,\%) & Seis elementos documentales por etapa, 36/36. \\
+  \separarFila
   Segmentación íntegra & 135/135 (100\,\%) & IDs documentales únicos y fuentes registradas. \\
+  \separarFila
   Recuperación auditable & 3/3 (100\,\%) & Una recuperación por tipo; consulta especializada, configuración, IDs y puntuaciones. \\
+  \separarFila
   Generación conforme & 63/63 (100\,\%) & Revalidación del esquema y contexto permitido. \\
+  \separarFila
   Validación trazable & 63/63 (100\,\%) & Cobertura del reporte de validación original. \\
+  \separarFila
   Consistencia inspeccionable & 2/2 (100\,\%) & Pares señalados con IDs, motivo y Jaccard. \\
+  \separarFila
   Análisis de definición & 135/135 (100\,\%) & Ocho de ocho lotes con firmas comprobadas. \\
+  \separarFila
   Cobertura de trazabilidad & 63/63 (100\,\%) & Artefactos con al menos una cita a un ID existente. \\
+  \separarFila
   Artefactos con cita inválida & 0/63 (0\,\%) & Ninguno cita un destino fuera del catálogo. \\
+  \separarFila
   Relaciones inexistentes & 0/56 (0\,\%) & Todas apuntan a artefactos conservados. \\
+  \separarFila
   Conformidad formal de HU & 20/20 (100\,\%) & Patrón mínimo y criterios de aceptación no vacíos. \\
+  \separarFila
   Registro directo de configuración & 25/26 (96,15\,\%) & La temperatura de 0,1 se verificó en el código de la versión utilizada en T1. \\
   \bottomrule
 \end{tabular}
@@ -101,8 +64,6 @@ Como contraste técnico se inspeccionó la ejecución original de T1, con 24 RF,
 La consulta completa se reconstruye con el nombre y dominio del proyecto, la consulta especializada conservada y la plantilla del código. No se contabilizan las peticiones internas de Jev como recuperaciones adicionales. El informe determinista recalculado coincide con el original. Señaló 14/24 RF por el comprobador EARS, 19/19 RNF con algún campo de medición pendiente, 63/63 prioridades no definidas y dos pares de posible duplicación cruzada. Los 43 RF y RNF conservaron criterios de verificación. Estas observaciones se mantienen en la salida evaluada; la conformidad del esquema no las elimina ni acredita calidad semántica.
 
 De los 26 parámetros de configuración, 25 quedaron registrados directamente. El parámetro restante, la temperatura, se verificó en el código de la versión utilizada en T1: la petición a la API incluyó el valor 0,1, aunque este no se guardó en el registro de ejecución.
-
-
 
 \section{Preparación del experimento}
 
@@ -122,12 +83,19 @@ La aceptación funcional del OE3 obtuvo 24/24 casos aprobados (100\,\%), sin def
     Capacidad & Aprobados & Evidencia observada \\
     \midrule
     Gestión de proyectos & 2/2 & Creación, cambio, archivo, restauración y borrado confirmado sin alterar otro proyecto (AT02, AT23). \\
+  \separarFila
     Ingesta y vistas previas & 5/5 & Cuatro formatos, texto libre, rechazos e invalidación de resultados al cambiar fuentes (AT03--AT06, AT22). \\
+  \separarFila
     Definición interactiva & 3/3 & Cobertura de 135 fragmentos en T1, control de respuestas obligatorias y confirmación explícita de reinicio (AT07--AT09). \\
+  \separarFila
     Recuperación y generación & 5/5 & T1 produjo 24 RF, 19 RNF y 20 HU. Se verificaron límites, fallos, reanudación y auditoría de reranking (AT10--AT11, AT20--AT21, AT24). \\
+  \separarFila
     Trazabilidad y consistencia & 2/2 & Apertura de fuente y relación desde el navegador; reporte de alertas sin cambios automáticos (AT12--AT13). \\
+  \separarFila
     Revisión y decisiones & 4/4 & Edición, reclasificación, propuestas, prioridad y aprobación masiva con historial (AT14--AT17). \\
+  \separarFila
     Exportación JSON/DOCX & 1/1 & Se comprobaron artefactos, versiones, referencias y extractos en ambos formatos (AT18). \\
+  \separarFila
     Despliegue y persistencia & 2/2 & Tras reiniciar los dos contenedores sin borrar el volumen, se recuperaron fuentes, perfil, artefactos e historial (AT01, AT19). \\
     \bottomrule
   \end{tabularx}
@@ -151,20 +119,31 @@ Se compararon las 20 fichas finales de M0 con los 63 artefactos originales de T1
     Medida & M0 manual & T1 ReqLab \\
     \midrule
     Requisitos funcionales & 10 & 24 \\
+  \separarFila
     Requisitos no funcionales & 7 & 19 \\
+  \separarFila
     Historias de usuario & 3 & 20 \\
+  \separarFila
     Total de artefactos & 20 & 63 \\
     \midrule
     Artefactos con alguna cita válida / total & 20/20 & 63/63 \\
+  \separarFila
     Artefactos con alguna cita inválida / total & 0/20 & 0/63 \\
+  \separarFila
     Citas declaradas & 28 & 107 \\
+  \separarFila
     Identificadores de evidencia distintos citados & 21 & 20 \\
+  \separarFila
     Artefactos que citan únicamente decisiones confirmadas & 5 & 1 \\
+  \separarFila
     Relaciones internas inexistentes / declaradas & 0/26 & 0/56 \\
     \midrule
     HU con forma y criterios mínimos / total de HU & 3/3 & 20/20 \\
+  \separarFila
     Pares candidatos a duplicación del mismo tipo & 1 & 0 \\
+  \separarFila
     Pares candidatos a duplicación entre tipos & 0 & 2 \\
+  \separarFila
     RNF señalados por la regla léxica de clasificación & 0 & 0 \\
     \bottomrule
   \end{tabularx}
@@ -199,14 +178,20 @@ El 25 de noviembre de 2026 se realizó una revisión exploratoria adicional de l
     \midrule
     \multicolumn{3}{l}{\emph{Mediana por ficha (M0: 20; T1: 63)}} \\
     Coherencia & 4 & 4 \\
+  \separarFila
     Completitud individual & 2 & 2 \\
+  \separarFila
     Claridad & 3 & 3 \\
+  \separarFila
     Verificabilidad & 2 & 2 \\
+  \separarFila
     Pertinencia de la traza & 3,5 & 4 \\
     \midrule
     \multicolumn{3}{l}{\emph{Puntuación global por conjunto}} \\
     Coherencia con el alcance & 4 & 1 \\
+  \separarFila
     Completitud del conjunto & 1 & 1 \\
+  \separarFila
     Consistencia entre artefactos & 3 & 1 \\
     \bottomrule
   \end{tabularx}

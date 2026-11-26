@@ -108,17 +108,4 @@ La calidad de un requisito incluye propiedades como claridad, singularidad, veri
 
 ISO/IEC/IEEE 15939:2017 orienta la definición de necesidades de información, medidas base, funciones de cálculo y criterios de interpretación \cite{iso15939}. Los umbrales heurísticos del prototipo son criterios configurables de esta investigación y no valores universales impuestos por la norma. La telemetría de latencia, tokens e intentos describe costo y reproducibilidad de la ejecución, pero no demuestra por sí sola calidad de los artefactos.
 
-\section{Modelo conceptual}
-
-El modelo conceptual actualizado se resume en la cadena:
-
-\begin{align}
-  \text{fuentes} &\rightarrow \text{fragmentos}
-  \rightarrow \text{definición confirmada}
-  \rightarrow \text{recuperación híbrida} \nonumber\\
-  &\rightarrow \text{artefactos}
-  \rightarrow \text{trazas, relaciones y alertas}
-  \rightarrow \text{revisión y evaluación}. \nonumber
-\end{align}
-
-La distinción central del modelo es la que existe entre una fuente, el artefacto derivado y el enlace que permite contrastarlos. La arquitectura asigna responsables a esas operaciones y el Capítulo~\ref{cap:proceso} especifica cuándo se ejecutan.
+El modelo distingue las fuentes, los artefactos y los enlaces que permiten contrastarlos. La Figura~\ref{fig:proceso-transformacion} sintetiza su recorrido desde la ingesta hasta la revisión.

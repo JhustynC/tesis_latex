@@ -20,9 +20,13 @@ La ventana de 2015 a julio de 2026 para NLP y trazabilidad concentra la comparac
     Elemento & Definición aplicada \\
     \midrule
     Pregunta & ¿Qué entradas, salidas, arquitecturas, mecanismos de recuperación, trazas, líneas base y métricas utilizan los estudios cercanos? \\
+  \separarFila
     Ventana & NLP y trazabilidad: 2015--julio de 2026; LLM y agentes: 2020--julio de 2026; fundamentos sin límite inferior. Corte de la auditoría local, sujeto a actualización. \\
+  \separarFila
     Inclusión & Estudios con método y resultados verificables que extraen, generan, transforman, validan o enlazan artefactos de requisitos. \\
+  \separarFila
     Exclusión & Generación de código sin tarea de requisitos, ensayos sin evaluación, duplicados y versiones preliminares cuando existe versión publicada. \\
+  \separarFila
     Campos & Entrada, salida, técnica, agentes, RAG, trazabilidad, evaluación, reproducibilidad, limitaciones y relación con la tesis. \\
     \bottomrule
   \end{tabularx}
@@ -102,12 +106,19 @@ QUARE coordina agentes especializados y un orquestador, negocia atributos de cal
   \midrule
   \endhead
   MARE \cite{mare2024} & Idea breve a modelos y especificación & Cinco agentes; sin RAG documental & Métricas, evaluación humana y líneas base & No procesa corpus heterogéneo ni enlaza fragmentos fuente. \\
+  \separarFila
   Sami et al.\ \cite{sami2024} & Descripción a historias y prioridad & Cuatro roles; sin RAG & Un proyecto, similitud, tiempo y clasificación & Estudio preliminar sin procedencia documental. \\
+  \separarFila
   iReDev \cite{iredev2025} & Descripción a requisitos, modelos y SRS & Seis agentes y colaboración humana & Diez casos y métricas automáticas & Registra agente de origen, no evidencia documental. \\
+  \separarFila
   Debate \cite{oriol2025} & Requisitos existentes a clase RF/RNF & Dos participantes y juez & F1 y comparación con agente único & Clasifica; no genera ni conserva procedencia. \\
+  \separarFila
   ReqNet \cite{reqnet2026} & Documentos a requisito/no requisito & Múltiples \emph{pipelines}; sin agentes & Conjuntos públicos, precisión, recall y F1 & No produce RF, RNF, HU ni enlaces. \\
+  \separarFila
   Issue titles \cite{paiva2026} & Título de incidencia a requisito & LLM con estrategias de \emph{prompting} & Calidad lingüística y revisión humana & Entrada mínima; la corrección contextual requiere más evidencia. \\
+  \separarFila
   QUARE \cite{quare2026} & Descripción a modelos KAOS & Agentes y RAG normativo & Casos, semillas y comparadores & Recupera normas, no fragmentos de las fuentes del proyecto. \\
+  \separarFila
   TraceLLM \cite{tracellm2026} & Artefactos existentes a enlaces & \emph{Prompting} con varios LLM & \emph{Benchmarks}, precisión, recall, F1 y F2 & Trazabilidad posterior; no genera requisitos. \\
   \bottomrule
   \multicolumn{5}{@{}l@{}}{\footnotesize\emph{Fuente:} Síntesis propia de los trabajos citados en las filas.} \\
@@ -116,6 +127,4 @@ QUARE coordina agentes especializados y un orquestador, negocia atributos de cal
 
 \section{Brecha y posicionamiento}
 
-La combinación general de LLM, RAG, agentes y validación ya aparece en la literatura. Por ello, la contribución no se formula como la simple unión de tecnologías. La brecha operacional se concentra en un flujo que: procesa géneros textuales heterogéneos de un mismo proyecto; genera RF, RNF e historias de usuario; conserva enlaces verificables artefacto--fragmento; registra alertas sin ocultar contradicciones; y compara el resultado con producción manual bajo un caso controlado.
-
-La arquitectura propuesta se presenta como una opción adecuada al problema y no como la mejor arquitectura universal. La tesis deberá demostrar que fue especificada, implementada y evaluada de forma reproducible, incluso si los resultados finales no muestran superioridad sobre la línea base.
+La literatura ya combina LLM, RAG, agentes y validación. La contribución de esta tesis consiste en transformar fuentes heterogéneas de un mismo proyecto en RF, RNF e historias de usuario con enlaces verificables a los fragmentos y alertas para revisión. El estudio contrasta ese flujo con la producción manual en un caso controlado.

@@ -1,14 +1,14 @@
 % !TEX root = main.tex
 \usepackage{fontspec}
 \setmainfont{Arial}
-\setmonofont{Courier New}
+\setmonofont{Arial}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 % La altura de la cabecera no forma parte del margen del cuerpo.
 \usepackage[a4paper,margin=2.54cm,headheight=42pt,headsep=14.1pt,footskip=34.2pt]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{2em}
 \widowpenalty=10000
 \clubpenalty=10000
@@ -17,7 +17,9 @@
 \graphicspath{{figuras/}}
 \usepackage{booktabs,longtable,array,tabularx,ragged2e,float}
 \usepackage{amsmath,amssymb}
-\usepackage{caption,xcolor,enumitem}
+\usepackage{xcolor}
+\usepackage{caption,enumitem,pdflscape}
+\definecolor{filaInstitucional}{HTML}{D9E0E6}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={\tituloTesis},
@@ -45,6 +47,7 @@
   \let\@evenfoot\@oddfoot
 }
 \let\ps@plain\ps@institucional
+\renewcommand{\l@table}{\@dottedtocline{1}{1.5em}{2.9em}}
 \newcommand{\prefijoCapitulo}{}
 \AddToHook{cmd/appendix/after}{\gdef\prefijoCapitulo{Anexo\space}}
 \renewcommand{\@makechapterhead}[1]{%
@@ -70,13 +73,24 @@
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
 \captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\captionsetup[figure]{position=top,skip=6pt}
+\captionsetup[table]{position=top,skip=6pt}
+% Separación y líneas tenues para seguir filas con texto de varias líneas.
+\newcommand{\formatoFilas}{%
+  \renewcommand{\arraystretch}{1.15}%
+  \setlength{\extrarowheight}{1.2pt}%
+  \setlength{\tabcolsep}{5pt}%
+}
+\AddToHook{env/tabularx/begin}{\formatoFilas}
+\AddToHook{env/longtable/begin}{\formatoFilas}
+\newcommand{\separarFila}{\noalign{\vskip1pt{\color{filaInstitucional}\hrule height 0.35pt}\vskip1pt}}
 \setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
 \setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
 \newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
 % Impide que un encabezado de sección quede separado de su figura principal.
 \newcommand{\reservarEspacio}[1]{%
   \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi}
-\newcommand{\codigo}[1]{\begingroup\urlstyle{tt}\fontsize{10}{12}\selectfont\nolinkurl{#1}\endgroup}
+\newcommand{\codigo}[1]{\begingroup\urlstyle{same}\nolinkurl{#1}\endgroup}
 \makeatletter
 \g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
 \makeatother

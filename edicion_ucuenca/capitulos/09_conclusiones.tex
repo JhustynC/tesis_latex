@@ -26,8 +26,11 @@ En el OE4, M0 y T1 presentaron cobertura formal de citas completa en el catálog
     Obj. & Estado & Evidencia disponible & Pendiente para cierre \\
     \midrule
     OE1 & Revisión técnica completa & 10/10 criterios; 0 incidencias críticas abiertas; contraste con código archivado y pruebas. & Comprobación académica y atención de observaciones. \\
+  \separarFila
     OE2 & Revisión técnica completa & 6/6 etapas; 36/36 elementos; 0 incidencias críticas abiertas; medidas de ejecución registradas. & Comprobación académica y valoración de la limitación de metadatos. \\
+  \separarFila
     OE3 & Aceptación funcional completa & 24/24 casos aprobados; 67/67 pruebas de la suite y 12/12 complementarias. & Sin casos técnicos pendientes en la matriz. \\
+  \separarFila
     OE4 & Comparación en curso & Métricas automáticas, un formulario humano y revisión complementaria con un LLM. & Verificar y analizar las devoluciones humanas; cerrar la conclusión comparativa. \\
     \bottomrule
   \end{tabularx}
@@ -36,12 +39,10 @@ En el OE4, M0 y T1 presentaron cobertura formal de citas completa en el catálog
 
 \section{Limitaciones}
 
-Las limitaciones incluyen un único caso principalmente sintético en español, un único proveedor generativo utilizado, parámetros de recuperación seleccionados sin comparar todas las alternativas, dependencia de embeddings locales y cantidad limitada de evaluadores. El reranking y la validación semántica con Jev son opciones experimentales y no pueden considerarse mejoras mientras no se evalúen por separado. El prototipo no incorpora OCR, transcripción de audio, autenticación ni colaboración multiusuario. La versión final distinguirá las limitaciones previstas de las observadas durante el experimento.
+El estudio se limita a un caso principalmente sintético en español, un proveedor generativo y pocos evaluadores. La configuración usa embeddings locales y parámetros de recuperación seleccionados. El efecto del reranking y de la validación semántica con Jev requeriría pruebas independientes. El prototipo carece de OCR, transcripción, autenticación y colaboración multiusuario.
 
-La construcción del corpus por el investigador puede favorecer el desempeño del prototipo y limita la independencia del caso. Asimismo, la secuencia RF--RNF--HU permite arrastrar errores de interpretación. Estas amenazas no quedan resueltas por una exportación correcta o una cita existente; deberán discutirse con los datos y la revisión experta.
-
-El prototipo conserva documentos localmente, pero la definición y la generación pueden enviar extractos textuales al proveedor del modelo; el reranking externo puede recibir consultas y pasajes candidatos. El experimento no evaluó el manejo de documentos confidenciales ni contó con anonimización previa a esas llamadas. Para usar datos reales se requiere evaluar los flujos de salida y las garantías del proveedor, además de controles de minimización y revisión antes del envío.
+La construcción del corpus por el investigador limita la independencia del caso. La secuencia de generación permite propagar errores de interpretación entre tipos de artefactos. La definición y la generación pueden enviar extractos al proveedor, y el reranking externo puede recibir consultas y pasajes. El experimento queda circunscrito a las fuentes estudiadas. La aplicación a documentos confidenciales requiere evaluar los flujos de salida, el proveedor y los controles de minimización.
 
 \section{Trabajo futuro}
 
-Las extensiones que no deben comprometer el alcance mínimo incluyen evaluar comparativamente los rerankers ya disponibles, estudiar la validación semántica con Jev fuera del modo observacional, comparar recuperadores, probar otros LLM, incorporar un control de agente único con RAG, construir un conjunto adjudicado de referencia, añadir OCR y transcripción, incorporar autenticación y replicar el estudio con proyectos reales. Solo se reportarán como trabajo realizado si se implementan y evalúan dentro del cronograma.
+El trabajo futuro incluye comparar recuperadores, rerankers y modelos, evaluar Jev fuera del modo observacional y contrastar la arquitectura con un agente único con RAG. También queda por construir un conjunto de referencia adjudicado, incorporar OCR, transcripción y autenticación, y replicar el estudio con proyectos reales.

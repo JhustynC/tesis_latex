@@ -1,0 +1,328 @@
+% !TEX root = ../main.tex
+\chapter{Tablas de respaldo técnico}
+\label{anexo:tablas-tecnicas}
+
+Las tablas reúnen los registros que permiten inspeccionar la correspondencia con el código, los contratos, las medidas del proceso y las comprobaciones por criterio.
+
+\section{Arquitectura y correspondencia con el código}
+
+\begin{table}[H]
+  \centering
+  \caption[Responsabilidades de los componentes principales]{Responsabilidades de los componentes principales. Distingue el resultado que entrega cada componente. Extracción y recuperación son servicios compartidos; los agentes especializados generan propuestas que el usuario revisa y aprueba.}
+  \label{tab:componentes}
+  \small
+  \begin{tabularx}{\textwidth}{p{3.7cm}p{4.1cm}Y}
+    \toprule
+    Componente & Responsabilidad & Resultado \\
+    \midrule
+    Interfaz Angular & Gestionar proyectos y etapas de fuentes, definición, generación y revisión. & Acciones del usuario y visualización de evidencia. \\
+  \separarFila
+    API FastAPI & Exponer casos de uso y validar solicitudes HTTP. & Contratos de entrada y respuesta. \\
+  \separarFila
+    Servicio de aplicación & Coordinar transacciones, agentes, progreso, errores, puntos de control y persistencia. & Flujo reproducible y reanudable por proyecto. \\
+  \separarFila
+    Extracción y segmentación & Convertir fuentes y producir unidades citables según su tipo. & Catálogo de fragmentos. \\
+  \separarFila
+    Agente de definición & Interpretar todo el corpus por lotes, construir perfil y formular aclaraciones. & Perfil provisional y preguntas; la confirmación corresponde al usuario. \\
+  \separarFila
+    Recuperador híbrido & Combinar TF--IDF, embeddings y RRF; aplicar reranking local o Jev de forma opcional. & Evidencia ordenada y auditoría de candidatos cuando corresponde. \\
+  \separarFila
+    Agentes RF, RNF y HU & Generar cada tipo conforme a su contrato y contexto previo. & Artefactos estructurados con citas y relaciones. \\
+  \separarFila
+    Agente de trazabilidad y consistencia & Comprobar citas, relaciones, estructura, duplicados y clasificación. & Reporte y alertas por artefacto. \\
+  \separarFila
+    Agente de revisión & Proponer una versión sustentada sin sobrescribir la vigente. & Propuesta aceptable o rechazable por el usuario. \\
+  \separarFila
+    Persistencia & Guardar estado relacional, originales, vectores y puntos de control. & Historial auditable y recuperación ante fallos. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption[Correspondencia de agentes e instrucciones versionadas]{Correspondencia de agentes e instrucciones versionadas. Indica dónde se localizan las instrucciones y cómo rastrear su versión. La etiqueta compartida se complementa con el código y las huellas conservadas; no identifica por sí sola la revisión de cada prompt.}
+  \label{tab:agentes-prompts}
+  \small
+  \begin{tabularx}{\textwidth}{p{2.7cm}Yp{4.5cm}}
+    \toprule
+    Rol & Instrucción y ubicación en \codigo{agents.py} & Identificación de la versión \\
+    \midrule
+    Definición & \codigo{ProjectDefinitionAgent}, métodos \codigo{_analyze_batch} y \codigo{_synthesis_prompt}: hallazgos, citas, perfil y preguntas. & Versión común de prompts y revisión Git del código. \\
+  \separarFila
+    RF, RNF y HU & \codigo{CONTRACTS}: rol, tarea, consulta y reglas; \codigo{SpecializedGenerationAgent}, método \codigo{_prompt}: evidencia, contexto y contrato JSON. & Agentes \codigo{agent.rf}, \codigo{agent.rnf} y \codigo{agent.hu}; versión común y revisión Git. \\
+  \separarFila
+    Revisión & \codigo{RevisionAgent}, método \codigo{propose}: artefacto vigente, petición, evidencia y restricciones de cambio. & Versión común y revisión Git. \\
+  \separarFila
+    Trazabilidad y consistencia & Reglas de \codigo{TraceabilityConsistencyAgent} en \codigo{validation.py}; no utiliza prompt generativo. & Revisión Git y umbrales de validación registrados. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\begin{longtable}{p{3.1cm}p{5.5cm}p{5.8cm}}
+  \caption[Contratos mínimos entre componentes]{Contratos mínimos entre componentes. Enumera los campos y las restricciones que permiten intercambiar información entre componentes. El contrato distingue la evidencia citable de las relaciones internas y de los metadatos de ejecución.}
+  \label{tab:contratos-arquitectura}\\
+  \toprule
+  Objeto & Campos mínimos & Restricción \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Objeto & Campos mínimos & Restricción \\
+  \midrule
+  \endhead
+  Project & id, name, description, domain, status, definition\_confirmed & El contexto pertenece a un único proyecto. \\
+  \separarFila
+  Source & source\_code, original\_name, source\_kind, hash, status & La huella no se repite dentro del proyecto. \\
+  \separarFila
+  Fragment & fragment\_id, source\_id, source\_file, heading, text, position & El ID es único y conserva procedencia. \\
+  \separarFila
+  Definition profile & dimensiones, valores, evidencia, confianza y confirmación & Las contradicciones no se resuelven sin respuesta del usuario. \\
+  \separarFila
+  Retrieved evidence & fragment\_id, posición o puntuación, consulta y método & El fragmento debe existir en el catálogo. \\
+  \separarFila
+  Artifact & artifact\_id, type, title, description, priority, priority\_source, source\_fragments, status, verification\_criteria, acceptance\_criteria, related\_artifacts y campos propios del tipo & Tipo, prioridad, procedencia, patrón EARS, criterios, citas y relaciones se validan; los datos ausentes permanecen explícitamente pendientes. \\
+  \separarFila
+  Validation report & incidencias, duplicados, relaciones inválidas, umbrales y evaluación por artefacto & Informa; no aprueba ni corrige automáticamente. \\
+  \separarFila
+  Run & fase, agente, estado, parámetros, métricas, inicio y fin & Conserva una instantánea de la configuración utilizada. \\
+  \separarFila
+  Checkpoint & ejecución, clave, huella de entrada, resultado y telemetría & Solo se reutiliza cuando la entrada y la configuración siguen siendo compatibles. \\
+  \bottomrule
+  \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
+\end{longtable}
+
+\begin{table}[H]
+  \centering
+  \caption[Correspondencia de arquitectura, código y verificación]{Correspondencia de arquitectura, código y verificación. Vincula las responsabilidades descritas en las vistas con módulos y registros de verificación. Permite comprobar la correspondencia entre el diseño documentado y la versión implementada.}
+  \label{tab:correspondencia-codigo}
+  \small
+  \begin{tabularx}{\textwidth}{p{3.5cm}p{5.1cm}Y}
+    \toprule
+    Elemento & Implementación & Verificación \\
+    \midrule
+    Interfaz y API & \codigo{frontend/src/app} y \codigo{api/routers}. & Compilación Angular y pruebas de flujo HTTP. \\
+  \separarFila
+    Extracción & \codigo{documents.py}. & Formatos, fuente libre y segmentación por tipo. \\
+  \separarFila
+    Definición & \codigo{agents.py} y \codigo{services.py}. & Cobertura del corpus, preguntas dinámicas y confirmación. \\
+  \separarFila
+    Recuperación híbrida & \codigo{retrieval.py}, \codigo{vector_store.py} y \codigo{jev_reranker.py}. & Prefijos, fusión, top--k, reranker local/Jev e indexación incremental. \\
+  \separarFila
+    Generación especializada & Contratos de \codigo{agents.py}. & RF/RNF/HU, citas, relaciones y esquemas tipados. \\
+  \separarFila
+    Control y revisión & \codigo{validation.py}, \codigo{semantic_validation.py} y \codigo{RevisionAgent}. & Incidencias, piloto semántico, propuesta, aceptación y versión. \\
+  \separarFila
+    Persistencia y exportación & \codigo{storage.py} y \codigo{exporters.py}. & Integridad, configuración de corrida y archivos JSON/DOCX. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+
+\section{Registros y medidas del proceso}
+
+\begin{table}[H]
+  \centering
+  \caption[Evidencia conservada por ReqLab]{Evidencia conservada por ReqLab. Relaciona cada evidencia con el registro que permite inspeccionarla: fuente y fragmento, decisión confirmada, contexto recuperado, resultado o incidencia. Estos registros sirven para seguir el proceso, no para certificar la calidad de las salidas.}
+  \label{tab:salidas-corrida}
+  \small
+  \begin{tabularx}{\textwidth}{p{4.0cm}Y}
+    \toprule
+    Registro & Contenido \\
+    \midrule
+    Proyecto y fuentes & Metadatos, originales, tipo, huella, estado y fragmentos. \\
+  \separarFila
+    Definición & Perfil provisional, evidencia, preguntas, respuestas y confirmación. \\
+  \separarFila
+    Artefactos y versiones & RF, RNF, HU, citas, relaciones, cambios y origen de revisión. \\
+  \separarFila
+    Validación & Incidencias, duplicados, umbrales y observaciones por artefacto. \\
+  \separarFila
+    Ejecuciones & Fase, agente, estado, configuración, latencia, tokens, intentos y errores. \\
+  \separarFila
+    Puntos de control & Huella de entrada, lote o tipo completado, resultado reutilizable y ejecución de origen. \\
+  \separarFila
+    Auditoría Jev & Candidatos, posiciones, probabilidades, modelo, proveedor, intentos, consumo, costo informado y latencia. \\
+  \separarFila
+    Exportaciones & Representación JSON o documento DOCX descargable. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\begin{longtable}{p{4.0cm}p{5.8cm}p{4.8cm}}
+  \caption[Medidas definidas para verificar el proceso]{Medidas definidas para verificar el proceso. Operacionaliza los controles de cada etapa mediante unidades y reglas de cálculo. Las medidas permiten comprobar integridad y cobertura del proceso; no sustituyen la evaluación semántica de los requisitos.}
+  \label{tab:medidas-proceso}\\
+  \toprule
+  Necesidad & Medida & Criterio del proyecto \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Necesidad & Medida & Criterio del proyecto \\
+  \midrule
+  \endhead
+  Especificación del proceso & Etapas del OE2 con propósito, entrada, operación, salida, control y medida / 6 \(\times 100\) & Meta documental de 100\,\%; no equivale a dictamen favorable. \\
+  \separarFila
+  Segmentación & Fragmentos con ID único y fuente existente / fragmentos producidos \(\times 100\) & Meta operativa de 100\,\%. \\
+  \separarFila
+  Recuperación auditable & Llamadas con consulta, configuración y lista de IDs recuperados registrada / llamadas de recuperación \(\times 100\) & Meta de 100\,\% en la corrida experimental. \\
+  \separarFila
+  Generación conforme & Artefactos aceptados por el esquema tipado / artefactos persistidos \(\times 100\) & Meta estructural de 100\,\%; no demuestra calidad semántica. \\
+  \separarFila
+  Validación trazable & Artefactos incluidos en el reporte vigente / artefactos del conjunto \(\times 100\) & Meta de 100\,\%; contabilizar por separado los defectos detectados. \\
+  \separarFila
+  Consistencia inspeccionable & Alertas con IDs de afectados, motivo y puntuación cuando procede / alertas emitidas \(\times 100\) & Meta de 100\,\% si hay alertas; sin alertas, no aplica. \\
+  \separarFila
+  Cobertura del análisis de definición & Fragmentos documentales analizados / fragmentos disponibles \(\times 100\) & Meta de 100\,\% según el registro de cobertura. \\
+  \separarFila
+  Cobertura de trazabilidad & Artefactos con al menos una cita válida / total \(\times 100\) & Meta operativa de 100\,\% antes de evaluación. \\
+  \separarFila
+  Integridad de citas & Artefactos con cita inválida / total \(\times 100\) & Meta de 0\,\%; cualquier caso requiere revisión. \\
+  \separarFila
+  Integridad de relaciones & Relaciones inexistentes / relaciones declaradas \(\times 100\) & Meta de 0\,\%. \\
+  \separarFila
+  Conformidad de HU & HU con estructura y criterios válidos / total de HU \(\times 100\) & Meta operativa de 100\,\%. \\
+  \separarFila
+  Registro de configuración & Parámetros funcionales registrados directamente / parámetros enumerados para la auditoría \(\times 100\) & Meta de 100\,\%; distinguir datos directos de los reconstruidos. \\
+  \bottomrule
+  \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
+\end{longtable}
+
+
+\section{Módulos y pruebas implementadas}
+
+\begin{table}[H]
+  \centering
+  \caption[Módulos del prototipo]{Módulos del prototipo. Localiza la implementación de las responsabilidades por módulo. La separación distingue la coordinación de la extracción, la generación, la persistencia y la exportación.}
+  \label{tab:modulos-prototipo}
+  \small
+  \begin{tabularx}{\textwidth}{p{4.8cm}p{3.5cm}Y}
+    \toprule
+    Módulo & Elemento principal & Responsabilidad \\
+    \midrule
+    Frontend Angular & Componentes, rutas y estado & Proyectos, fuentes, definición, generación y revisión. \\
+  \separarFila
+    \codigo{api/routers} & Rutas FastAPI & Contratos HTTP por recurso y caso de uso. \\
+  \separarFila
+    \codigo{services.py} & Servicio de aplicación & Coordinación transaccional del flujo. \\
+  \separarFila
+    \codigo{documents.py} & Extracción y segmentación & PDF, DOCX, TXT, Markdown y texto pegado. \\
+  \separarFila
+    \codigo{vector_store.py} & Repositorio y recuperador híbrido & Índice, embeddings, RRF y reranking. \\
+  \separarFila
+    \codigo{retrieval.py} & TfidfRetrievalAgent & Recuperación léxica local. \\
+  \separarFila
+    \codigo{jev_reranker.py} & JevReranker & Reordenamiento remoto opcional y auditoría de candidatos. \\
+  \separarFila
+    \codigo{agents.py} & Agentes y contratos & Definición, RF, RNF, HU y revisión. \\
+  \separarFila
+    \codigo{llm.py} y \codigo{llm_schemas.py} & Cliente y esquemas Pydantic & Invocación, validación, reintentos y telemetría. \\
+  \separarFila
+    \codigo{validation.py} & Validador de trazabilidad & Citas, relaciones, estructura y duplicados. \\
+  \separarFila
+    \codigo{semantic_validation.py} y \codigo{typesafe_client.py} & Piloto Jev & Evaluación semántica en modo \emph{shadow} y cliente remoto desacoplado. \\
+  \separarFila
+    \codigo{storage.py} & SQLiteRepository & Persistencia, migraciones e historial. \\
+  \separarFila
+    \codigo{exporters.py} & Exportadores & Salidas JSON y DOCX. \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption[Cobertura actual de pruebas automatizadas]{Cobertura actual de pruebas automatizadas. Agrupa las capacidades verificadas por pruebas automatizadas. No debe confundirse con el recuento de casos de aceptación funcional ni con el juicio experto sobre las salidas.}
+  \label{tab:pruebas-prototipo}
+  \begin{singlespace}
+  \small
+  \begin{tabularx}{\textwidth}{p{5.2cm}Y}
+    \toprule
+    Área & Propiedades verificadas \\
+    \midrule
+    Proyectos y fuentes & Creación, archivo, eliminación, vista previa, duplicados e invalidación. \\
+  \separarFila
+    Segmentación & Transmisión del tipo de fuente y conservación de unidades contextuales. \\
+  \separarFila
+    Recuperación & Prefijos de consulta/pasaje, \(top\_k\), reranking local/Jev, auditoría de candidatos e índice incremental. \\
+  \separarFila
+    Definición & Cobertura de todos los fragmentos por lotes, consolidación local, puntos de control, preguntas, respuestas y fragmentos confirmados. \\
+  \separarFila
+    Generación & Orden de agentes, esquemas, presupuestos independientes, puntos de control, reanudación, diagnóstico de reintentos y relaciones. \\
+  \separarFila
+    Telemetría & Latencia, intentos, consumo por fase y agregación sin duplicar ejecuciones reutilizadas. \\
+  \separarFila
+    Validación y revisión & Citas, relaciones, duplicados, piloto semántico, reinicio explícito, edición, prioridad masiva, aprobación y versiones. \\
+  \separarFila
+    Flujo web y exportación & Endpoints principales, navegación Angular y exportación tabular JSON/DOCX. \\
+    \bottomrule
+  \end{tabularx}
+  \end{singlespace}
+  \fuenteFigura{Elaboración propia.}
+\end{table}
+
+
+\section{Matrices de comprobación técnica}
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{4pt}
+\caption[Matriz de revisión técnica del OE1]{Matriz de revisión técnica del OE1. Los 10 criterios se cumplieron en la revisión técnica que contrastó las vistas, los contratos y el código. El resultado no constituye dictamen académico ni certificación de conformidad con una norma.}
+\label{tab:verificacion-oe1}
+\begin{tabular}{p{0.9cm}>{\RaggedRight\arraybackslash}p{3.7cm}>{\RaggedRight\arraybackslash}p{7.1cm}p{1.8cm}}
+  \toprule
+  ID & Criterio & Evidencia y resultado observado & Resultado \\
+  \midrule
+  A01 & Propósito, contexto y límites. & El Capítulo~\ref{cap:arquitectura} delimita entradas, RF/RNF/HU, ejecución monousuario, proveedores externos y exclusiones. & Cumple \\
+  \separarFila
+  A02 & Interesados y preocupaciones. & Cinco de cinco interesados tienen una preocupación y respuesta en el diseño (Tabla~\ref{tab:interesados-arquitectura}). & Cumple \\
+  \separarFila
+  A03 & Componentes y responsabilidades. & Diez de diez grupos tienen responsabilidad y resultado; se distinguen cliente, coordinación, agentes, herramientas, datos y servicios externos. Véanse la Figura~\ref{fig:arquitectura-componentes} y la Tabla~\ref{tab:componentes}. & Cumple \\
+  \separarFila
+  A04 & Roles, entradas, herramientas y salidas. & Seis de seis roles especificados: cinco generativos y uno determinista. El recuperador y el extractor son herramientas (Tabla~\ref{tab:agentes-arquitectura}). & Cumple \\
+  \separarFila
+  A05 & Instrucciones localizables y versionadas. & Cinco de cinco roles generativos se localizan en \codigo{agents.py}; la etiqueta \codigo{reqlab-v2} se complementa con las huellas del código (Tabla~\ref{tab:agentes-prompts}). & Cumple \\
+  \separarFila
+  A06 & Orden, intercambio y decisión humana. & \codigo{services.py} confirma definición y ejecuta RF--RNF--HU. El orquestador entrega artefactos anteriores como contexto; revisión y aprobación no se delegan al LLM. & Cumple \\
+  \separarFila
+  A07 & Contratos y procedencia. & Nueve de nueve contratos tienen campos y restricciones. Las citas a evidencia y las relaciones entre salidas son distintas y se comprueban en \codigo{llm_schemas.py} (Tabla~\ref{tab:contratos-arquitectura}). & Cumple \\
+  \separarFila
+  A08 & Persistencia, versiones y reanudación. & \codigo{storage.py} y \codigo{services.py} conservan origen de cambios, estados y puntos de control. Las pruebas verifican reanudación compatible e historial. & Cumple \\
+  \separarFila
+  A09 & Razones y consecuencias del diseño. & Diez de diez decisiones principales explicitan razón y límite sin atribuir superioridad a un componente no comparado (Tabla~\ref{tab:decisiones-arquitectura}). & Cumple \\
+  \separarFila
+  A10 & Correspondencia entre vistas y código. & Se localizaron siete de siete grupos de implementación. Coinciden 73/73 archivos con las huellas conservadas y pasaron 67/67 pruebas controladas (Tabla~\ref{tab:correspondencia-codigo}). & Cumple \\
+  \bottomrule
+\end{tabular}
+  \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE1.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{4pt}
+\caption[Matriz de revisión técnica del OE2]{Matriz de revisión técnica del OE2. La revisión verificó las seis etapas de la propuesta y sus controles. Los registros de T1 complementan la comprobación documental, sin demostrar que el proceso capturara todas las necesidades del caso.}
+\label{tab:verificacion-oe2}
+\begin{tabular}{>{\RaggedRight\arraybackslash}p{2.4cm}>{\RaggedRight\arraybackslash}p{6.2cm}>{\RaggedRight\arraybackslash}p{3.1cm}p{1.8cm}}
+  \toprule
+  Etapa & Especificación y control comprobados & Evidencia observada & Resultado \\
+  \midrule
+  P01. Segmentación & Unidades naturales, tamaño, solapamiento, fuente y posición. \codigo{documents.py} produce unidades citables. & 135/135 IDs únicos y con fuente existente. & Cumple \\
+  \separarFila
+  P02. Recuperación & Consulta por tipo, TF--IDF, embeddings, RRF y reranking opcional local o Jev. \codigo{vector_store.py} devuelve evidencia ordenada. & 3/3 recuperaciones auditables. & Cumple \\
+  \separarFila
+  P03. Generación & Precondición de confirmación, evidencia recuperada, orden RF--RNF--HU, contratos, presupuestos y reanudación. & 63/63 conformes al esquema y tres puntos de control. & Cumple \\
+  \separarFila
+  P04. Trazabilidad & Se comprueba existencia de destinos; citas y relaciones se registran por separado. La pertinencia requiere revisión humana. & 63/63 con cita existente; 0/56 relaciones inexistentes. & Cumple \\
+  \separarFila
+  P05. Validación & \codigo{validation.py} registra estructura, campos y observaciones por artefacto; no corrige el contenido automáticamente. & Informe para 63/63 y 20/20 HU con forma y criterios mínimos. & Cumple \\
+  \separarFila
+  P06. Consistencia & Umbrales, pares candidatos, puntuaciones y revisión humana. No se fusiona ni se reclasifica automáticamente. & 2/2 alertas de duplicación inspeccionables. & Cumple \\
+  \bottomrule
+\end{tabular}
+  \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE2.}
+\end{table}
