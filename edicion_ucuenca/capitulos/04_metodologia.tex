@@ -6,7 +6,7 @@
 
 La investigación es aplicada y de desarrollo tecnológico, porque diseña e implementa un artefacto de software para atender un problema de ingeniería de requisitos. Adopta un enfoque mixto: emplea medidas automáticas para propiedades observables del proceso y una evaluación cualitativa--ordinal por expertos para valorar la calidad semántica.
 
-El diseño corresponde a un experimento comparativo controlado sobre un caso sintético. Las configuraciones reciben el mismo corpus, la misma definición confirmada y deben producir los mismos tipos de artefactos. La variable independiente es el procedimiento de producción ---manual o multiagente--- y las variables dependientes son coherencia, completitud, trazabilidad, calidad y esfuerzo. No se formula una hipótesis direccional; la arquitectura no necesita superar la línea base para que los objetivos sean cumplidos.
+Se realizó un experimento comparativo con entradas comunes en el caso SIGSAT, de carácter principalmente sintético. Ambas condiciones dispusieron del mismo corpus, la misma definición confirmada y la misma guía de artefactos. El procedimiento de producción fue manual en M0 y multiagente en T1 (Tabla~\ref{tab:configuraciones}). Se definieron medidas de coherencia, completitud, trazabilidad, calidad y esfuerzo. No se formuló una hipótesis direccional: el objetivo es comparar los procedimientos, no demostrar que T1 supera a M0.
 
 \section{Preguntas de investigación}
 
@@ -46,7 +46,7 @@ El corpus cubre recepción, clasificación, prioridad, acuerdos de servicio, asi
   \separarFila
     SRC-012--SRC-014 & Nota DOCX y dos registros TXT & Privacidad, seguridad, legado y perspectiva del cliente. & Datos incompletos, repetición y contenido semiestructurado. \\
   \separarFila
-    SRC-015 & Resolución pública PDF & Condiciones sobre transferencia o comunicación de datos personales. & Interpretación normativa dependiente del contexto. \\
+    SRC-015 & Resolución pública PDF & Cláusulas contractuales de protección de datos, incluidas condiciones de transferencia o comunicación. & Interpretación normativa dependiente del contexto. \\
   \separarFila
     SRC-016 & Resultados de piloto Markdown & Conectividad, reintentos, rendimiento, accesibilidad y sesión. & Observaciones técnicas todavía sujetas a decisión. \\
     \bottomrule
@@ -78,7 +78,7 @@ Las quince fuentes sintéticas se elaboraron con asistencia generativa para simu
 
 La validación técnica comprobó la presencia y extracción de las 16 fuentes, la unicidad de los identificadores y la ausencia de artefactos preclasificados según las reglas del control. Se conservaron el manifiesto SHA--256 y el catálogo resultante de 135 fragmentos. Estos registros permiten verificar las entradas y repetir la segmentación con la configuración documentada; no demuestran que el contenido sea representativo de proyectos reales.
 
-No se dispone de una bitácora completa que permita acreditar los prompts originales, el modelo exacto, la duración de la elaboración ni el número de iteraciones. El Anexo~\ref{anexo:construccion-corpus} reconstruye el procedimiento a partir de los materiales conservados y presenta prompts ilustrativos. Esos ejemplos no se utilizaron para regenerar las fuentes evaluadas.
+El Anexo~\ref{anexo:construccion-corpus} explica la elección de SIGSAT, distingue el corpus inicial del definitivo y presenta el encargo recuperado del historial de trabajo junto con las decisiones de elaboración. El historial no contiene una bitácora completa de la configuración ni de los tiempos de redacción. La verificación del experimento parte de los archivos conservados, no de una regeneración del corpus.
 
 \section{Unidades de análisis}
 
@@ -150,6 +150,9 @@ M0 es la especificación que una analista elaboró manualmente según la guía, 
 \end{enumerate}
 
 \section{Procedimiento experimental}
+\label{sec:procedimiento-oe4}
+
+Para producir las salidas se usaron el corpus y la definición confirmada como entradas, la guía de artefactos como instrucción común y ReqLab para la condición T1. La rúbrica se utilizó después de la producción para evaluar los dos conjuntos. El Capítulo~\ref{cap:implementacion} documenta el software y sus componentes; el Anexo~\ref{anexo:materiales} identifica los archivos y registros conservados.
 
 \subsection{Entradas comunes}
 
@@ -161,7 +164,7 @@ La definición se preparó una sola vez con asistencia de IA y confirmación del
 
 \begin{enumerate}
   \item \textbf{Definición y generación.} El 26 de octubre de 2026 (UTC), el primer análisis de definición falló durante la síntesis, antes de generar artefactos. Tras ajustar el límite de síntesis, la siguiente ejecución reutilizó los lotes procesados. Con la definición confirmada, ReqLab generó T1 en el orden RF, RNF y HU. Se conservó la salida original de esa ejecución. La posterior aprobación masiva cambió estado y versión, no el contenido evaluado.
-  \item \textbf{Línea base manual.} T1 ya existía cuando se cerró M0. La analista, que conocía previamente el caso, recibió las entradas y la instrucción de elaborar las fichas sin asistencia generativa; la salida T1 se mantuvo en el material reservado del tesista. Para la comparación se tomaron únicamente las fichas seleccionadas por la autora en la entrega final de noviembre. El anexo de primera captura quedó como respaldo. Se conservaron dos RF con igual enunciado y diferentes criterios, conforme a su decisión.
+  \item \textbf{Línea base manual.} T1 ya existía cuando se cerró M0. La analista, que conocía previamente el caso, recibió las entradas y la instrucción de elaborar las fichas sin asistencia generativa; la salida T1 se mantuvo en el material reservado del tesista. Para la comparación se tomaron únicamente las fichas seleccionadas por la autora en su entrega final. El anexo de primera captura quedó como respaldo. Se conservaron dos RF con igual enunciado y diferentes criterios, conforme a su decisión.
   \item \textbf{Preparación de la evaluación.} Se uniformaron los campos y la presentación sin corregir enunciados ni completar datos ausentes. Se asignaron por sorteo los alias A y B a los conjuntos y se indicaron órdenes de lectura opuestos a los evaluadores. El paquete incluyó las fichas, la rúbrica, el catálogo, las decisiones y las fuentes originales. Los códigos ocultan la etiqueta de origen, pero el tamaño o el estilo de los conjuntos pueden dar pistas.
 \end{enumerate}
 
@@ -201,7 +204,7 @@ El instrumento utiliza los estados \emph{Cumple}, \emph{No cumple} y \emph{No ap
        {\text{criterios aplicables}}\times 100.
 \end{equation}
 
-El porcentaje se identifica con el nivel de revisión que lo originó. Cuando la comprobación académica no se ha realizado, su resultado se reporta como \emph{pendiente}, no como cero ni como cien. La aceptación de OE1 y OE2 exige 100\,\% de criterios aplicables cumplidos y cero incidencias críticas abiertas; se considera crítica una contradicción que impida interpretar o ejecutar el flujo, determine responsabilidades incompatibles o rompa la procedencia de la información. Los defectos restantes también deben corregirse o contar con una justificación aceptada. Son reglas de aceptación del proyecto, no umbrales prescritos por las normas. Las matrices del Capítulo~\ref{cap:evaluacion} presentan la revisión técnica y su evidencia.
+El porcentaje se identifica con el nivel de revisión que lo originó. Cuando la comprobación académica no se ha realizado, su resultado se reporta como \emph{pendiente}, no como cero ni como cien. La aceptación de OE1 y OE2 exige 100\,\% de criterios aplicables cumplidos y cero incidencias críticas abiertas; se considera crítica una contradicción que impida interpretar o ejecutar el flujo, determine responsabilidades incompatibles o rompa la procedencia de la información. Los defectos restantes también deben corregirse o contar con una justificación aceptada. Son reglas de aceptación del proyecto, no umbrales prescritos por las normas. Las matrices del Anexo~\ref{anexo:tablas-tecnicas} presentan la evidencia de la revisión técnica; el Capítulo~\ref{cap:evaluacion} resume sus resultados.
 
 \section{Métricas automáticas}
 
@@ -219,7 +222,7 @@ Las medidas automáticas verifican propiedades observables y no reemplazan la ev
        {\text{HU totales}}\times 100.
 \end{align}
 
-También se registran relaciones inválidas, posibles duplicados del mismo tipo, duplicados cruzados, alertas de clasificación, número de artefactos, completitud de metadatos, latencia, tokens e intentos. La cobertura semántica del corpus, la pertinencia de las citas y la calidad global se determinan mediante expertos. Los umbrales automáticos se reportarán como heurísticos configurables, no como valores normativos.
+El registro técnico incluye el número de artefactos, las relaciones inválidas, los posibles duplicados dentro de un tipo y entre tipos, las alertas de clasificación, la completitud de metadatos, la latencia, los tokens y los intentos. La evaluación humana aborda la cobertura semántica, la pertinencia de las citas y la calidad global. Los umbrales de los controles automáticos son heurísticas configurables, no valores normativos.
 
 \section{Control del presupuesto de generación}
 
@@ -245,8 +248,9 @@ donde \(s_t\) es el valor sugerido y \(m_t\) el máximo seleccionable. La raíz 
 La versión \codigo{evidence-budget-v1} emplea coeficientes y topes propios del prototipo, no valores normativos. Para T1 se seleccionó un máximo de 24 por tipo antes de generar. El registro conserva la recomendación, la selección y las cantidades obtenidas. Alcanzar el máximo puede limitar la cobertura; quedar por debajo tampoco prueba completitud. La Tabla~\ref{tab:metricas-automaticas} informa la producción observada.
 
 \section{Juicio de expertos}
+\label{sec:juicio-expertos}
 
-Se invitó a dos evaluadores distintos de la productora de M0, seleccionados por experiencia en análisis de software o ingeniería de requisitos. El formulario solicitó formación, experiencia, relación con el tesista, exposición previa, orden asignado y tiempo aproximado de revisión. La calificación se registra por código, no por nombre.
+La evaluación de los conjuntos M0 y T1 se encomendó a profesionales con experiencia en análisis de software o ingeniería de requisitos. Los evaluadores no participaron ni en la elaboración manual de M0 ni en la generación de T1 con ReqLab. El formulario solicitó formación, experiencia, relación con el tesista, exposición previa, orden asignado y tiempo aproximado de revisión. Las calificaciones se registran mediante códigos, no por nombre. En los resultados se distingue el número de personas invitadas del número de evaluaciones válidas recibidas al cierre.
 
 La rúbrica distribuida distingue cinco criterios por ficha (coherencia, completitud, claridad, verificabilidad y pertinencia de la traza) y tres por conjunto (coherencia con el alcance, completitud y consistencia). En la ficha se juzga la necesidad expresada y su respaldo; para detectar omisiones del conjunto se contrasta también el perfil con las fuentes, incluidas las necesidades que ninguna ficha cita. Un mayor número de artefactos no implica mayor cobertura.
 
@@ -290,17 +294,22 @@ La guía incluyó un ejemplo ajeno a SIGSAT e indicó calificar individualmente 
 
 Las instrucciones piden registrar puntuación y, para cada defecto u omisión, la ficha o evidencia que permita localizarlo. Un umbral imprescindible sin definir afecta la verificabilidad aun cuando el sistema señale su ausencia. La categoría \emph{No aplica} requiere justificación y no sustituye una nota baja. Se conservan las calificaciones originales y se documenta aparte cualquier aclaración posterior.
 
-Para dos evaluadores con datos completos se calculará kappa ponderado por criterio, usando pesos lineales \(w_{ij}=1-|i-j|/3\) para las cuatro categorías ordinales \cite{cohen1968}. Si participan más evaluadores o existen calificaciones faltantes se utilizará alfa de Krippendorff con nivel ordinal \cite{hayes2007}. El acuerdo se calcula entre personas que califican las mismas unidades, no entre artefactos distintos de M0 y T1. Se separarán los resultados por artefacto de los del conjunto: con solo dos conjuntos, su acuerdo tendrá una base demasiado pequeña para una interpretación robusta y se reportarán prioritariamente las calificaciones y discrepancias. Si participa un solo evaluador, se informará como juicio experto individual, sin medida de acuerdo. Estos coeficientes describen reproducibilidad del juicio, no corrección de los artefactos; los valores indefinidos o inestables se declararán sin sustituirlos por un acuerdo perfecto.
+El protocolo distingue el juicio individual del acuerdo entre evaluadores. Con un solo evaluador no se estima acuerdo. Para dos evaluadores con datos completos, el método previsto es kappa ponderado por criterio, con pesos lineales \(w_{ij}=1-|i-j|/3\) para las cuatro categorías ordinales \cite{cohen1968}. Con más evaluadores o datos faltantes, siempre que exista solapamiento suficiente entre calificaciones, el método previsto es alfa de Krippendorff ordinal \cite{hayes2007}. El acuerdo se calcula entre personas que califican las mismas unidades, no entre artefactos distintos de M0 y T1. A nivel de conjunto se prioriza describir las calificaciones y discrepancias porque solo hay dos conjuntos. Estos coeficientes describen la concordancia de los juicios, no la corrección de los artefactos; un valor indefinido o inestable no equivale a un acuerdo perfecto.
 
 \subsection{Revisión documental complementaria mediante un LLM}
 
-Se incorporó una revisión exploratoria adicional después de producir y conservar las salidas. El modelo recibió las fichas con identificadores neutros y los descriptores de la rúbrica original, sin las calificaciones humanas ni la clave de correspondencia. Se conservaron separadas las evaluaciones por ficha y por conjunto. Los lotes de fichas incluyeron sus citas y evidencia relacionada; la revisión de cada conjunto incluyó el catálogo y el texto extraído de todas las fuentes comunes. Esta revisión permite identificar ejemplos de posibles omisiones y contradicciones, no sustituye a los evaluadores humanos ni se usa para estimar su acuerdo. La Tabla~\ref{tab:juez-llm-oe4} informa el resultado descriptivo.
+\label{sec:metodo-juez-llm}
+El análisis de OE4 distingue tres fuentes de evidencia: las métricas automáticas de estructura e integridad, el juicio humano con la rúbrica y una revisión documental complementaria con un modelo de lenguaje como evaluador (\emph{LLM-as-a-judge}). Esta tercera fuente se incorporó como análisis exploratorio después de congelar las salidas M0 y T1. No cambió las condiciones de producción, la rúbrica humana ni las salidas conservadas.
 
-\section{Plan de análisis}
+El modelo recibió identificadores neutros y los descriptores de la rúbrica original, sin las calificaciones humanas ni la clave de correspondencia. Por ficha evaluó claridad, coherencia, completitud, verificabilidad y pertinencia de la traza utilizando las citas y la evidencia relacionada. Por conjunto evaluó coherencia, completitud y consistencia con el catálogo y el texto extraído de las fuentes comunes. Las medianas por ficha y las notas por conjunto se informan por separado.
 
-Se presentarán resultados por configuración y tipo de artefacto. M0 y T1 se compararán mediante estadísticos descriptivos, distribución de calificaciones, trazabilidad y esfuerzo. No se crearán repeticiones artificiales de M0 si participa un único analista, ni se emparejarán artefactos solo por su posición o identificador. En el estudio de un caso y dos conjuntos, el análisis principal será descriptivo: se informarán frecuencias, medianas, dispersión y diferencias observadas sin atribuir causalidad ni independencia a artefactos relacionados. No se exige una prueba de significación para cumplir el objetivo.
+El propósito es localizar posibles omisiones o contradicciones que puedan contrastarse con las fuentes. Una corrida no constituye una nueva réplica, no sustituye a un experto y no interviene en el acuerdo humano. La Sección~\ref{sec:resultados-juez-llm} documenta la ejecución y sus resultados.
 
-El análisis cualitativo clasificará errores como omisión, invención, fusión incorrecta, separación excesiva, clasificación errónea, historia sin actor o beneficio respaldado, sobreespecificación, enlace demasiado general, contradicción no señalada y duplicación.
+\section{Análisis de los datos}
+
+La comparación se organizó por condición (M0 y T1) y tipo de artefacto. Las medidas automáticas se resumieron mediante recuentos y proporciones. Los tiempos se informan como observaciones separadas, porque no abarcan las mismas actividades. Para las calificaciones, el protocolo prevé distribuciones, medianas y dispersión por criterio, manteniendo separados el juicio humano y el análisis complementario con LLM. El Capítulo~\ref{cap:evaluacion} presenta los resultados disponibles e identifica qué parte del análisis humano sigue pendiente.
+
+El análisis es descriptivo: las fichas relacionadas no constituyen réplicas independientes y no se emparejaron artefactos por su posición o identificador. Con un caso y dos conjuntos no se atribuyen las diferencias exclusivamente al procedimiento ni se presentan como estadísticamente significativas. El protocolo de análisis cualitativo distingue omisiones, información inventada, fusiones incorrectas, separación excesiva, clasificación errónea, historias sin actor o beneficio respaldado, sobreespecificación, enlaces demasiado generales, contradicciones no señaladas y duplicación. Los ejemplos documentados en Resultados ilustran problemas concretos; no son un recuento exhaustivo de errores.
 
 \section{Validez, ética y reproducibilidad}
 
@@ -335,7 +344,7 @@ El análisis cualitativo clasificará errores como omisión, invención, fusión
 
 Las quince fuentes construidas para SIGSAT son sintéticas y no contienen datos confidenciales. La fuente normativa es un documento público oficial y se utiliza como entrada del caso. Se conservaron las huellas de las fuentes, las respuestas de definición, la versión del código, la configuración, las salidas y las rúbricas.
 
-\reservarEspacio{0.78\textheight}
+\reservarEspacio{0.47\textheight}
 \section{Diagrama metodológico}
 
 \begin{figure}[H]

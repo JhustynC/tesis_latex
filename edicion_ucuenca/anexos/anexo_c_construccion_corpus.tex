@@ -2,35 +2,34 @@
 \chapter{Construcción y verificación del corpus SIGSAT}
 \label{anexo:construccion-corpus}
 
-\section{Qué se puede verificar}
+\section{Origen del caso y evolución del corpus}
 
-La guía del caso delimita un sistema de asistencia técnica, los roles de operación, sus exclusiones y las dificultades previstas. El inventario clasifica las 16 fuentes por procedencia y explica su aporte; el registro de ambigüedades vincula decisiones abiertas con documentos concretos. El manifiesto conserva el orden y las huellas SHA--256 de las 16 fuentes. El reporte de validación registra la extracción y segmentación de 135 fragmentos con un tamaño máximo de 1\,200 caracteres y 180 de solapamiento. El perfil confirmado y las 18 aclaraciones se conservan como insumos diferenciados, junto con las entradas entregadas para la comparación.
+SIGSAT es el nombre del \emph{sistema de gestión de solicitudes de asistencia técnica} planteado para ServiTec Mantenimiento, una organización ficticia que atiende a clientes corporativos. El sistema del caso centraliza el registro, la clasificación, la asignación, el seguimiento y el cierre de solicitudes y órdenes de trabajo. SIGSAT es el proyecto descrito por las fuentes; ReqLab es la herramienta de la tesis que las analiza y genera propuestas de requisitos e historias de usuario.
 
-La reproducción técnica comienza con los archivos congelados: se comprueban sus huellas, se aplica el mismo orden y la misma configuración de segmentación y se contrastan los identificadores con el catálogo. Para repetir la comparación también se requiere la definición confirmada. El catálogo y el manifiesto permiten comprobar la identidad de las entradas, no reconstruir la interacción generativa con la que se redactaron los textos sintéticos.
+\begin{itemize}
+  \item \textbf{Elección inicial del caso.} El asistente de IA de Codex propuso SIGSAT como un caso acotado con fuentes de distintas perspectivas y contradicciones rastreables. El tesista aceptó construirlo. El primer corpus (\codigo{SIGSAT-C01}) reunió siete archivos Markdown, incluidos dos diálogos de entrevista y un glosario. Sus fragmentos se marcaron de antemano; por ejemplo, se podía rastrear qué fuentes indicaban dos o cuatro horas de atención urgente.
+  \item \textbf{Revisión de las fuentes de entrada.} El tesista indicó primero que ReqLab debía funcionar con otros dominios y luego que no debía exigir una plantilla dentro de cada documento. Un correo copiado o una entrevista transcrita debían poder analizarse tal como se reciben. El corpus inicial sirvió para desarrollar y probar la trazabilidad, pero sus archivos con estructura uniforme no cubrían esa variedad.
+  \item \textbf{Encargo del corpus definitivo.} El tesista retomó SIGSAT para la evaluación. Se conservó el dominio del caso inicial y se amplió el material sin perder de vista la carga de trabajo de la persona que prepararía M0. Los dos paquetes son distintos: solo \codigo{SIGSAT-1.0} se usó en la comparación M0--T1.
+\end{itemize}
 
-\section{Prompts ilustrativos para construir un corpus equivalente}
+\section{Encargo recuperado y procedimiento de elaboración}
 
-Las siguientes instrucciones se redactaron retrospectivamente a partir de la guía, el inventario y los controles del caso. Describen una estrategia que puede aplicarse a otro corpus con características similares. No son transcripciones de los prompts originalmente empleados, no acreditan qué modelo o parámetros se usaron para redactar las fuentes y no permiten regenerar \codigo{SIGSAT-1.0} de manera idéntica.
+El encargo recuperado del historial de trabajo se presenta con redacción normalizada. Las decisiones sobre géneros, formatos y controles se precisaron durante la elaboración.
 
-\paragraph{P1. Diseñar el caso y el inventario de fuentes.}
 \begin{quote}
-Representa una organización de mantenimiento que atiende solicitudes y órdenes de trabajo de clientes corporativos. Define los roles de mesa de ayuda, personal técnico, coordinación, cliente y proveedor, y cubre el ciclo desde el registro hasta el cierre y la reapertura. Excluye facturación, contabilidad y gestión empresarial general. Propón un inventario de fuentes que aporte evidencia complementaria: correos, diálogos de entrevista, procedimientos, registros operativos y notas. Indica qué perspectiva aporta cada fuente. No redactes requisitos ni historias de usuario.
+Construir el corpus definitivo de SIGSAT para la tesis. Reunir información suficiente para el trabajo manual previsto en la evaluación, sin exceder los límites del estudio. Investigar qué normativa o documento pertinente se puede incorporar al caso.
 \end{quote}
 
-\paragraph{P2. Redactar cada fuente desde una perspectiva delimitada.}
-\begin{quote}
-Usa la guía del caso y la ficha de la fuente para redactar un texto original en el género asignado. Si es una entrevista, simula un diálogo entre el entrevistador y el rol indicado; incorpora experiencias, dudas y excepciones propias de ese rol. No lo presentes como una entrevista grabada. Si es un correo o registro, utiliza el grado de formalidad habitual de ese género. No incluyas datos personales reales, etiquetas RF, RNF o HU, ni identificadores de fragmento. No inventes cláusulas de documentos públicos ni reescribas la resolución oficial.
-\end{quote}
+\begin{enumerate}
+  \item \textbf{Delimitar el escenario.} Se mantuvo el ciclo de atención técnica, desde la recepción hasta el cierre y la posible reapertura. Quedaron fuera la facturación, la contabilidad y la gestión empresarial general. El inventario identificó el aporte de cada fuente.
+  \item \textbf{Redactar y preparar las fuentes.} Con apoyo de Codex se redactaron textos en TXT y Markdown. El script \codigo{build_binary_sources.py} preparó tres DOCX y un PDF sintético. Se incluyeron correos, tres diálogos de entrevista simulados, conversaciones, procedimientos y registros operativos. Se conservaron discrepancias sobre temas como las pausas del servicio y la reapertura. No se incluyeron artefactos RF, RNF o HU ya clasificados.
+  \item \textbf{Incorporar una fuente pública.} Se añadió por separado la Resolución SPDP-SPD-2025-0006-R \cite{spdp2025}. Se conservó completa y se preparó una guía de lectura externa al corpus para localizar las secciones pertinentes.
+\end{enumerate}
 
-\clearpage
-\paragraph{P3. Detectar diferencias y revisar sin resolver por intuición.}
-\begin{quote}
-Contrasta cada fuente con la guía y con las demás fuentes. Por tema, registra el documento y un extracto, y distingue una regla explícita, una propuesta sin confirmar, una información ausente y una contradicción. Revisa, por ejemplo, las pausas de acuerdos de servicio, los permisos de proveedores y las condiciones de cierre o reapertura. No unifiques posturas por intuición. Recomienda corregir solo inconsistencias accidentales que rompan el escenario y conserva como preguntas las decisiones abiertas por diseño. No entregues este registro de control como fuente de negocio.
-\end{quote}
+\section{Verificación de las entradas utilizadas}
 
-\paragraph{P4. Preparar y documentar los controles antes del congelamiento.}
-\begin{quote}
-Produce una lista de comprobación con nombre de archivo, género, formato, procedencia y estado de revisión. Señala aquellos documentos cuyo texto no sea seleccionable o que incluyan requisitos ya clasificados. No declares que las huellas coinciden ni que la segmentación se ejecutó si no hay una salida de la herramienta que lo demuestre. Distingue los resultados comprobados de las verificaciones pendientes.
-\end{quote}
+La versión definitiva reunió 15 fuentes sintéticas y una pública original. El inventario y el registro de ambigüedades documentan el aporte de las fuentes y las decisiones abiertas. El manifiesto conserva el orden y las huellas SHA--256 de los 16 archivos. Con el segmentador de ReqLab, un máximo de 1\,200 caracteres y 180 de solapamiento, se obtuvieron 135 fragmentos documentales.
 
-En una réplica, los controles de extracción, identificación y huellas se deben ejecutar con el validador y no delegar al modelo. La bitácora de esa nueva ejecución debe registrar los prompts enviados, el identificador del modelo, los parámetros disponibles, las fechas, las revisiones y las huellas de la salida final. Cualquier nuevo corpus se versiona por separado y no sustituye las entradas de M0 y T1.
+Antes de generar T1 se verificó que los archivos cargados coincidieran con el manifiesto y que el identificador, la posición y el texto de cada fragmento coincidieran con el catálogo (registro \codigo{verificacion_corpus.json}). Para la comparación también se conservaron el perfil y las 18 unidades de definición confirmada, diferenciadas de los fragmentos documentales. El catálogo permite localizar evidencia; no establece qué artefactos debe producir cada procedimiento.
+
+Repetir la comparación requiere reutilizar las fuentes conservadas, comprobar sus huellas y recuperar la misma definición confirmada. No exige volver a redactar el corpus. El historial documenta el encargo y las decisiones de elaboración, pero no ofrece una bitácora completa del modelo, la configuración o el tiempo de redacción. Una nueva elaboración puede producir textos distintos y debe registrarse como otra versión, sin sustituir las entradas de M0 y T1.

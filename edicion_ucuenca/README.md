@@ -36,13 +36,17 @@ Trabaja en la carpeta **edicion_ucuenca** después de sincronizar la rama **main
 | [Capítulo 6](capitulos/06_proceso_transformacion.tex) | La figura 6.1 presenta los doce pasos de preparación, transformación y control humano. Los números de esta figura y de la metodología se alinean en la esquina superior izquierda de cada tarjeta. |
 | [Anexo B](anexos/anexo_b_vistas_arquitectura.tex) | Contiene las vistas de interfaz web, API, aplicación y persistencia. La figura B.5 presenta la arquitectura integral en una página apaisada. Las diez figuras de la revisión son PDF vectoriales con rótulos en Arial. |
 | [Anexo D](anexos/anexo_d_tablas_tecnicas.tex) | Reúne diez tablas de respaldo, incluidas las de contratos, módulos, registros y matrices técnicas. Sus etiquetas y datos se conservaron. Los indicadores y resultados comparativos se consultan en el capítulo 8. |
-| [Capítulo 7](capitulos/07_implementacion.tex) y [Anexo E](anexos/anexo_e_capturas_prototipo.tex) | Las capturas de definición y trazabilidad acompañan su explicación en el cuerpo. Las vistas de fuentes, generación y exportación amplían la demostración en el anexo. Se capturaron con ReqLab en el commit **cb060ac**, usando el proyecto sintético de mesa de ayuda y dobles controlados para el modelo y el índice vectorial. |
+| [Capítulo 7](capitulos/07_implementacion.tex) y [Anexo E](anexos/anexo_e_capturas_prototipo.tex) | El cuerpo muestra el espacio de trabajo completo, la definición y la trazabilidad. El anexo detalla fuentes, generación y exportación del mismo proyecto sintético. |
 
-La comprobación de esta revisión dio un PDF de **89 páginas**, con el índice de figuras actualizado, las referencias resueltas y las diez figuras junto a sus pies. La validación de los resultados humanos del OE4 sigue descrita entre los pendientes.
+La revisión posterior conserva la figura B.5 apaisada, ajusta saltos y tablas, y presenta las capturas de la interfaz en tema claro. El juez LLM se documenta como una evaluación exploratoria complementaria, separada de la evaluación humana. La validación de los resultados humanos de OE4 sigue pendiente.
+
+Las capturas en tema claro se obtuvieron con el script de ReqLab `frontend/scripts/capture-thesis-light.cjs`, usando Angular y respuestas de demostración aisladas. No utilizan el corpus ni la ejecución de SIGSAT.
+
+La versión actual incorpora la revisión editorial de los capítulos, los diagramas actualizados y la historia de SIGSAT en el Anexo C: origen, corpus inicial, encargo recuperado y verificación de la versión evaluada. Se eliminaron las fechas narrativas prescindibles y se conservaron los cortes y las fechas que identifican evidencias. El corte del juicio humano en el capítulo 8 es provisional; no afecta los resultados técnicos y automáticos ya reportados.
 
 ## Antes de depositar
 
 1. Confirmar el nombre administrativo de carrera, el rol que debe figurar en portada y la fecha de portada en `datos_tesis.tex`. La fecha actual es la de la revisión de trabajo, no la fecha de depósito. Usar la misma fecha en las cláusulas.
-2. Verificar las devoluciones humanas de OE4 que lleguen. Mantener los resultados separados por evaluador y no usar el juez LLM como segunda calificación humana. Si al corte se dispone de una sola devolución válida, reportar el juicio como individual y explicitar la ausencia de acuerdo entre evaluadores.
-3. Cerrar la comparación humana, la discusión y las conclusiones; actualizar el resumen y el abstract si cambia la evidencia. Confirmar cualquier revisión académica de OE1/OE2 antes de declarar concluido ese trámite.
+2. Verificar las devoluciones humanas de OE4 y sustituir el estado provisional del capítulo 8 por el análisis al cierre. Mantener el juez LLM separado. Si solo hay una devolución válida, informar el juicio experto individual sin estimar acuerdo. Con más devoluciones, calcularlo solo si hay suficientes calificaciones comparables.
+3. Actualizar la discusión, las conclusiones, la tabla de estado de objetivos, el resumen y el abstract según los resultados humanos verificados. Confirmar cualquier revisión académica de OE1/OE2 antes de declarar concluido ese trámite.
 4. Cotejar el PDF final con las guías institucionales y enviar las cláusulas firmadas en el archivo aparte indicado por Biblioteca. No entregar la carpeta de evidencias privadas.

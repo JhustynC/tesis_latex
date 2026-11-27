@@ -67,6 +67,7 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   Objeto & Campos mínimos & Restricción \\
   \midrule
   \endfirsthead
+  \multicolumn{3}{l}{\footnotesize Tabla~\ref{tab:contratos-arquitectura} (continuación)}\\
   \toprule
   Objeto & Campos mínimos & Restricción \\
   \midrule
@@ -151,13 +152,14 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \fuenteFigura{Elaboración propia.}
 \end{table}
 
-\begin{longtable}{p{4.0cm}p{5.8cm}p{4.8cm}}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{4.0cm}>{\RaggedRight\arraybackslash}p{5.8cm}>{\RaggedRight\arraybackslash}p{4.8cm}}
   \caption[Medidas definidas para verificar el proceso]{Medidas definidas para verificar el proceso. Operacionaliza los controles de cada etapa mediante unidades y reglas de cálculo. Las medidas permiten comprobar integridad y cobertura del proceso; no sustituyen la evaluación semántica de los requisitos.}
   \label{tab:medidas-proceso}\\
   \toprule
   Necesidad & Medida & Criterio del proyecto \\
   \midrule
   \endfirsthead
+  \multicolumn{3}{l}{\footnotesize Tabla~\ref{tab:medidas-proceso} (continuación)}\\
   \toprule
   Necesidad & Medida & Criterio del proyecto \\
   \midrule
@@ -166,7 +168,7 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \separarFila
   Segmentación & Fragmentos con ID único y fuente existente / fragmentos producidos \(\times 100\) & Meta operativa de 100\,\%. \\
   \separarFila
-  Recuperación auditable & Llamadas con consulta, configuración y lista de IDs recuperados registrada / llamadas de recuperación \(\times 100\) & Meta de 100\,\% en la corrida experimental. \\
+  Recuperación auditable & Llamadas con consulta especializada, configuración e IDs registrados y consulta completa reproducible / llamadas de recuperación \(\times 100\) & Meta de 100\,\% en la corrida experimental. \\
   \separarFila
   Generación conforme & Artefactos aceptados por el esquema tipado / artefactos persistidos \(\times 100\) & Meta estructural de 100\,\%; no demuestra calidad semántica. \\
   \separarFila

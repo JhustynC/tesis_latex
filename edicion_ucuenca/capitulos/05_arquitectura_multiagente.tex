@@ -153,15 +153,18 @@ Esta separación permite consultar el historial transaccional, buscar por simili
 
 \section{Decisiones arquitectónicas}
 
-\begin{table}[H]
-  \centering
+\begin{longtable}{p{3.4cm}>{\RaggedRight\arraybackslash}p{5.55cm}>{\RaggedRight\arraybackslash}p{5.55cm}}
   \caption[Decisiones y justificación]{Decisiones y justificación. Relaciona cada decisión con su razonamiento y su límite. Las alternativas adoptadas describen el diseño evaluado, sin atribuir a un componente una mejora que no se midió por separado.}
-  \label{tab:decisiones-arquitectura}
-  \small
-  \begin{tabularx}{\textwidth}{p{3.7cm}YY}
+  \label{tab:decisiones-arquitectura}\\
     \toprule
     Decisión & Justificación & Consecuencia o límite \\
     \midrule
+  \endfirsthead
+    \multicolumn{3}{l}{\footnotesize Tabla~\ref{tab:decisiones-arquitectura} (continuación)}\\
+    \toprule
+    Decisión & Justificación & Consecuencia o límite \\
+    \midrule
+  \endhead
     Orquestación central secuencial & Facilita auditoría, control de estados y correspondencia con el proceso. & Menor autonomía y paralelismo. \\
   \separarFila
     Agentes lógicos especializados & Separa definición, RF, RNF, HU, control y revisión. & La especialización no demuestra por sí sola mayor calidad. \\
@@ -182,9 +185,8 @@ Esta separación permite consultar el historial transaccional, buscar por simili
   \separarFila
     Aplicación web y Docker & Facilitan demostración y repetición del entorno. & El MVP sigue siendo local y monousuario. \\
     \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+    \multicolumn{3}{c}{\footnotesize\emph{Fuente:} Elaboración propia.}\\
+\end{longtable}
 
 Como decisiones complementarias, la validación semántica con Jev se mantiene en modo \emph{shadow} y los puntos de control solo se reutilizan cuando coinciden la huella de entrada, los límites y la configuración de la ejecución original. Ninguno de estos mecanismos modifica o aprueba artefactos por sí mismo.
 
