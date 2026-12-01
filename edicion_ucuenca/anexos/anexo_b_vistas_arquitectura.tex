@@ -15,7 +15,7 @@ Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura
 }
 \vistaArquitectura{tesis-detalle-web.pdf}{Vista de la interfaz web}{El analista aporta las fuentes, confirma las aclaraciones y decide qué cambios acepta.}{fig:anexo-interfaz}
 \vistaArquitectura{tesis-detalle-api.pdf}{Vista de la capa API}{FastAPI valida y dirige las solicitudes de la interfaz a los casos de uso.}{fig:anexo-api}
-\vistaArquitectura{tesis-detalle-servicios.pdf}{Vista de aplicación y orquestación}{El servicio coordina las herramientas, los agentes, los esquemas y los controles de calidad.}{fig:anexo-orquestacion}
+\vistaArquitectura{tesis-detalle-servicios.pdf}{Vista de aplicación y orquestación}{El servicio coordina la generación y sus controles. Una vez guardados los artefactos, el analista puede solicitar una propuesta de revisión; solo su aceptación cambia la versión vigente.}{fig:anexo-orquestacion}
 \vistaArquitectura{tesis-detalle-persistencia.pdf}{Vista de persistencia}{SQLite conserva el estado y el historial, ChromaDB mantiene el índice y los archivos locales guardan los originales.}{fig:anexo-persistencia}
 
 \begin{landscape}
@@ -27,7 +27,7 @@ Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura
 \setlength{\intextsep}{3pt}
 \begin{figure}[H]
   \centering
-  \caption[Vista integral de la arquitectura]{Vista integral de la arquitectura. Reúne las capas, los componentes que coordina el orquestador y las conexiones con la persistencia, los proveedores y la exportación.}
+  \caption[Vista integral de la arquitectura]{Vista integral de la arquitectura. Los artefactos se guardan sin requerir una revisión asistida. La exportación devuelve al usuario un documento generado a partir de esos registros; no constituye un almacén adicional.}
   \label{fig:anexo-arquitectura-integral}
   \includegraphics[width=0.90\linewidth,height=0.746\textheight,keepaspectratio]{tesis-arquitectura-integral.pdf}
   \fuenteFigura{Elaboración propia.}

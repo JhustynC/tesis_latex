@@ -79,7 +79,7 @@ La API rechaza respuestas obligatorias vacías; no puede determinar si su conten
 
 La Figura~\ref{fig:reqlab-definicion} muestra un campo editable, la cita que respalda la interpretación y el estado de confirmación. Corresponde al mismo proyecto de demostración que la Figura~\ref{fig:reqlab-interfaz-completa}.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
   \centering
   \caption[Definición en la interfaz de ReqLab]{Definición en la interfaz de ReqLab. El recorte superior muestra la formulación editable y la cita documental. El inferior muestra el estado y las acciones de confirmación.}
   \label{fig:reqlab-definicion}
@@ -114,13 +114,13 @@ Cada observación enlaza con el artefacto afectado. La edición manual crea una 
 
 El gestor de prioridades y la edición individual registran la misma procedencia humana. La aprobación masiva exige confirmación y no elimina el historial de observaciones.
 
-El piloto opcional de validación semántica envía a Jev el artefacto y sus fragmentos citados, y almacena un informe independiente sobre respaldo conjunto y aporte de cada enlace. Funciona solo en modo \emph{shadow}: no cambia contenido, clasificación ni estado, y se marca como obsoleto cuando cambian el artefacto o sus citas.
+El piloto opcional de validación semántica envía a Jev el artefacto y sus fragmentos citados, y almacena un informe independiente sobre el respaldo de las citas. En modo \emph{shadow}, el informe no cambia el contenido, la clasificación ni el estado del artefacto. En T1 esta validación estuvo desactivada: Jev solo reordenó los candidatos recuperados. El juez LLM de OE4 evaluó después las salidas conservadas y no intervino en su generación.
 
 El módulo \codigo{exporters.py} genera las salidas JSON y DOCX a partir de los artefactos y enlaces persistidos; el formato documental se especifica en el Capítulo~\ref{cap:proceso}.
 
 La Figura~\ref{fig:reqlab-trazabilidad} muestra cómo se abre un fragmento desde la matriz de trazabilidad. El Anexo~\ref{anexo:capturas-prototipo} incluye las vistas de fuentes, generación y exportación del mismo proyecto de demostración.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \caption[Matriz de trazabilidad y fragmento de origen]{Matriz de trazabilidad y fragmento de origen. A la izquierda se muestra la fila de RF-001, enlazada con SRC-001-F001. A la derecha, el panel que permite consultar el archivo y el pasaje original.}
   \label{fig:reqlab-trazabilidad}
@@ -141,7 +141,7 @@ La telemetría permite auditar costos y comparar ejecuciones, pero no se interpr
 
 \section{Pruebas implementadas}
 
-La suite del repositorio completó 67 de 67 pruebas sin omisiones, incluida la exportación DOCX. Otras 12 pruebas controladas verificaron casos de la matriz, como la igualdad de contenido y procedencia entre exportaciones y el registro de las decisiones de revisión. Estas pruebas no consumen proveedores externos.
+En la verificación de OE3, la suite completó 67 de 67 pruebas sin omisiones, incluida la exportación DOCX. Otras 12 pruebas controladas verificaron casos de la matriz, como la igualdad de contenido y procedencia entre exportaciones y el registro de las decisiones de revisión. Estas pruebas no consumen proveedores externos.
 
 La Tabla~\ref{tab:pruebas-prototipo} enumera las propiedades cubiertas por la suite automatizada.
 

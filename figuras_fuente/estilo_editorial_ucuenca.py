@@ -1,7 +1,9 @@
 """Restyle the compact institutional vector figures without redrawing the topology.
 
 Run against the original figures from commit 2caeca3 (not against the outputs).
-Requires pdfplumber and pypdf. Emits vector PDFs and a single offline SVG gallery.
+Requires pdfplumber and pypdf, plus ReportLab and Arial for the three figures
+whose corrected flow is now authored directly in diagramas-editoriales.html.
+Emits vector PDFs and a single offline SVG gallery.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ from pathlib import Path
 import pdfplumber
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ByteStringObject, DecodedStreamObject, FloatObject, RectangleObject
+from exportar_vistas_arquitectura import revised_sections, export_section
 
 
 FIGURES = {
@@ -377,7 +380,15 @@ def main():
     parser.add_argument("output",type=Path)
     a=parser.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
-    sections=[render(a.source/(slug+".pdf"),data,a.output/(slug+".pdf")) for slug,data in FIGURES.items()]
+    revised=revised_sections()
+    sections=[]
+    for slug,data in FIGURES.items():
+        target=a.output/(slug+".pdf")
+        if slug in revised:
+            export_section(revised[slug],target)
+            sections.append(revised[slug])
+        else:
+            sections.append(render(a.source/(slug+".pdf"),data,target))
     (a.output/"diagramas-editoriales.html").write_text(
         '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Diagramas de ReqLab</title><style>body{background:#f5f5f5;color:#2d3142;font:16px Arial,sans-serif;margin:0}'

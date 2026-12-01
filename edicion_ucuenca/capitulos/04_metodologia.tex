@@ -8,6 +8,16 @@ La investigación es aplicada y de desarrollo tecnológico, porque diseña e imp
 
 Se realizó un experimento comparativo con entradas comunes en el caso SIGSAT, de carácter principalmente sintético. Ambas condiciones dispusieron del mismo corpus, la misma definición confirmada y la misma guía de artefactos. El procedimiento de producción fue manual en M0 y multiagente en T1 (Tabla~\ref{tab:configuraciones}). Se definieron medidas de coherencia, completitud, trazabilidad, calidad y esfuerzo. No se formuló una hipótesis direccional: el objetivo es comparar los procedimientos, no demostrar que T1 supera a M0.
 
+La Figura~\ref{fig:metodologia} sitúa esta comparación dentro del trabajo: la definición del proceso y su implementación preceden a la producción y evaluación de las dos salidas.
+
+\begin{figure}[H]
+  \centering
+  \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. En la fase de ejecución comparativa, tanto el procedimiento manual (M0) como el multiagente (T1) parten de las mismas entradas. Las métricas y el juicio humano evalúan las salidas sin modificarlas.}
+  \label{fig:metodologia}
+  \includegraphics[width=0.97\linewidth]{tesis-metodologia.pdf}
+  \fuenteFigura{Elaboración propia.}
+\end{figure}
+
 \section{Preguntas de investigación}
 
 Las preguntas organizan el análisis y permiten vincular medidas con los objetivos:
@@ -189,12 +199,12 @@ La confirmación de la definición en la aplicación precedió a T1. La conserva
   \separarFila
   OE3 & Prototipo funcional web. & Pruebas de aceptación sobre proyectos, ingesta heterogénea, definición, generación, revisión, trazabilidad y exportación. & Matriz de pruebas, registros reproducibles y corrida integral. \\
   \separarFila
-  OE4 & Resultados de M0 y T1. & Métricas automáticas, rúbrica experta, comparación descriptiva y análisis de errores. & Tablas, acuerdo, discusión y amenazas a la validez. \\
+  OE4 & Resultados de M0 y T1. & Métricas automáticas, rúbrica experta, comparación descriptiva y análisis de errores. & Resultados por criterio y límites; acuerdo entre evaluadores si es estimable. \\
   \bottomrule
   \multicolumn{4}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
 \end{longtable}
 
-Para OE1 y OE2 se realizó una revisión técnica. Se contrastó cada criterio con el escrito, el código y los registros de ejecución, y se documentaron el resultado y su evidencia. Esta revisión no sustituye el dictamen académico ni el juicio experto que compara M0 y T1.
+El tesista realizó la revisión técnica de OE1 y OE2: contrastó cada criterio con el escrito, el código y los registros de ejecución, y documentó el resultado y su evidencia. Esta revisión no sustituye el dictamen académico ni el juicio experto que compara M0 y T1.
 
 El instrumento utiliza los estados \emph{Cumple}, \emph{No cumple} y \emph{No aplica}, con justificación de cualquier exclusión. Cada registro identifica objetivo, criterio, evidencia, versión, revisor, fecha y observación. Para cada objetivo se aplica:
 
@@ -250,7 +260,7 @@ La versión \codigo{evidence-budget-v1} emplea coeficientes y topes propios del 
 \section{Juicio de expertos}
 \label{sec:juicio-expertos}
 
-La evaluación de los conjuntos M0 y T1 se encomendó a profesionales con experiencia en análisis de software o ingeniería de requisitos. Los evaluadores no participaron ni en la elaboración manual de M0 ni en la generación de T1 con ReqLab. El formulario solicitó formación, experiencia, relación con el tesista, exposición previa, orden asignado y tiempo aproximado de revisión. Las calificaciones se registran mediante códigos, no por nombre. En los resultados se distingue el número de personas invitadas del número de evaluaciones válidas recibidas al cierre.
+La evaluación de los conjuntos M0 y T1 se encomendó a tres profesionales con experiencia en análisis de software o ingeniería de requisitos. Los evaluadores no participaron ni en la elaboración manual de M0 ni en la generación de T1 con ReqLab. El formulario solicitó formación, experiencia, relación con el tesista, exposición previa, orden asignado y tiempo aproximado de revisión. Las calificaciones se registraron mediante códigos. De las tres revisiones, se recibieron dos devoluciones completas y un avance parcial.
 
 La rúbrica distribuida distingue cinco criterios por ficha (coherencia, completitud, claridad, verificabilidad y pertinencia de la traza) y tres por conjunto (coherencia con el alcance, completitud y consistencia). En la ficha se juzga la necesidad expresada y su respaldo; para detectar omisiones del conjunto se contrasta también el perfil con las fuentes, incluidas las necesidades que ninguna ficha cita. Un mayor número de artefactos no implica mayor cobertura.
 
@@ -303,54 +313,50 @@ El análisis de OE4 distingue tres fuentes de evidencia: las métricas automáti
 
 El modelo recibió identificadores neutros y los descriptores de la rúbrica original, sin las calificaciones humanas ni la clave de correspondencia. Por ficha evaluó claridad, coherencia, completitud, verificabilidad y pertinencia de la traza utilizando las citas y la evidencia relacionada. Por conjunto evaluó coherencia, completitud y consistencia con el catálogo y el texto extraído de las fuentes comunes. Las medianas por ficha y las notas por conjunto se informan por separado.
 
-El propósito es localizar posibles omisiones o contradicciones que puedan contrastarse con las fuentes. Una corrida no constituye una nueva réplica, no sustituye a un experto y no interviene en el acuerdo humano. La Sección~\ref{sec:resultados-juez-llm} documenta la ejecución y sus resultados.
+El propósito es localizar posibles omisiones o contradicciones que puedan contrastarse con las fuentes. Una corrida no constituye una nueva réplica ni sustituye a un experto. Como análisis exploratorio, se emparejaron las notas conservadas del LLM con las de cada revisor por identificador de ficha y criterio. Para cada par se calcularon el mismo kappa ponderado lineal y el número de coincidencias exactas. Este contraste no modifica el acuerdo entre humanos ni combina los tres juicios en una sola nota. Las puntuaciones globales de los dos conjuntos se compararon solo de forma descriptiva.
 
 \section{Análisis de los datos}
 
-La comparación se organizó por condición (M0 y T1) y tipo de artefacto. Las medidas automáticas se resumieron mediante recuentos y proporciones. Los tiempos se informan como observaciones separadas, porque no abarcan las mismas actividades. Para las calificaciones, el protocolo prevé distribuciones, medianas y dispersión por criterio, manteniendo separados el juicio humano y el análisis complementario con LLM. El Capítulo~\ref{cap:evaluacion} presenta los resultados disponibles e identifica qué parte del análisis humano sigue pendiente.
+La comparación se organizó por condición (M0 y T1) y tipo de artefacto. Las medidas automáticas se resumieron mediante recuentos y proporciones. Los tiempos se informaron por separado porque no abarcan las mismas actividades. Las dos devoluciones humanas completas se resumieron por evaluador, mediante frecuencias, medianas y diferencias en las puntuaciones emparejadas de la misma ficha. El avance, limitado a 15 RF y sin valoración de conjuntos, se documentó por separado, sin imputar celdas vacías ni incorporarlo al cálculo principal de acuerdo. La revisión con LLM tampoco se incorporó a ese cálculo.
 
 El análisis es descriptivo: las fichas relacionadas no constituyen réplicas independientes y no se emparejaron artefactos por su posición o identificador. Con un caso y dos conjuntos no se atribuyen las diferencias exclusivamente al procedimiento ni se presentan como estadísticamente significativas. El protocolo de análisis cualitativo distingue omisiones, información inventada, fusiones incorrectas, separación excesiva, clasificación errónea, historias sin actor o beneficio respaldado, sobreespecificación, enlaces demasiado generales, contradicciones no señaladas y duplicación. Los ejemplos documentados en Resultados ilustran problemas concretos; no son un recuento exhaustivo de errores.
 
 \section{Validez, ética y reproducibilidad}
 
-\begin{table}[H]
-  \centering
-  \caption[Amenazas principales y acciones de mitigación]{Amenazas principales y acciones de mitigación. Relaciona las limitaciones del diseño experimental con acciones de mitigación. Mantener entradas comunes facilita la comparación dentro de SIGSAT, pero no elimina el efecto de usar un solo caso ni la variación entre evaluadores.}
-  \label{tab:amenazas}
-  \small
-  \begin{tabularx}{\textwidth}{p{3.1cm}YY}
+\begingroup
+\small
+\setstretch{1.08}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.20\linewidth}>{\RaggedRight\arraybackslash}p{0.34\linewidth}>{\RaggedRight\arraybackslash}p{\dimexpr0.46\linewidth-4\tabcolsep\relax}@{}}
+  \caption[Amenazas principales y acciones de mitigación]{Amenazas principales y acciones de mitigación. Las entradas comunes facilitan la comparación dentro de SIGSAT, pero no eliminan los límites de un solo caso ni la variación entre evaluadores.}
+  \label{tab:amenazas}\\
     \toprule
     Amenaza & Riesgo & Mitigación \\
     \midrule
+    \endfirsthead
+    \multicolumn{3}{@{}l}{\emph{Tabla \thetable\ (continuación)}}\\
+    \toprule
+    Amenaza & Riesgo & Mitigación \\
+    \midrule
+    \endhead
+    \bottomrule
+    \multicolumn{3}{@{}l}{\footnotesize\emph{Fuente:} Elaboración propia.}\\
+    \endlastfoot
     Validez interna & Ajustar parámetros o presupuestos después de observar los resultados finales. & Congelar corpus, definición, código, modelo, presupuestos, parámetros y \emph{prompts}. \\
   \separarFila
     Validez de constructo & Confundir estructura válida con corrección semántica. & Separar controles automáticos de juicio experto. \\
   \separarFila
-    Validez de conclusión & Pocos evaluadores o ejecuciones. & Reportar datos crudos, acuerdo y límites; evitar inferencias no sustentadas. \\
+    Validez de conclusión & Pocos evaluadores o ejecuciones. & Describir las calificaciones y sus límites; estimar el acuerdo solo si hay juicios comparables. \\
   \separarFila
     Validez externa & Un solo caso sintético y un solo idioma. & Acotar conclusiones y conservar materiales de replicación. \\
   \separarFila
     Dependencia tecnológica & Cambios en el servicio LLM. & Registrar proveedor, modelo, fecha, temperatura, parámetros y respuestas. \\
   \separarFila
-    Sesgo del investigador & Participación del tesista en M0 o evaluación. & Separar producción y revisión cuando sea posible, anonimizar y declarar solapamientos. \\
+    Sesgo del investigador & Influir en la producción o valoración de las salidas. & Separar producción y revisión, ocultar el origen de las fichas y declarar los vínculos previos. \\
   \separarFila
-    Diseño del corpus por el investigador & Seleccionar necesidades, contradicciones o vocabulario favorables al prototipo y sobreestimar su cobertura. & Revisar plausibilidad y diversidad antes del experimento, conservar decisiones de construcción y congelar el corpus; declarar que no representa una muestra industrial independiente. \\
+    Diseño del corpus & Elegir vocabulario o necesidades que favorezcan al prototipo. & Revisar la plausibilidad, documentar las decisiones y congelar el corpus. No tratarlo como una muestra industrial. \\
   \separarFila
-    Propagación entre agentes & Un error de RF puede orientar RNF o HU aunque cada salida conserve citas válidas. & Separar contexto generado de evidencia, revisar respaldo semántico y analizar errores relacionados; no atribuir eliminación de este riesgo a los controles de formato. \\
-    \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+    Propagación entre agentes & Una interpretación errónea de RF puede orientar RNF o HU. & Distinguir contexto generado de evidencia y revisar si las fuentes respaldan los artefactos relacionados. \\
+\end{longtable}
+\endgroup
 
 Las quince fuentes construidas para SIGSAT son sintéticas y no contienen datos confidenciales. La fuente normativa es un documento público oficial y se utiliza como entrada del caso. Se conservaron las huellas de las fuentes, las respuestas de definición, la versión del código, la configuración, las salidas y las rúbricas.
-
-\reservarEspacio{0.47\textheight}
-\section{Diagrama metodológico}
-
-\begin{figure}[H]
-  \centering
-  \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. Sitúa el diseño, la implementación y la evaluación en el mismo recorrido. Ambas ramas de producción parten de entradas comunes; las métricas automáticas y la revisión humana examinan las salidas, no modifican lo ya generado.}
-  \label{fig:metodologia}
-  \includegraphics[width=0.97\linewidth]{tesis-metodologia.pdf}
-  \fuenteFigura{Elaboración propia.}
-\end{figure}

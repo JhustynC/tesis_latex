@@ -1,14 +1,9 @@
-# Proyecto LaTeX de la tesis
+# Tesis de ReqLab
 
-El archivo principal es main.tex. La estructura está separada en:
+La versión activa del manuscrito en la rama **main** es la [edición institucional UCuenca](edicion_ucuenca/), cuyo punto de entrada es [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex). Los capítulos de la raíz se conservan como versión anterior: no se editan en paralelo.
 
-- capitulos: texto de la tesis;
-- figuras: diagramas e imágenes;
-- figuras_fuente: versiones SVG editables de los diagramas;
-- referencias: bibliografía;
-- anexos: materiales complementarios;
-- build: archivos generados durante la compilación.
+- [Continuidad del trabajo](CONTINUIDAD_TESIS.md): estado de los objetivos, resultados y cautelas de OE4, revisión pendiente y forma de retomar en otra computadora.
+- [Compilación y formato institucional](edicion_ucuenca/README.md): XeLaTeX, salida PDF y pasos para el depósito.
+- [ReqLab](https://github.com/JhustynC/reqlab): repositorio independiente del prototipo. El [commit fijo del código evaluado en T1](https://github.com/JhustynC/reqlab/tree/0ab8046fe622b313dfc5377aacf86477d553406c) no es la punta de la rama de desarrollo.
 
-Para compilar desde la carpeta tesis_latex se puede usar en VS Code la receta `pdflatex x3 (sin Perl)` o ejecutar tres veces `pdflatex main.tex`. La configuración incluida genera el PDF dentro de `build` y evita depender de `latexmk`/Perl.
-
-Antes de la entrega final se debe sustituir [NOMBRE DE LA UNIVERSIDAD] en datos_tesis.tex y adaptar márgenes, portada y orden de capítulos a la guía institucional.
+Los PDF compilados se generan localmente. No subir formularios de evaluación, claves de correspondencia, datos reservados ni archivos temporales.

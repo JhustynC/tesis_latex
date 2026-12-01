@@ -170,11 +170,11 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \separarFila
   Recuperación auditable & Llamadas con consulta especializada, configuración e IDs registrados y consulta completa reproducible / llamadas de recuperación \(\times 100\) & Meta de 100\,\% en la corrida experimental. \\
   \separarFila
-  Generación conforme & Artefactos aceptados por el esquema tipado / artefactos persistidos \(\times 100\) & Meta estructural de 100\,\%; no demuestra calidad semántica. \\
+  Esquema y contexto permitido & Artefactos que cumplen el esquema y solo citan o relacionan destinos permitidos / artefactos persistidos \(\times 100\) & Meta estructural de 100\,\%; no demuestra calidad semántica. \\
   \separarFila
-  Validación trazable & Artefactos incluidos en el reporte vigente / artefactos del conjunto \(\times 100\) & Meta de 100\,\%; contabilizar por separado los defectos detectados. \\
+  Cobertura del informe de validación & Artefactos incluidos en el informe / artefactos del conjunto \(\times 100\) & Meta de 100\,\%; no implica que un artefacto esté libre de alertas. \\
   \separarFila
-  Consistencia inspeccionable & Alertas con IDs de afectados, motivo y puntuación cuando procede / alertas emitidas \(\times 100\) & Meta de 100\,\% si hay alertas; sin alertas, no aplica. \\
+  Documentación de alertas de duplicación & Pares señalados con ambos IDs, motivo y similitud de Jaccard / pares señalados como posibles duplicados \(\times 100\) & Meta de 100\,\% si hay pares señalados; en otro caso, no aplica. No cuenta alertas de otros tipos. \\
   \separarFila
   Cobertura del análisis de definición & Fragmentos documentales analizados / fragmentos disponibles \(\times 100\) & Meta de 100\,\% según el registro de cobertura. \\
   \separarFila
@@ -186,7 +186,7 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \separarFila
   Conformidad de HU & HU con estructura y criterios válidos / total de HU \(\times 100\) & Meta operativa de 100\,\%. \\
   \separarFila
-  Registro de configuración & Parámetros funcionales registrados directamente / parámetros enumerados para la auditoría \(\times 100\) & Meta de 100\,\%; distinguir datos directos de los reconstruidos. \\
+  Registro directo de configuración & Parámetros presentes en la telemetría / parámetros enumerados en la revisión técnica \(\times 100\) & Meta de 100\,\%. La lista de 26 parámetros se concretó después de T1; los valores reconstruidos no cuentan como registros directos. \\
   \bottomrule
   \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
 \end{longtable}
@@ -296,7 +296,7 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \separarFila
   A09 & Razones y consecuencias del diseño. & Diez de diez decisiones principales explicitan razón y límite sin atribuir superioridad a un componente no comparado (Tabla~\ref{tab:decisiones-arquitectura}). & Cumple \\
   \separarFila
-  A10 & Correspondencia entre vistas y código. & Se localizaron siete de siete grupos de implementación. Coinciden 73/73 archivos con las huellas conservadas y pasaron 67/67 pruebas controladas (Tabla~\ref{tab:correspondencia-codigo}). & Cumple \\
+  A10 & Correspondencia entre vistas y código. & En AR-2026-11-10 se localizaron 7/7 grupos, coincidieron las huellas de 73/73 archivos con la copia de T1 y pasaron 67/67 pruebas controladas (Tabla~\ref{tab:correspondencia-codigo}). & Cumple \\
   \bottomrule
 \end{tabular}
   \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE1.}
@@ -327,4 +327,32 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \bottomrule
 \end{tabular}
   \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE2.}
+\end{table}
+
+\section{Detalle de las valoraciones humanas de OE4}
+
+\begin{table}[htbp]
+  \centering\small
+  \caption[Medianas humanas por tipo de artefacto]{Medianas humanas por tipo de artefacto. Las notas corresponden a fichas, no a conjuntos. El número de fichas por fila permite interpretar las medianas de grupos de distinto tamaño.}
+  \label{tab:oe4-medianas-tipo}
+  \begin{tabularx}{\linewidth}{Yrrrrrrrr}
+    \toprule
+    Revisor & Salida & Tipo & \(n\) & Coh. & Comp. & Clar. & Verif. & Traza \\
+    \midrule
+    E02 & M0 & RF  & 10 & 2 & 2   & 1,5 & 1 & 4 \\
+    E02 & M0 & RNF &  7 & 3 & 2   & 1   & 1 & 4 \\
+    E02 & M0 & HU  &  3 & 3 & 4   & 2   & 1 & 4 \\
+    E02 & T1 & RF  & 24 & 4 & 3,5 & 4   & 4 & 4 \\
+    E02 & T1 & RNF & 19 & 4 & 3   & 3   & 3 & 4 \\
+    E02 & T1 & HU  & 20 & 4 & 4   & 4   & 4 & 4 \\
+    \midrule
+    E04 & M0 & RF  & 10 & 4 & 3   & 4   & 3 & 4 \\
+    E04 & M0 & RNF &  7 & 4 & 3   & 3   & 4 & 4 \\
+    E04 & M0 & HU  &  3 & 4 & 4   & 4   & 4 & 4 \\
+    E04 & T1 & RF  & 24 & 4 & 4   & 4   & 4 & 4 \\
+    E04 & T1 & RNF & 19 & 4 & 3   & 4   & 3 & 4 \\
+    E04 & T1 & HU  & 20 & 4 & 4   & 4   & 4 & 4 \\
+    \bottomrule
+  \end{tabularx}
+  \fuenteFigura{Elaboración propia a partir de los formularios completos. Coh.: coherencia; Comp.: completitud individual; Clar.: claridad; Verif.: verificabilidad; Traza: pertinencia de la traza.}
 \end{table}

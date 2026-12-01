@@ -4,26 +4,26 @@
 
 \section{Conclusiones}
 
-La revisión técnica de OE1 verificó la cobertura de los diez criterios de arquitectura y no identificó incidencias críticas abiertas en la descripción revisada. Los roles y sus interacciones se especificaron como un flujo secuencial coordinado: RF, RNF y HU utilizan evidencia recuperada y contexto de artefactos previos, con procedencias diferenciadas. La correspondencia con la versión conservada se respalda con 73/73 archivos coincidentes y 67/67 pruebas controladas correctas. Este resultado respalda la coherencia del diseño, sin demostrar superioridad frente a otras arquitecturas. La comprobación académica queda pendiente (Tabla~\ref{tab:verificacion-oe1}).
+En relación con el objetivo general, se diseñó e implementó una arquitectura multiagente que transformó las fuentes de SIGSAT y las decisiones confirmadas en 24 requisitos funcionales, 19 requisitos no funcionales y 20 historias de usuario. Los 63 artefactos remitieron a evidencia localizable: 62 citaron al menos un fragmento documental y uno citó únicamente decisiones confirmadas. Este resultado demuestra la viabilidad técnica de generar artefactos con procedencia identificable en el caso estudiado; no establece que las citas sean pertinentes ni que la arquitectura supere al procedimiento manual.
 
-La revisión técnica de OE2 verificó las seis etapas y sus 36 elementos de especificación. La ejecución conservada ofrece respaldo técnico: 135/135 fragmentos documentales cubiertos en definición, 3/3 recuperaciones auditables, 63/63 artefactos aceptados por el esquema y 0/56 relaciones inexistentes. De los 26 parámetros, 25 quedaron registrados directamente y la temperatura solicitada (0,1) se verificó en el código de la versión utilizada en T1. Las observaciones de EARS, medición y duplicación indican qué casos requieren inspección humana; no se interpretan como una aprobación de la calidad de los requisitos. La comprobación académica queda pendiente (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
+En OE1, la revisión técnica del tesista cubrió los diez criterios de arquitectura sin identificar incidencias críticas abiertas. El diseño especifica quién coordina los agentes y cómo reciben las salidas previas sin confundirlas con las fuentes. En la revisión AR-2026-11-10 coincidieron los 73 archivos contrastados con la versión conservada de T1. Esa verificación respalda la coherencia entre diseño e implementación en dicha revisión, no la superioridad frente a otras arquitecturas (Tabla~\ref{tab:verificacion-oe1}).
 
-El desarrollo del prototipo mantuvo el problema y los objetivos originales. La definición interactiva permite aclarar incertidumbres antes de generar; la recuperación híbrida combina búsqueda léxica y semántica; y la interfaz permite revisar los artefactos y conservar su historial. Estas decisiones se implementaron en conjunto. El estudio no midió por separado cuánto aportó cada una al resultado.
+En OE2 se especificaron y revisaron las seis etapas y sus 36 elementos. La ejecución conservada permitió inspeccionar las tres recuperaciones y verificar que ninguna de las 56 relaciones apuntaba a un artefacto inexistente. No se alcanzó la meta de registro directo de la configuración: la telemetría recogió 25 de los 26 parámetros examinados retrospectivamente. Para el restante, el código empleado en T1 permitió comprobar la temperatura solicitada (0,1), no la aplicada por el proveedor. Las observaciones de EARS, medición y duplicación señalan casos para revisión humana, no defectos confirmados (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
 
-El OE3 se completó técnicamente con 24 de 24 casos de aceptación funcional aprobados. La ejecución de T1 respaldó la generación con el corpus de prueba y el recorrido en Docker comprobó la operación de la interfaz y la persistencia tras reiniciar. Este resultado no establece que los artefactos generados posean mayor calidad que los manuales; esa comparación corresponde a OE4.
+En OE3 se aprobaron los 24 casos de aceptación funcional. La ejecución de T1 demostró que el prototipo procesó documentos heterogéneos, incluidos tres diálogos simulados en formato de transcripción. Un recorrido separado en Docker comprobó el flujo de la interfaz y la persistencia tras reiniciar. La aceptación acredita el funcionamiento en esos escenarios, no la usabilidad con usuarios ni la aptitud para producción.
 
-En el OE4, M0 y T1 presentaron cobertura formal de citas completa en el catálogo común. T1 produjo 63 artefactos frente a 20 de M0, sin que esa diferencia demuestre mayor completitud. La revisión complementaria con un LLM señaló posibles omisiones y contradicciones y se informa por separado. La evidencia disponible respalda la viabilidad de generar artefactos con procedencia localizable en SIGSAT, pero no demuestra superioridad de un procedimiento. La comparación basada en el juicio experto queda pendiente hasta verificar y consolidar las calificaciones humanas.
+En OE4 se completó la comparación con las métricas automáticas y dos devoluciones humanas completas. Ambos revisores otorgaron a T1 una mediana mayor en completitud de las fichas (4 frente a 2,5 y 4 frente a 3) y notas más altas en completitud y consistencia del conjunto. Discreparon en coherencia con el alcance y registraron una mediana de pertinencia de 4 para ambas salidas, con diferencias entre fichas. El kappa ponderado entre humanos osciló entre \(-0{,}038\) y \(0{,}363\) según el criterio. La evaluación respalda una valoración favorable de la completitud de T1 en SIGSAT, no una mejora uniforme de la calidad ni una ventaja general sobre el procedimiento manual. El LLM ayudó a localizar omisiones, pero discrepó de ambos humanos en la consistencia global. Su concordancia con cada revisor se informó por separado.
 
 \section{Cumplimiento de objetivos}
 
 \begin{table}[H]
   \centering
-  \caption[Estado actual de los objetivos específicos]{Estado actual de los objetivos específicos. Distingue la revisión técnica del diseño y del proceso, la aceptación funcional del prototipo y la comparación de salidas. La última columna identifica las comprobaciones que todavía no se pueden dar por cerradas.}
+  \caption[Estado de los objetivos específicos]{Estado de los objetivos específicos. Distingue la revisión técnica del diseño y del proceso, la aceptación funcional del prototipo y la comparación de salidas. La última columna indica qué comprobaciones faltan o qué afirmaciones quedan fuera de alcance.}
   \label{tab:estado-objetivos}
   \small
   \begin{tabularx}{\textwidth}{p{1.3cm}p{3.2cm}Yp{3.2cm}}
     \toprule
-    Obj. & Estado & Evidencia disponible & Pendiente para cierre \\
+    Obj. & Estado & Evidencia disponible & Pendiente o límite \\
     \midrule
     OE1 & Revisión técnica completa & 10/10 criterios; 0 incidencias críticas abiertas; contraste con el código de la versión utilizada en T1 y pruebas. & Comprobación académica y atención de observaciones. \\
   \separarFila
@@ -31,7 +31,7 @@ En el OE4, M0 y T1 presentaron cobertura formal de citas completa en el catálog
   \separarFila
     OE3 & Aceptación funcional completa & 24/24 casos aprobados; 67/67 pruebas de la suite y 12/12 complementarias. & Sin casos técnicos pendientes en la matriz. \\
   \separarFila
-    OE4 & Análisis humano pendiente & Métricas automáticas y revisión complementaria con LLM. Un formulario humano al corte provisional. & Consolidar el juicio experto y estimar el acuerdo si los datos lo permiten. \\
+    OE4 & Comparación completada en SIGSAT & Métricas automáticas, dos devoluciones completas y acuerdo humano por criterio; revisión con LLM separada. & Un caso y dos revisores completos. No se estableció superioridad general. \\
     \bottomrule
   \end{tabularx}
   \fuenteFigura{Elaboración propia.}
@@ -45,4 +45,4 @@ La construcción del corpus por el investigador limita la independencia del caso
 
 \section{Trabajo futuro}
 
-El trabajo futuro incluye comparar recuperadores, rerankers y modelos, evaluar Jev fuera del modo observacional y contrastar la arquitectura con un agente único con RAG. También queda por construir un conjunto de referencia adjudicado, incorporar OCR, transcripción y autenticación, y replicar el estudio con proyectos reales.
+El trabajo futuro incluye aislar el aporte del recuperador, del reranker y del modelo generativo; evaluar el piloto de validación semántica de Jev; y contrastar la arquitectura con un agente único con RAG. También queda por construir un conjunto de referencia adjudicado, incorporar OCR, transcripción y autenticación, y replicar el estudio con proyectos reales.
