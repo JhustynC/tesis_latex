@@ -139,14 +139,8 @@ Cada agente y el orquestador registran inicio, fin, estado y error. Las llamadas
 
 La telemetría permite auditar costos y comparar ejecuciones, pero no se interpreta como medida directa de calidad. Si el proveedor no informa tokens, el valor se registra como no disponible y no como cero.
 
-\section{Pruebas implementadas}
+\section{Pruebas y aceptación funcional}
 
-En la verificación de OE3, la suite completó 67 de 67 pruebas sin omisiones, incluida la exportación DOCX. Otras 12 pruebas controladas verificaron casos de la matriz, como la igualdad de contenido y procedencia entre exportaciones y el registro de las decisiones de revisión. Estas pruebas no consumen proveedores externos.
+La suite completó 67 de 67 pruebas sin omisiones (Tabla~\ref{tab:pruebas-prototipo}). Otras 12 pruebas controladas verificaron casos de la matriz, como la concordancia de las exportaciones JSON y DOCX. La compilación de Angular terminó con un aviso no bloqueante de tamaño.
 
-La Tabla~\ref{tab:pruebas-prototipo} enumera las propiedades cubiertas por la suite automatizada.
-
-La compilación de producción de Angular finalizó con un aviso no bloqueante de tamaño. La prueba de navegador en Docker complementó las pruebas automatizadas de código y la ejecución real de T1.
-
-\section{Aceptación funcional del prototipo}
-
-La aceptación reunió tres fuentes: la ejecución real conservada de T1 con el corpus SIGSAT-1.0, pruebas controladas con almacenamiento temporal y un recorrido de navegador en Docker con un volumen exclusivo de prueba. En este último recorrido se simularon las respuestas del modelo y el índice vectorial para verificar las acciones de interfaz y persistencia sin repetir T1. Se conservaron los resultados de los 24 casos y el registro de la incidencia corregida de revisión asistida.
+La aceptación de OE3 se apoyó en T1, las pruebas controladas y un recorrido en Docker con el modelo y el índice vectorial simulados. El recorrido comprobó la interfaz y la persistencia sin repetir T1. La Tabla~\ref{tab:resultados-pruebas} resume los 24 casos y la Sección~\ref{sec:registros-oe3} identifica sus registros.

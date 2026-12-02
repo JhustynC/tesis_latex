@@ -4,36 +4,38 @@
 
 \section{Conclusiones}
 
-En relación con el objetivo general, se diseñó e implementó una arquitectura multiagente que transformó las fuentes de SIGSAT y las decisiones confirmadas en 24 requisitos funcionales, 19 requisitos no funcionales y 20 historias de usuario. Los 63 artefactos remitieron a evidencia localizable: 62 citaron al menos un fragmento documental y uno citó únicamente decisiones confirmadas. Este resultado demuestra la viabilidad técnica de generar artefactos con procedencia identificable en el caso estudiado; no establece que las citas sean pertinentes ni que la arquitectura supere al procedimiento manual.
+El objetivo general se alcanzó al diseñar e implementar una arquitectura multiagente que integró recuperación contextual, generación estructurada y trazabilidad. En SIGSAT, la arquitectura transformó las fuentes y las decisiones confirmadas en 24 requisitos funcionales, 19 requisitos no funcionales y 20 historias de usuario. Los 63 artefactos remitieron a evidencia localizable: 62 citaron al menos un fragmento documental y uno citó únicamente decisiones confirmadas. Esto demuestra la viabilidad técnica del flujo en el caso estudiado, no la pertinencia de cada cita.
 
-En OE1, la revisión técnica del tesista cubrió los diez criterios de arquitectura sin identificar incidencias críticas abiertas. El diseño especifica quién coordina los agentes y cómo reciben las salidas previas sin confundirlas con las fuentes. En la revisión AR-2026-11-10 coincidieron los 73 archivos contrastados con la versión conservada de T1. Esa verificación respalda la coherencia entre diseño e implementación en dicha revisión, no la superioridad frente a otras arquitecturas (Tabla~\ref{tab:verificacion-oe1}).
+En OE1, la separación entre agentes especializados, servicios compartidos y controles basados en reglas permitió definir quién coordina cada tarea y qué información intercambia. Los contratos distinguieron las salidas previas, útiles como contexto, de los fragmentos que pueden citarse. Los diez criterios técnicos se cumplieron sin incidencias críticas abiertas y se comprobó la correspondencia con el código conservado de T1. La directora emitió un dictamen favorable sobre el objetivo (Tabla~\ref{tab:verificacion-oe1} y Capítulo~\ref{cap:evaluacion}).
 
-En OE2 se especificaron y revisaron las seis etapas y sus 36 elementos. La ejecución conservada permitió inspeccionar las tres recuperaciones y verificar que ninguna de las 56 relaciones apuntaba a un artefacto inexistente. No se alcanzó la meta de registro directo de la configuración: la telemetría recogió 25 de los 26 parámetros examinados retrospectivamente. Para el restante, el código empleado en T1 permitió comprobar la temperatura solicitada (0,1), no la aplicada por el proveedor. Las observaciones de EARS, medición y duplicación señalan casos para revisión humana, no defectos confirmados (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
+En OE2, especificar las seis etapas con sus entradas, operaciones, salidas, controles y medidas dejó un proceso que se puede inspeccionar. La revisión cubrió 36 de 36 elementos de especificación y recibió un dictamen académico favorable. En la ejecución conservada se pudieron revisar las tres recuperaciones y comprobar que las 56 relaciones apuntaban a artefactos existentes. El registro de configuración sigue siendo mejorable: la telemetría registró directamente 25 de los 26 parámetros examinados, y el restante solo pudo comprobarse como valor solicitado en el código. La inspección de estas medidas no reemplaza la revisión semántica (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
 
-En OE3 se aprobaron los 24 casos de aceptación funcional. La ejecución de T1 demostró que el prototipo procesó documentos heterogéneos, incluidos tres diálogos simulados en formato de transcripción. Un recorrido separado en Docker comprobó el flujo de la interfaz y la persistencia tras reiniciar. La aceptación acredita el funcionamiento en esos escenarios, no la usabilidad con usuarios ni la aptitud para producción.
+En OE3, ReqLab materializó la arquitectura y el proceso en un prototipo web que permite incorporar fuentes heterogéneas, generar y revisar artefactos, consultar sus fuentes citadas y exportar los resultados. Se aprobaron los 24 casos de aceptación funcional. T1 procesó el corpus con tres diálogos simulados en formato de transcripción, y un recorrido separado en Docker comprobó el flujo de la interfaz y la persistencia tras reiniciar. Estas pruebas respaldan su funcionamiento en los escenarios evaluados, no su usabilidad con usuarios ni su aptitud para producción.
 
-En OE4 se completó la comparación con las métricas automáticas y dos devoluciones humanas completas. Ambos revisores otorgaron a T1 una mediana mayor en completitud de las fichas (4 frente a 2,5 y 4 frente a 3) y notas más altas en completitud y consistencia del conjunto. Discreparon en coherencia con el alcance y registraron una mediana de pertinencia de 4 para ambas salidas, con diferencias entre fichas. El kappa ponderado entre humanos osciló entre \(-0{,}038\) y \(0{,}363\) según el criterio. La conclusión favorable a T1 se circunscribe a la completitud observada en SIGSAT.
+En OE4 se completó la comparación entre M0 y T1 en SIGSAT. Ambos revisores humanos valoraron mejor a T1 en completitud individual (medianas de 4 frente a 2,5 y de 4 frente a 3), así como en completitud y consistencia del conjunto. En cambio, discreparon en coherencia con el alcance. Todas las fichas de ambos conjuntos incluyeron citas localizables, pero eso no garantizó que cada cita sustentara el enunciado. El resultado más claro a favor de T1 fue la completitud observada; la comparación no demostró una mejora uniforme de la calidad ni superioridad general sobre M0.
 
-El juez LLM contribuyó al análisis de errores al señalar, al igual que E04, la falta de un flujo operativo para reabrir casos cerrados en ambas salidas. En consistencia global, el modelo valoró mejor a M0 y los dos revisores valoraron mejor a T1. La concordancia de cada revisor con el modelo se informó por separado. En el alcance de esta corrida, el aporte del juez fue señalar aspectos que podían verificarse al revisar los artefactos y contrastarlos con las fuentes del caso.
+El juez LLM señaló, al igual que E04, la falta de un flujo operativo para reabrir casos cerrados en ambas salidas. En consistencia global, el modelo valoró mejor a M0 y los dos revisores valoraron mejor a T1. Consideradas por separado, estas valoraciones muestran la utilidad del juez para detectar posibles omisiones que pueden cotejarse con las fuentes, así como el límite de usarlo en lugar del juicio humano.
+
+La contribución del trabajo es un flujo que organiza información dispersa, propone artefactos y permite consultar las fuentes citadas para comprobar si los respaldan. ReqLab ofrece al analista un punto de partida que puede revisar y corregir; el analista conserva la responsabilidad de validar el contenido y decidir qué se incorpora a la especificación.
 
 \section{Cumplimiento de objetivos}
 
 \begin{table}[H]
   \centering
-  \caption[Estado de los objetivos específicos]{Estado de los objetivos específicos. Distingue la revisión técnica del diseño y del proceso, la aceptación funcional del prototipo y la comparación de salidas. La última columna indica qué comprobaciones faltan o qué afirmaciones quedan fuera de alcance.}
+  \caption[Estado de los objetivos específicos]{Estado de los objetivos específicos. Distingue la revisión técnica y académica de OE1 y OE2, la aceptación funcional de OE3 y la comparación de OE4. La última columna delimita lo que esa evidencia no permite afirmar.}
   \label{tab:estado-objetivos}
   \small
   \begin{tabularx}{\textwidth}{p{1.3cm}p{3.2cm}Yp{3.2cm}}
     \toprule
-    Obj. & Estado & Evidencia disponible & Pendiente o límite \\
+    Obj. & Estado & Evidencia disponible & Límite \\
     \midrule
-    OE1 & Revisión técnica completa & 10/10 criterios; 0 incidencias críticas abiertas; contraste con el código de la versión utilizada en T1 y pruebas. & Comprobación académica y atención de observaciones. \\
+    OE1 & Cumplido & 10/10 criterios técnicos; 0 incidencias críticas abiertas (Tabla~\ref{tab:verificacion-oe1}); dictamen académico favorable. & No certifica conformidad con la norma ni compara arquitecturas. \\
   \separarFila
-    OE2 & Revisión técnica completa & 6/6 etapas; 36/36 elementos; 0 incidencias críticas abiertas; medidas de ejecución registradas. & Comprobación académica y valoración de la limitación de metadatos. \\
+    OE2 & Cumplido & 6/6 etapas; 36/36 elementos, sin incidencias críticas abiertas (Tabla~\ref{tab:verificacion-oe2}); dictamen académico favorable. & Registro directo de 25/26 parámetros; no acredita calidad semántica. \\
   \separarFila
-    OE3 & Aceptación funcional completa & 24/24 casos aprobados; 67/67 pruebas de la suite y 12/12 complementarias. & Sin casos técnicos pendientes en la matriz. \\
+    OE3 & Aceptación funcional completa & 24/24 casos aprobados (Tabla~\ref{tab:resultados-pruebas}); 67/67 pruebas de la suite y 12/12 complementarias. & No acredita usabilidad ni aptitud para producción. \\
   \separarFila
-    OE4 & Comparación completada en SIGSAT & Métricas automáticas, dos devoluciones completas y acuerdo humano por criterio; revisión con LLM separada. & Un caso y dos revisores completos. No se estableció superioridad general. \\
+    OE4 & Comparación completada en SIGSAT & Controles automáticos y dos devoluciones completas (Tablas~\ref{tab:metricas-automaticas} y~\ref{tab:juicio-humano-oe4}); revisión con LLM separada. & Cumplir la comparación no implica demostrar superioridad. \\
     \bottomrule
   \end{tabularx}
   \fuenteFigura{Elaboración propia.}
@@ -41,10 +43,14 @@ El juez LLM contribuyó al análisis de errores al señalar, al igual que E04, l
 
 \section{Limitaciones}
 
-El estudio se limita a un caso principalmente sintético en español, un proveedor generativo y pocos evaluadores. La configuración usa embeddings locales y parámetros de recuperación seleccionados. El efecto del reranking y de la validación semántica con Jev requeriría pruebas independientes. El prototipo carece de OCR, transcripción, autenticación y colaboración multiusuario.
+El estudio se limitó a un caso principalmente sintético en español, a una configuración de generación con un proveedor y a un número reducido de evaluadores. Solo se analizó una ejecución experimental de T1, por lo que no se estimó la variabilidad entre ejecuciones ni se aisló el efecto del \emph{reranking}. Se alcanzó el límite de generación de RF, lo que pudo afectar la cobertura. La ausencia de un conjunto de referencia validado impidió estimar la cobertura contra un inventario independiente; la completitud se valoró con la rúbrica y las fuentes del caso.
 
-La construcción del corpus por el investigador limita la independencia del caso. La secuencia de generación permite propagar errores de interpretación entre tipos de artefactos. La definición y la generación pueden enviar extractos al proveedor, y el reranking externo puede recibir consultas y pasajes. El experimento queda circunscrito a las fuentes estudiadas. La aplicación a documentos confidenciales requiere evaluar los flujos de salida, el proveedor y los controles de minimización.
+El kappa ponderado entre revisores varió de \(-0{,}038\) a \(0{,}363\) según el criterio, lo que limita la confianza en interpretar sus puntuaciones como intercambiables. Ambos revisores que completaron la evaluación comenzaron por M0; por tanto, no se pueden descartar efectos de orden o fatiga. Tampoco se midieron tiempos equivalentes de preparación, producción y revisión en ambos procedimientos, por lo que no se pudo estimar el ahorro de esfuerzo de extremo a extremo.
+
+La construcción del corpus por el tesista limita la independencia del caso. La generación secuencial puede propagar errores de interpretación entre tipos de artefactos. En el prototipo, la definición y la generación pueden enviar extractos al proveedor y el \emph{reranking} externo puede recibir consultas y pasajes. Usar documentos confidenciales requeriría evaluar esos flujos y aplicar controles de minimización.
 
 \section{Trabajo futuro}
 
-El trabajo futuro incluye aislar el aporte del recuperador, del reranker y del modelo generativo; evaluar el piloto de validación semántica de Jev; y contrastar la arquitectura con un agente único con RAG. También queda por construir un conjunto de referencia adjudicado, incorporar OCR, transcripción y autenticación, y replicar el estudio con proyectos reales.
+Conviene replicar la comparación en proyectos de distintos dominios y realizar varias ejecuciones por caso. Un conjunto de referencia adjudicado antes de puntuar las salidas permitiría analizar omisiones y estudiar el efecto del límite de RF. También se propone contrastar la arquitectura con un agente único con RAG y aislar el aporte de la recuperación, el \emph{reranking} y la validación semántica.
+
+Una evaluación posterior debería incorporar más revisores, equilibrar el orden de lectura y registrar por separado tiempos de preparación, producción y revisión con el mismo criterio para ambos procedimientos. Para extender el uso a fuentes reales, habría que validar por separado los controles de protección de datos.

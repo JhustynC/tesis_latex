@@ -6,7 +6,7 @@
 
 La investigación es aplicada y de desarrollo tecnológico, porque diseña e implementa un artefacto de software para atender un problema de ingeniería de requisitos. Adopta un enfoque mixto: emplea medidas automáticas para propiedades observables del proceso y una evaluación cualitativa--ordinal por expertos para valorar la calidad semántica.
 
-Se realizó un experimento comparativo con entradas comunes en el caso SIGSAT, de carácter principalmente sintético. Ambas condiciones dispusieron del mismo corpus, la misma definición confirmada y la misma guía de artefactos. El procedimiento de producción fue manual en M0 y multiagente en T1 (Tabla~\ref{tab:configuraciones}). Se definieron medidas de coherencia, completitud, trazabilidad, calidad y esfuerzo. No se formuló una hipótesis direccional: el objetivo es comparar los procedimientos, no demostrar que T1 supera a M0.
+Se empleó un experimento comparativo con entradas comunes en el caso de estudio SIGSAT, de carácter principalmente sintético. Ambas condiciones dispusieron del mismo corpus, la misma definición confirmada y la misma guía de artefactos. El procedimiento de producción fue manual en M0 y multiagente en T1 (Tabla~\ref{tab:configuraciones}). Se definieron medidas de coherencia, completitud, trazabilidad, calidad y esfuerzo. No se formuló una hipótesis direccional: el objetivo es comparar los procedimientos, no demostrar que T1 supera a M0.
 
 La Figura~\ref{fig:metodologia} sitúa esta comparación dentro del trabajo: la definición del proceso y su implementación preceden a la producción y evaluación de las dos salidas.
 
@@ -92,7 +92,7 @@ El Anexo~\ref{anexo:construccion-corpus} explica la elección de SIGSAT, disting
 
 \section{Unidades de análisis}
 
-La unidad de entrada es el fragmento textual identificado por ReqLab, incluido un fragmento de definición confirmada cuando corresponda. La unidad de salida es un artefacto individual RF, RNF o HU. Para la trazabilidad documental, la unidad es el enlace artefacto--fragmento; para la coherencia interna, también se estudia la relación artefacto--artefacto. En la evaluación de conjunto se consideran cobertura, consistencia, duplicación, tiempo y correcciones.
+La unidad de entrada es el fragmento identificado por ReqLab, ya sea documental o de definición confirmada. La unidad de salida es un RF, RNF o HU. El análisis distingue los enlaces de trazabilidad hacia fragmentos de las relaciones entre artefactos. La rúbrica de conjunto valora coherencia con el alcance, completitud y consistencia. Los tiempos se informan por separado: no son observaciones de la misma unidad ni cubren actividades equivalentes.
 
 \section{Configuraciones comparadas}
 
@@ -105,7 +105,7 @@ La unidad de entrada es el fragmento textual identificado por ReqLab, incluido u
     \toprule
     Código & Función & Procedimiento & Evidencia generada \\
     \midrule
-    M0 & Línea base manual & Un analista revisa el corpus y la definición confirmada, y produce RF, RNF, HU y trazas con la guía común, sin asistencia generativa. & Artefactos, trazas, tiempo, correcciones y observaciones. \\
+    M0 & Línea base manual & Un analista revisa el corpus y la definición confirmada, y produce RF, RNF, HU y trazas con la guía común, sin asistencia generativa. & Artefactos, trazas y tiempo aproximado declarado. \\
   \separarFila
     T1 & Tratamiento multiagente & Con la definición ya confirmada, ReqLab recupera evidencia y genera los tres tipos mediante agentes especializados. Se evalúa el contenido original, sin edición posterior. & Artefactos, evidencia recuperada, trazas, relaciones, validación y metadatos de ejecución. \\
     \bottomrule
@@ -136,7 +136,7 @@ M0 es la especificación que una analista elaboró manualmente según la guía, 
   \separarFila
     Dependiente & Calidad & Claridad, singularidad, verificabilidad, corrección y conformidad estructural. \\
   \separarFila
-    Dependiente & Esfuerzo & Tiempo de producción, revisión y cantidad de correcciones requeridas. \\
+    Descriptiva & Esfuerzo & Tiempo manual aproximado, duración de la generación y tiempos de evaluación, con alcances distintos. No se obtuvo una medida de esfuerzo de extremo a extremo. \\
   \separarFila
     Control & Entrada & Mismo corpus, huellas de archivos, catálogo versionado de fragmentos, perfil confirmado y respuestas de definición. \\
   \separarFila
@@ -204,7 +204,7 @@ La confirmación de la definición en la aplicación precedió a T1. La conserva
   \multicolumn{4}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.} \\
 \end{longtable}
 
-El tesista realizó la revisión técnica de OE1 y OE2: contrastó cada criterio con el escrito, el código y los registros de ejecución, y documentó el resultado y su evidencia. Esta revisión no sustituye el dictamen académico ni el juicio experto que compara M0 y T1.
+Se realizó una revisión técnica de OE1 y OE2. El tesista contrastó cada criterio con el manuscrito, el código y los registros de ejecución, y documentó los resultados en las matrices. La directora revisó la suficiencia de esa evidencia y emitió un dictamen académico para cada objetivo. Ambos procedimientos son distintos del juicio experto que compara las salidas de M0 y T1.
 
 El instrumento utiliza los estados \emph{Cumple}, \emph{No cumple} y \emph{No aplica}, con justificación de cualquier exclusión. Cada registro identifica objetivo, criterio, evidencia, versión, revisor, fecha y observación. Para cada objetivo se aplica:
 
@@ -214,7 +214,7 @@ El instrumento utiliza los estados \emph{Cumple}, \emph{No cumple} y \emph{No ap
        {\text{criterios aplicables}}\times 100.
 \end{equation}
 
-El porcentaje se identifica con el nivel de revisión que lo originó. Cuando la comprobación académica no se ha realizado, su resultado se reporta como \emph{pendiente}, no como cero ni como cien. La aceptación de OE1 y OE2 exige 100\,\% de criterios aplicables cumplidos y cero incidencias críticas abiertas; se considera crítica una contradicción que impida interpretar o ejecutar el flujo, determine responsabilidades incompatibles o rompa la procedencia de la información. Los defectos restantes también deben corregirse o contar con una justificación aceptada. Son reglas de aceptación del proyecto, no umbrales prescritos por las normas. Las matrices del Anexo~\ref{anexo:tablas-tecnicas} presentan la evidencia de la revisión técnica; el Capítulo~\ref{cap:evaluacion} resume sus resultados.
+El porcentaje corresponde a la revisión técnica de las matrices. El criterio de aceptación técnica de OE1 y OE2 exigió 100\,\% de criterios aplicables cumplidos y cero incidencias críticas abiertas. Se consideró crítica una contradicción que impidiera interpretar o ejecutar el flujo, asignara responsabilidades incompatibles o rompiera la procedencia de la información. Los demás defectos debían corregirse o contar con una justificación aceptada. Son reglas del proyecto, no umbrales prescritos por las normas. Las matrices del Anexo~\ref{anexo:tablas-tecnicas} documentan la revisión técnica; el Capítulo~\ref{cap:evaluacion} presenta sus resultados y el dictamen académico por separado.
 
 \section{Métricas automáticas}
 
@@ -328,7 +328,7 @@ Las notas del LLM se emparejaron por ficha y criterio con las de cada revisor hu
 
 La comparación se organizó por condición (M0 y T1) y tipo de artefacto. Las medidas automáticas se resumieron mediante recuentos y proporciones. Los tiempos se informaron por separado porque no abarcan las mismas actividades. Las dos devoluciones humanas completas se resumieron por evaluador, mediante frecuencias, medianas y diferencias en las puntuaciones emparejadas de la misma ficha. El avance, limitado a 15 RF y sin valoración de conjuntos, se documentó por separado, sin imputar celdas vacías ni incorporarlo al cálculo principal de acuerdo. La revisión con LLM tampoco se incorporó a ese cálculo.
 
-El análisis es descriptivo: las fichas relacionadas no constituyen réplicas independientes y no se emparejaron artefactos por su posición o identificador. Con un caso y dos conjuntos no se atribuyen las diferencias exclusivamente al procedimiento ni se presentan como estadísticamente significativas. El protocolo de análisis cualitativo distingue omisiones, información inventada, fusiones incorrectas, separación excesiva, clasificación errónea, historias sin actor o beneficio respaldado, sobreespecificación, enlaces demasiado generales, contradicciones no señaladas y duplicación. Los ejemplos documentados en Resultados ilustran problemas concretos; no son un recuento exhaustivo de errores.
+El análisis es descriptivo: las fichas relacionadas no constituyen réplicas independientes y no se emparejaron artefactos de M0 con artefactos de T1. Para estimar concordancia sí se emparejaron calificaciones sobre una misma ficha y criterio. Con un caso y dos conjuntos no se atribuyen las diferencias exclusivamente al procedimiento ni se presentan como estadísticamente significativas. El protocolo de análisis cualitativo distingue omisiones, información inventada, fusiones incorrectas, separación excesiva, clasificación errónea, historias sin actor o beneficio respaldado, sobreespecificación, enlaces demasiado generales, contradicciones no señaladas y duplicación. Los ejemplos documentados en Resultados ilustran problemas concretos; no son un recuento exhaustivo de errores.
 
 \section{Validez, ética y reproducibilidad}
 
@@ -371,3 +371,5 @@ El análisis es descriptivo: las fichas relacionadas no constituyen réplicas in
 En la revisión con LLM, los códigos neutros ocultaron la procedencia declarada de las fichas. Su formato y el tamaño de los conjuntos seguían siendo visibles. La evidencia disponible también varió entre lotes, pues se seleccionó a partir de las fuentes citadas en cada uno. Con una sola corrida sobre SIGSAT, el análisis caracteriza las valoraciones de esa configuración y los hallazgos que se pudieron contrastar con las fuentes.
 
 Las quince fuentes construidas para SIGSAT son sintéticas y no contienen datos confidenciales. La fuente normativa es un documento público oficial y se utiliza como entrada del caso. Se conservaron las huellas de las fuentes, las respuestas de definición, la versión del código, la configuración, las salidas y las rúbricas.
+
+\noindent\textbf{Uso de herramientas de IA generativa.} Durante la elaboración de este trabajo se recurrió a herramientas de IA generativa para apoyar la organización de borradores, la revisión de la redacción y tareas de implementación del prototipo. El autor dirigió el diseño y la ejecución del estudio y asume la responsabilidad por las decisiones técnicas y metodológicas, la verificación de las evidencias, la interpretación de los resultados y el contenido final del manuscrito. Este apoyo se distingue de los usos de IA documentados en el estudio: la construcción del corpus sintético, la preparación de la definición común, la producción de T1 con ReqLab y la evaluación exploratoria con un LLM. La elaboración manual de M0 y las valoraciones de los revisores humanos se informan por separado.

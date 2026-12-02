@@ -63,7 +63,7 @@ donde \(N\) es el número de fragmentos y \(\mathrm{df}(t)\) indica en cuántos 
 
 \subsection{Recuperación semántica e índice vectorial}
 
-La recuperación semántica representa consultas y fragmentos mediante vectores (\emph{embeddings}); así, dos pasajes pueden resultar próximos aunque no compartan las mismas palabras. Sentence-BERT ilustra cómo comparar representaciones de oraciones mediante similitud coseno para realizar búsquedas semánticas \cite{reimers2019}.
+La recuperación semántica representa consultas y fragmentos mediante vectores (\emph{embeddings}); así, dos pasajes pueden resultar próximos aunque no compartan las mismas palabras. Sentence-BERT ilustra la comparación de representaciones mediante similitud coseno \cite{reimers2019}. ReqLab utilizó \codigo{intfloat/multilingual-e5-base}, una variante de E5 entrenada para trabajar con texto multilingüe \cite{wang2024e5}. Se usó como configuración de recuperación para el corpus en español, sin comparar su rendimiento con otros modelos de embeddings.
 
 \subsection{Fusión híbrida y reranking}
 
@@ -93,10 +93,10 @@ La coordinación es centralizada: permite que un agente use el trabajo anterior 
 
 \section{Trazabilidad, relaciones y procedencia}
 
-La trazabilidad permite establecer relaciones entre información de origen y artefactos derivados. La procedencia a nivel de fragmento significa que cada artefacto declara uno o más identificadores que conducen al pasaje concreto que lo respalda \cite{mucha2024,guo2025}. ReqLab separa dos relaciones:
+La trazabilidad permite establecer relaciones entre información de origen y artefactos derivados. En ReqLab, la procedencia a nivel de fragmento se registra con identificadores que permiten consultar los pasajes citados. La posibilidad de localizar el pasaje facilita verificar el vínculo, pero no garantiza que esa cita sustente el enunciado \cite{mucha2024,guo2025}. ReqLab separa dos relaciones:
 
 \begin{itemize}
-  \item \codigo{source_fragments}: evidencia documental o decisiones confirmadas que sustentan el contenido; y
+  \item \codigo{source_fragments}: fragmentos documentales o decisiones confirmadas citados como evidencia; y
   \item \codigo{related_artifacts}: vínculos entre RF, RNF y HU ya generados para expresar cobertura o dependencia.
 \end{itemize}
 
@@ -107,7 +107,7 @@ La separación evita utilizar una salida del modelo como si fuera fuente primari
 
 La calidad de un requisito incluye propiedades como claridad, singularidad, verificabilidad, corrección, consistencia y trazabilidad \cite{iso29148}. La evaluación se divide en controles automáticos de forma, citas, relaciones, duplicación y campos obligatorios, y juicio experto sobre coherencia, completitud, pertinencia de la evidencia y calidad global.
 
-ISO/IEC/IEEE 15939:2017 orienta la definición de necesidades de información, medidas base, funciones de cálculo y criterios de interpretación \cite{iso15939}. Los umbrales heurísticos del prototipo son criterios configurables de esta investigación y no valores universales impuestos por la norma. La telemetría de latencia, tokens e intentos describe costo y reproducibilidad de la ejecución, pero no demuestra por sí sola calidad de los artefactos.
+ISO/IEC/IEEE 15939:2017 orienta la definición de necesidades de información, medidas base, funciones de cálculo y criterios de interpretación \cite{iso15939}. Los umbrales heurísticos del prototipo son criterios configurables de esta investigación y no valores universales impuestos por la norma. La latencia, los tokens y los intentos documentan cómo transcurrió la ejecución y cuánto consumió. No garantizan que otra ejecución produzca la misma salida ni miden la calidad de los artefactos.
 
 \subsection{Evaluación mediante un modelo de lenguaje}
 \label{sec:fundamento-juez-llm}

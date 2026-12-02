@@ -88,17 +88,19 @@ Los seis roles lógicos abarcan definición, generación de RF, RNF e historias 
 
 La extracción y la recuperación son servicios compartidos, no agentes generadores adicionales. La confirmación del perfil habilita la generación; no entrega el perfil completo a cada agente. Una aclaración humana puede entrar en su contexto si el recuperador selecciona el fragmento \codigo{USR-DEF-*} correspondiente.
 
+El rol de trazabilidad y consistencia no requiere un agente generativo. Validar un esquema, comprobar que una cita o relación apunta a un identificador existente y señalar una posible duplicación con un umbral de similitud son operaciones sobre datos y reglas explícitas. Con las mismas entradas y configuración, las comprobaciones producen el mismo resultado y se pueden volver a ejecutar e inspeccionar sin solicitar una inferencia al modelo. Un generador tampoco puede suplir una cita inexistente: el control debe señalarla, no inventar un respaldo. Estas reglas verifican integridad formal y detectan indicios; determinar si una cita respalda el contenido o si hay un conflicto semántico corresponde a la revisión del analista.
+
 La Tabla~\ref{tab:agentes-prompts} localiza las instrucciones versionadas y las vincula con los roles que las emplean.
 
 La versión común se obtiene de \codigo{PROMPT_VERSION} y se registra como \codigo{prompt_version} en la configuración experimental; su valor predeterminado es \codigo{reqlab-v2}. Como esa etiqueta no cambia automáticamente al editar una instrucción, la versión de T1 conserva el código de las instrucciones y contratos con sus huellas, además de la revisión Git base. La implementación no mantiene un identificador de versión independiente para cada prompt. Los metadatos y la evidencia recuperada de cada proyecto son entradas variables, no cambios de la plantilla.
 
 \section{Vista de interacción}
 
-La Figura~\ref{fig:orquestacion-resumida} resume el orden de generación. El servicio de aplicación entrega a cada agente la evidencia correspondiente a su tipo de artefacto y las salidas anteriores que sirven de contexto.
+La Figura~\ref{fig:orquestacion-resumida} es una vista parcial de la generación: se centra en el orquestador y los tres agentes generadores, no en la interacción completa de los seis roles de la Tabla~\ref{tab:agentes-arquitectura}. El servicio de aplicación entrega a cada generador la evidencia correspondiente a su tipo de artefacto y las salidas anteriores que sirven de contexto. La secuencia descrita después de la figura sitúa esa generación entre los controles previos y la revisión posterior.
 
 \begin{figure}[htbp]
   \centering
-  \caption[Secuencia de generación y control]{Secuencia de generación y control. El orquestador genera primero los RF, después los RNF y por último las HU. Los artefactos previos sirven de contexto al siguiente agente, pero no sustituyen las fuentes citables.}
+  \caption[Vista parcial de la secuencia de generación]{Vista parcial de la secuencia de generación de RF, RNF y HU. El orquestador ejecuta los tres agentes en ese orden y entrega sus salidas a los controles de trazabilidad, validación y consistencia. Los artefactos previos sirven de contexto al siguiente agente, pero no sustituyen las fuentes citables. No se muestran la definición ni la revisión asistida.}
   \label{fig:orquestacion-resumida}
   \includegraphics[width=0.97\linewidth]{tesis-orquestacion.pdf}
   \fuenteFigura{Elaboración propia.}
@@ -171,7 +173,7 @@ Esta separación permite consultar el historial transaccional, buscar por simili
   \separarFila
     Definición antes de generar & Incorpora decisiones humanas que el corpus no permite inferir. & Añade una interacción obligatoria cuando existen vacíos relevantes. \\
   \separarFila
-    Consolidación determinista en definición & Une únicamente hallazgos textualmente equivalentes de una misma dimensión y acumula sus citas, sin delegar esta operación al LLM. & Puede conservar paráfrasis repetidas, pero evita fusionar por error decisiones o contradicciones diferentes. \\
+    Consolidación determinista en definición & Agrupa textos con la misma clave normalizada dentro de su dimensión y categoría, y reúne sus citas sin pedir otra inferencia. & Reduce el riesgo de fusionar decisiones distintas, pero puede conservar paráfrasis repetidas y no resuelve contradicciones. \\
   \separarFila
     Recuperación híbrida & Combina coincidencia terminológica y proximidad semántica. & Requiere modelos locales y parámetros que deben registrarse. \\
   \separarFila
@@ -198,4 +200,4 @@ La revisión vinculó las vistas de arquitectura con siete grupos de implementac
 
 La lista de comprobación contrasta las vistas entre sí y con la implementación: para cada responsabilidad se busca el componente que la asume, la información que intercambia y la evidencia que permite verificar esa correspondencia.
 
-El criterio del proyecto exige documentar todos los elementos aplicables y justificar cualquier discrepancia entre vistas; no es un porcentaje impuesto por ISO/IEC/IEEE 42010. La Tabla~\ref{tab:verificacion-oe1} presenta las evidencias y el resultado de la revisión técnica. La comprobación académica de la matriz permanece pendiente y es distinta de la evaluación de artefactos del OE4.
+El criterio del proyecto exige documentar todos los elementos aplicables y justificar cualquier discrepancia entre vistas; no es un porcentaje impuesto por ISO/IEC/IEEE 42010. La Tabla~\ref{tab:verificacion-oe1} presenta las evidencias y el resultado de la revisión técnica. La directora emitió un dictamen académico favorable para OE1, con observaciones sobre la justificación del rol de control y el alcance de la vista de generación. El Capítulo~\ref{cap:evaluacion} distingue este dictamen de la evaluación de artefactos de OE4.

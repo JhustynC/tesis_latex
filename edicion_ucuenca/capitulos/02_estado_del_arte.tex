@@ -71,7 +71,7 @@ Sami et al.\ emplean roles de Product Owner, QA, Developer y Manager para genera
 
 \subsection{iReDev}
 
-iReDev utiliza seis agentes dirigidos por conocimiento, un repositorio de artefactos y puntos de colaboración humana para producir requisitos, modelos y una especificación \cite{iredev2025}. Su registro de qué agente originó un artefacto representa trazabilidad del proceso, pero no identifica el documento y fragmento que respaldan el contenido.
+iReDev utiliza seis agentes, un repositorio de artefactos y puntos de colaboración humana para producir requisitos, modelos y una especificación \cite{iredev2025}. Registra el agente de origen y contempla trazas a intervenciones de sus entrevistas. Su evaluación parte de una descripción inicial del problema y no comprueba citas a fragmentos de un corpus documental heterogéneo.
 
 \subsection{Debate multiagente}
 
@@ -111,7 +111,7 @@ QUARE coordina agentes especializados y un orquestador, negocia atributos de cal
   \separarFila
   Sami et al.\ \cite{sami2024} & Descripción a historias y prioridad & Cuatro roles; sin RAG & Un proyecto, similitud, tiempo y clasificación & Estudio preliminar sin procedencia documental. \\
   \separarFila
-  iReDev \cite{iredev2025} & Descripción a requisitos, modelos y SRS & Seis agentes y colaboración humana & Diez casos y métricas automáticas & Registra agente de origen, no evidencia documental. \\
+  iReDev \cite{iredev2025} & Descripción a requisitos, modelos y SRS & Seis agentes y colaboración humana & Diez casos; métricas y G-Eval & Traza intervenciones de entrevistas; no evalúa citas de un corpus heterogéneo. \\
   \separarFila
   Debate \cite{oriol2025} & Requisitos existentes a clase RF/RNF & Dos participantes y juez & F1 y comparación con agente único & Clasifica; no genera ni conserva procedencia. \\
   \separarFila
@@ -129,4 +129,6 @@ QUARE coordina agentes especializados y un orquestador, negocia atributos de cal
 
 \section{Brecha y posicionamiento}
 
-La literatura ya combina LLM, RAG, agentes y validación. La contribución de esta tesis consiste en transformar fuentes heterogéneas de un mismo proyecto en RF, RNF e historias de usuario con enlaces verificables a los fragmentos y alertas para revisión. El estudio contrasta ese flujo con la producción manual en un caso controlado.
+Los antecedentes de la Tabla~\ref{tab:comparacion-antecedentes} ya muestran cómo repartir actividades de especificación entre agentes, recuperar información y establecer vínculos entre artefactos. Sin embargo, resuelven problemas distintos. MARE e iReDev generan artefactos a partir de descripciones del proyecto; QUARE incorpora recuperación de normativa; y TraceLLM busca vínculos entre artefactos ya existentes. En los trabajos comparados, queda abierta la evaluación conjunta de la generación de RF, RNF e historias de usuario a partir de fuentes heterogéneas de un mismo proyecto y de la conservación de su procedencia desde la generación.
+
+La tesis aborda esa combinación con agentes especializados, recuperación de fragmentos del proyecto y controles de trazabilidad que dejan observaciones para el analista. El aporte consiste en integrar estas técnicas en un mismo proceso y contrastar sus salidas con las de una elaboración manual que parte de las mismas entradas en SIGSAT.

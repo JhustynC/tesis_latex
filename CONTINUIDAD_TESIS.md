@@ -1,26 +1,28 @@
 # Continuidad de la tesis ReqLab
 
-**Actualizado el 1 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
+**Actualizado el 2 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
 
 ## Retomar desde otra computadora
 
 1. En el clon de `tesis_latex`, comprueba el estado con `git status --short --branch`. Si tienes cambios locales, revísalos antes de cambiar de rama o actualizar. En `main`, ejecuta `git pull --ff-only origin main`.
 2. Trabaja en [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex) y sigue las [instrucciones de compilación](edicion_ucuenca/README.md). El PDF se genera localmente en `edicion_ucuenca/build/main.pdf` tras estabilizar los índices y las referencias.
-3. Para continuar en otro chat, comparte esta guía y pide que lea los capítulos 3, 4, 8 y 9 y el Anexo A para retomar el juez LLM. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D.
+3. Para continuar en otro chat, comparte esta guía y pide que lea los capítulos 3, 4, 8 y 9 y el Anexo A para retomar el juez LLM. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) reúne los recorridos, las decisiones y sus evidencias.
 4. El prototipo se desarrolla en la rama `integration/jev-rag-agents` del [repositorio ReqLab](https://github.com/JhustynC/reqlab). La revisión editorial se apoya en las salidas conservadas de T1.
 
 ## Cambios de esta revisión
 
+- **Coherencia y evidencia.** El capítulo 8 responde explícitamente sobre coherencia por ficha y verificabilidad; los tiempos siguen siendo descriptivos y no comparables de extremo a extremo. La tabla de cumplimiento enlaza a la evidencia de cada objetivo y el Anexo A identifica los registros de OE3 y la corrección posterior a T1. La metodología diferencia el apoyo editorial y técnico de la IA de sus usos experimentales. No se volvieron a generar ni valorar los artefactos.
+- **Observaciones de la directora.** Se incorporaron sobre la edición institucional más reciente. El capítulo 5 justifica los controles no generativos y delimita la Figura 5.2; el capítulo 6 enlaza cada etapa con sus medidas. Los capítulos 8 y 9 distinguen el dictamen académico favorable de las cifras de revisión técnica. Se actualizaron la brecha, las conclusiones, las limitaciones y el trabajo futuro sin tocar los resultados ni las salidas de T1.
 - **Juez LLM.** El [marco teórico](edicion_ucuenca/capitulos/03_marco_teorico.tex) fundamenta el método con Zheng et al. y Liu et al. La [metodología](edicion_ucuenca/capitulos/04_metodologia.tex) documenta la rúbrica, la evidencia disponible por sesión y los límites de interpretación. El capítulo 8 enlaza las tablas 8.6 y 8.7 con el inventario del [Anexo A](edicion_ucuenca/anexos/anexo_a_materiales.tex). El capítulo 9 recoge la coincidencia en la omisión de la reapertura y la discrepancia en consistencia global.
 - **Formato institucional.** Los encabezados de capítulo están centrados y hay una línea en blanco antes de las palabras clave del Resumen y el Abstract. El índice de contenido usa puntos guía, separa los números de los títulos y enlaza las listas de figuras y tablas. La rúbrica 4.6 cabe completa en una página, con texto alineado a la izquierda.
-- **Control del PDF.** La compilación verificada de esta revisión tiene 91 páginas. El índice de contenido ocupa las páginas 4 a 7, la lista de figuras está en la 8 y las 33 entradas de tablas caben en la 9. La rúbrica 4.6 está en la página 33. La paginación puede cambiar con futuras ediciones.
+- **Control del PDF.** La compilación de esta revisión tiene 92 páginas. Se cotejaron las 200 entradas de los tres índices, los 387 enlaces internos y la correspondencia de las 33 referencias con sus citas. En esta compilación, la declaración de IA está en la p. 36, la aceptación de OE3 en la p. 58, la discusión de PI1 en la p. 68, la tabla de cumplimiento en la p. 70 y los registros de OE3 en la p. 75. El PDF no se versiona; recompílalo y vuelve a verificar esos destinos si cambia la edición.
 
 ## Estado de los objetivos
 
 | Objetivo | Evidencia disponible | Cómo presentarlo |
 | --- | --- | --- |
-| OE1. Diseñar la arquitectura | 10/10 criterios propios cubiertos, sin incidencias críticas abiertas. Capítulo 5 y matriz del Anexo D. | Revisión técnica del tesista completa. Falta la confirmación de la tutora sobre la suficiencia de las vistas, los roles, los flujos y su correspondencia con el código. No es certificación ISO ni comparación entre arquitecturas. |
-| OE2. Definir el proceso | 6/6 etapas y 36/36 elementos de especificación. Capítulo 6, capítulo 8 y matriz del Anexo D. | Revisión técnica completa, pendiente de comprobación académica. Solo 25/26 parámetros quedaron en telemetría; 0,1 era la temperatura solicitada comprobada en el código, no un valor confirmado por el proveedor. El inventario de 26 se reconstruyó retrospectivamente. |
+| OE1. Diseñar la arquitectura | 10/10 criterios propios cubiertos, sin incidencias críticas abiertas. Capítulo 5 y matriz del Anexo D. | Cumplido con dictamen académico favorable; la cifra es de la revisión técnica. Se incorporaron las precisiones sobre los controles y la Figura 5.2. No es certificación ISO ni comparación entre arquitecturas. |
+| OE2. Definir el proceso | 6/6 etapas y 36/36 elementos de especificación. Capítulo 6, capítulo 8 y matriz del Anexo D. | Cumplido con dictamen académico favorable. Se incorporaron las referencias a las medidas. Solo 25/26 parámetros quedaron en telemetría; 0,1 era la temperatura solicitada comprobada en el código, no un valor confirmado por el proveedor. El inventario se reconstruyó retrospectivamente. |
 | OE3. Implementar el prototipo | 24/24 casos de aceptación funcional. Se distinguen las pruebas controladas del recorrido real de T1. | Completo dentro de su alcance funcional: no acredita usabilidad con usuarios, procesamiento de audio ni aptitud para producción. |
 | OE4. Comparar las salidas | Métricas automáticas, dos devoluciones humanas completas, revisión exploratoria con LLM y un avance parcial separado. | Análisis cerrado con los datos del corte del 30 de noviembre. No esperar una tercera entrega para preparar el manuscrito. |
 
@@ -32,6 +34,7 @@ La fuente de edición es el [capítulo 8](edicion_ucuenca/capitulos/08_evaluacio
 
 - **Producción y citas:** M0 manual produjo 20 fichas; T1, 63 (24 RF, 19 RNF y 20 HU). Las 83 fichas citan evidencia localizable. 15/20 de M0 y 62/63 de T1 citan al menos un fragmento documental; las restantes citan solo decisiones confirmadas. Más fichas no prueban mayor cobertura; un identificador existente no garantiza que la cita respalde el enunciado.
 - **Juicio humano (tabla 8.4):** E02 y E04 puntuaron las mismas 83 fichas (cinco criterios cada una) y ambos conjuntos (tres criterios cada uno). Ambos valoraron mejor a T1 en completitud individual, completitud global y consistencia global. Discreparon sobre la coherencia global con el alcance. Ambos siguieron M0 antes de T1: no se logró contrabalanceo entre las dos devoluciones completas y no se descartan efectos de orden.
+- **Verificabilidad por ficha:** E02 calificó a T1 con mediana 3 frente a 1 de M0; E04 dio 4 a ambos. No hubo coincidencia entre revisores en una mejora de verificabilidad.
 - **Acuerdo humano (tabla 8.5):** kappa de Cohen ponderado con pesos lineales por criterio y coincidencias exactas. En las 83 fichas, el kappa va de −0,038 a 0,363. No se calculó kappa con solo dos conjuntos. El avance de 15 RF quedó fuera del acuerdo y de las tablas de valoración completa; no se imputaron notas.
 - **Juez LLM (tablas 8.6 y 8.7):** una corrida conservada de 12 sesiones, diez por lotes de fichas y dos por conjunto. Las entradas excluyeron las notas humanas y la clave de origen. La tabla 8.7 empareja por ficha y criterio y presenta por separado la concordancia de E02 y de E04 con el modelo. El acuerdo entre expertos se obtiene de las dos devoluciones humanas.
 - **Discrepancia que conviene explicar:** en consistencia global E02 dio M0=2 y T1=4; E04 dio M0=2 y T1=3; el LLM dio M0=3 y T1=1. El modelo también coincidió con E04 en señalar la falta de un flujo de reapertura de casos ya cerrados. Su aporte es localizar problemas y contrastar perspectivas, no arbitrar quién tiene razón.
@@ -56,8 +59,9 @@ La fuente de edición es el [capítulo 8](edicion_ucuenca/capitulos/08_evaluacio
 
 ## Próximos pasos
 
-1. **Tutora:** pedirle que confirme si los capítulos 5 y 6 y las matrices del Anexo D sustentan OE1 y OE2. No tiene que ejecutar ReqLab ni llenar otra matriz. Registrar lo que confirme o el criterio que pida reforzar; no declarar ratificación antes de recibirla.
-2. **Formato:** consultar si la carrera admite la lámina B.5 apaisada y qué estilo de referencias pide. Si confirma IEEE, ordenar la bibliografía por primera cita. Los agradecimientos son opcionales según la guía general.
-3. **Depósito:** resolver las observaciones, verificar portada y fecha institucional, hacer coincidir la fecha de las cláusulas, compilar y comprobar los tres índices y enlaces. Las cláusulas se tramitan aparte; no se envían en esta revisión.
+1. **Lectura del autor:** usar la [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) para revisar introducción, resultados, conclusiones, metodología y las decisiones técnicas. Verificar personalmente que el resumen, el abstract y la declaración de IA describan el trabajo realizado. Los informes de Turnitin disponibles corresponden a una versión anterior y se conservan fuera del repositorio; si se requiere un informe actualizado, asociarlo al PDF exacto enviado.
+2. **Revisión académica general:** el dictamen de OE1 y OE2 ya se recibió y sus observaciones se incorporaron. Atender únicamente los comentarios nuevos del manuscrito completo que se reciban; guardar el dictamen y el PDF anotado en el material privado.
+3. **Formato:** confirmar con la carrera los requisitos de entrega, el estilo bibliográfico y si admite la lámina B.5 apaisada. Si pide IEEE, verificar el orden por primera cita. La lámina está en la p. 79 de esta compilación; no cambiarla antes de recibir confirmación.
+4. **Depósito:** verificar la denominación de carrera y del título, el rol en portada y la fecha oficial. Hacer coincidir los datos requeridos con las cláusulas, recompilar y revisar índices y enlaces. Entregar el PDF autorizado y tramitar las cláusulas por separado; no publicar los registros privados.
 
 No reabrir T1 ni modificar el prototipo para resolver observaciones editoriales. Si llega otra evaluación después del corte, conservar el original y decidir expresamente si se amplía el análisis; no mezclarla con las devoluciones anteriores sin documentarlo.

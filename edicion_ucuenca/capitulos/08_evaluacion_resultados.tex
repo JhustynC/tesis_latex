@@ -10,29 +10,43 @@ El capítulo presenta la revisión técnica de la arquitectura y del proceso (OE
 
 El resultado de OE1 es una descripción de arquitectura centralizada y secuencial, con agentes especializados, herramientas compartidas, contratos y mecanismos de interacción. La Tabla~\ref{tab:verificacion-oe1} recoge el contraste de su contenido con la implementación, no solo la presencia de documentos. Se considera crítica una contradicción que impida interpretar el flujo, determine responsabilidades incompatibles o rompa la procedencia. Los resultados corresponden al escrito tras aclarar las diferencias documentales detectadas.
 
-Los 10 criterios de la matriz se cumplieron (10/10) y no quedaron incidencias críticas abiertas. En AR-2026-11-10, las huellas de los 73 archivos contrastados coincidieron con las de la copia conservada de T1. Las 67 pruebas de código con la red bloqueada pasaron sin omisiones. En el cierre posterior de la aceptación de OE3 coincidieron 71 de esos 73 archivos: los dos cambios correspondieron a la corrección de la revisión asistida (AT15). El código y las salidas conservados de T1 no se modificaron. Estos contrastes respaldan la correspondencia entre diseño e implementación en las versiones indicadas; no sustituyen la aceptación funcional ni constituyen una certificación ISO. La comprobación académica de la matriz permanece pendiente.
+Los 10 criterios de la matriz se cumplieron (10/10) y no quedaron incidencias críticas abiertas. En AR-2026-11-10, las huellas de los 73 archivos contrastados coincidieron con las de la copia conservada de T1. Las 67 pruebas de código con la red bloqueada pasaron sin omisiones. En el cierre posterior de la aceptación de OE3 coincidieron 71 de esos 73 archivos: los dos cambios correspondieron a la corrección de la revisión asistida (AT15). El código y las salidas conservados de T1 no se modificaron. Estos contrastes respaldan la correspondencia entre diseño e implementación en las versiones indicadas; no sustituyen la aceptación funcional ni constituyen una certificación ISO.
+
+La directora emitió un dictamen académico favorable para OE1. Recomendó explicar por qué el control de trazabilidad y consistencia no requiere generación y aclarar que la Figura~\ref{fig:orquestacion-resumida} es una vista parcial. El Capítulo~\ref{cap:arquitectura} incorpora ambas precisiones. El dictamen es cualitativo y no cambia el 10/10 de la revisión técnica.
 
 \section{Resultados del proceso (OE2)}
 
 El resultado de OE2 es la especificación del proceso del Capítulo~\ref{cap:proceso}: seis etapas enlazadas, con condiciones previas y posteriores, contratos, controles, incidencias y medidas. La revisión comprobó la continuidad del flujo: la segmentación entrega fragmentos a la recuperación, la recuperación aporta evidencia a la generación y los artefactos y el catálogo permiten comprobar procedencia, estructura y consistencia. La ingesta y la definición preparan el flujo; la revisión y la exportación lo completan. Estas operaciones no se cuentan como etapas adicionales de OE2.
 
-Resultado de revisión técnica: 6 etapas cumplen, 0 no cumplen, 0 no aplican y 0 incidencias críticas abiertas. El cumplimiento de la especificación es 6/6, equivalente a 100\,\%. Se comprobaron 36/36 elementos: propósito, entrada, operación, salida, control y medida por etapa. Las medidas se definen en la Tabla~\ref{tab:medidas-proceso} y las incidencias en la Tabla~\ref{tab:incidencias-proceso}. Queda pendiente la comprobación académica de esta matriz.
+Resultado de revisión técnica: 6 etapas cumplen, 0 no cumplen, 0 no aplican y 0 incidencias críticas abiertas. El cumplimiento de la especificación es 6/6, equivalente a 100\,\%. Se comprobaron 36/36 elementos: propósito, entrada, operación, salida, control y medida por etapa. Las medidas se definen en la Tabla~\ref{tab:medidas-proceso} y las incidencias en la Tabla~\ref{tab:incidencias-proceso}.
+
+La directora emitió un dictamen académico favorable para OE2 y sugirió facilitar la consulta de las medidas. El Capítulo~\ref{cap:proceso} incorpora las referencias desde cada etapa a su medida correspondiente. Las observaciones sobre OE1 y OE2 fueron documentales y no requirieron volver a ejecutar el prototipo ni repetir la evaluación.
 
 \subsection{Medidas observadas en la ejecución conservada}
 
 La revisión de la ejecución original de T1 incluyó 24 RF, 19 RNF y 20 HU. Se revalidaron las citas contra la evidencia recuperada por cada agente y las relaciones contra los artefactos previos permitidos por el contrato. Las firmas y los puntos de control permitieron vincular los 135 fragmentos documentales con los ocho lotes de definición. Tras confirmar el perfil y las decisiones del proyecto, se incorporaron las 18 unidades \codigo{USR-DEF-*}. La Tabla~\ref{tab:medidas-oe2-observadas} distingue lo que se comprobó en la especificación de lo que se verificó en los registros de T1.
 
-\begin{table}[H]
-\centering
+\begingroup
 \small
 \setstretch{1.06}
 \setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{4.8cm}p{2.9cm}>{\RaggedRight\arraybackslash}p{5.9cm}}
 \caption[Indicadores de especificación y registros del proceso]{Indicadores de especificación y registros del proceso. Separa los indicadores documentales de los obtenidos en la corrida T1. El esquema admitió 63 de 63 artefactos y ninguna de las 56 relaciones apuntó a un destino inexistente; esas comprobaciones no avalan su significado. La temperatura solicitada se verificó en el código, no en la telemetría.}
-\label{tab:medidas-oe2-observadas}
-\begin{tabular}{>{\RaggedRight\arraybackslash}p{4.8cm}p{2.9cm}>{\RaggedRight\arraybackslash}p{5.9cm}}
+\label{tab:medidas-oe2-observadas}\\
   \toprule
   Indicador & Valor & Base de comprobación \\
   \midrule
+  \endfirsthead
+  \multicolumn{3}{@{}l}{\footnotesize\emph{Tabla \thetable\ (continuación)}}\\
+  \toprule
+  Indicador & Valor & Base de comprobación \\
+  \midrule
+  \endhead
+  \midrule
+  \endfoot
+  \bottomrule
+  \multicolumn{3}{@{}l}{\footnotesize\emph{Fuente:} Elaboración propia a partir de la revisión de los registros de T1.}\\
+  \endlastfoot
   Etapas especificadas & 6/6 (100\,\%) & Seis elementos documentales por etapa, 36/36. \\
   \separarFila
   Fragmentos con ID único y fuente registrada & 135/135 (100\,\%) & Catálogo de fragmentos documentales de T1. \\
@@ -56,10 +70,8 @@ La revisión de la ejecución original de T1 incluyó 24 RF, 19 RNF y 20 HU. Se 
   Conformidad formal de HU & 20/20 (100\,\%) & Patrón mínimo y criterios de aceptación no vacíos. \\
   \separarFila
   Registro directo de configuración & 25/26 (96,15\,\%) & Meta: 100\,\%. La temperatura solicitada no quedó en la telemetría. \\
-  \bottomrule
-\end{tabular}
-  \fuenteFigura{Elaboración propia a partir de la revisión de los registros de T1.}
-\end{table}
+\end{longtable}
+\endgroup
 
 La consulta completa se reconstruye con el nombre y dominio del proyecto, la consulta especializada conservada y la plantilla del código. No se contabilizan las peticiones internas de Jev como recuperaciones adicionales. El informe determinista recalculado coincide con el original. Señaló 14/24 RF por el comprobador EARS, 19/19 RNF con algún campo de medición pendiente, 63/63 prioridades no definidas y dos pares de posible duplicación cruzada. Los 43 RF y RNF conservaron criterios de verificación. Estas observaciones se mantienen en la salida evaluada; la conformidad del esquema no las elimina ni acredita calidad semántica.
 
@@ -260,6 +272,8 @@ Las 415 notas corresponden a la evaluación de las fichas de un mismo caso en un
 
 La Tabla~\ref{tab:oe4-humano-llm} contrasta la corrida conservada del juez con cada uno de los revisores. Las 83 fichas se emparejaron por identificador y criterio; no se generaron nuevas puntuaciones. T1 aporta 63 de las 83 fichas, por lo que el resultado agregado describe el inventario evaluado, no un promedio equilibrado entre procedimientos.
 
+La rúbrica fue la misma, pero la consulta de evidencia no fue idéntica. Los revisores humanos disponían del catálogo completo y de las fuentes originales para consultarlos según lo necesitaran; al puntuar fichas, el modelo recibió un contexto seleccionado para cada lote. Por ello, los coeficientes de esta tabla describen la concordancia de dos modos de revisión distintos y no se interpretan como acuerdo entre expertos.
+
 \begin{table}[!htb]
   \centering\small
   \caption[Concordancia exploratoria entre cada revisor y el juez LLM]{Concordancia exploratoria entre cada revisor y el juez LLM sobre las mismas 83 fichas. En coherencia, el LLM coincidió más a menudo con E04 que con E02. Ningún coeficiente de la tabla supera 0,203; los resultados no sustituyen el acuerdo entre revisores humanos.}
@@ -294,7 +308,9 @@ El informe humano de E04 añadió dos ejemplos contrastados con los artefactos c
 
 La ejecución en SIGSAT muestra que se pudo generar RF, RNF e historias de usuario y conservar enlaces inspeccionables a sus fuentes. La contribución frente a los antecedentes revisados no es usar varios agentes por sí solo: MARE ya emplea agentes para producir artefactos y TraceLLM evalúa enlaces entre artefactos existentes \cite{mare2024,tracellm2026}. Lo que se examinó aquí fue cómo conservar la procedencia a nivel de fragmento durante la generación a partir de fuentes heterogéneas. Los estudios no se compararon bajo un mismo protocolo, por lo que el resultado no establece una ventaja frente a ellos.
 
-Para PI1 y PI3, los dos revisores coincidieron en valorar mejor la completitud individual y la completitud del conjunto de T1, pero no coincidieron en el sentido de la coherencia con el alcance. La dispersión de las notas y el acuerdo observado delimitan esa conclusión al caso estudiado. En PI2, la cobertura formal del 100\,\% solo indica que las citas apuntaron a identificadores existentes; las puntuaciones y los ejemplos muestran que algunos pasajes no respaldaron la ficha. Para PI3, los tiempos de producción no permiten comparar esfuerzo de extremo a extremo. En PI4, los ejemplos de reapertura, pausas, asignación y duplicación ilustran correcciones que requieren contrastar la regla con la fuente o la decisión confirmada.
+En PI1, la coincidencia más clara se dio en la completitud: los dos revisores valoraron mejor a T1 tanto por ficha como por conjunto. En coherencia por ficha, E02 asignó una mediana de 4 a T1 frente a 3 a M0; E04 dio 4 a ambos. En verificabilidad, E02 asignó 3 a T1 frente a 1 a M0, mientras que E04 volvió a dar 4 a ambos (Tabla~\ref{tab:juicio-humano-oe4}). Así, en estas dos dimensiones la mejora apareció en una valoración, pero no en la otra.
+
+En PI2, el 100\,\% de cobertura formal indica que todas las fichas citaron evidencia localizable. No mide si el pasaje citado respalda la ficha; las valoraciones y los ejemplos de error muestran que no siempre fue así. En PI3, el contraste fue favorable a T1 en completitud y consistencia global según ambos revisores, pero sus valoraciones de coherencia con el alcance favorecieron a conjuntos distintos. Los tiempos registrados no permiten estimar una diferencia de esfuerzo de extremo a extremo. Para PI4, los casos de reapertura, pausas, asignación y duplicación muestran dónde el analista necesita volver a la fuente o a la decisión confirmada antes de aceptar un artefacto.
 
 La generación secuencial permite que una interpretación equivocada en un RF condicione un RNF o una HU posterior, aunque el RF no se use como evidencia documental. Los ejemplos observados no permiten distinguir si un defecto se originó en un artefacto anterior, en la interpretación de una fuente común o durante la generación de la ficha. La validez de los enlaces y el cumplimiento del esquema JSON tampoco descartan esa propagación.
 

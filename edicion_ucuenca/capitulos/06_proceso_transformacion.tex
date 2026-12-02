@@ -37,7 +37,7 @@ Inmediatamente después se ejecutan la segmentación y la indexación descritas 
 
 El agente de definición recorre todos los fragmentos documentales. Para no enviar el corpus completo en una sola solicitud, agrupa los fragmentos en lotes de hasta 18\,000 caracteres y procesa hasta tres lotes en paralelo. Cada lote produce hallazgos e incertidumbres clasificados por dimensión y acompañados por sus identificadores de evidencia.
 
-Antes de la síntesis global se ejecuta una consolidación local y determinista. El procedimiento normaliza mayúsculas, puntuación y espacios, y solo fusiona textos equivalentes pertenecientes a la misma dimensión; cuando encuentra una coincidencia, conserva un único hallazgo y reúne sus citas. Las formulaciones diferentes y las contradicciones permanecen separadas. Esta estrategia es deliberadamente conservadora: reduce repeticiones exactas sin introducir otra decisión generativa ni arriesgar la pérdida de evidencia. La integración semántica posterior corresponde al LLM de síntesis, que construye el perfil provisional y formula preguntas únicamente para ausencias, baja confianza, contradicciones o decisiones relevantes.
+Antes de la síntesis global se ejecuta una consolidación local y determinista. El procedimiento normaliza mayúsculas, puntuación y espacios dentro de cada dimensión y categoría. Si la clave normalizada coincide, conserva un solo texto y reúne las citas del grupo; si difiere, conserva las formulaciones por separado. El control reduce repeticiones sin intentar fusionar paráfrasis o resolver contradicciones. El LLM de síntesis construye después el perfil provisional y formula preguntas sobre vacíos, incertidumbres, contradicciones o decisiones relevantes.
 
 El usuario revisa el perfil y responde las aclaraciones obligatorias. Al confirmar, sus respuestas se persisten e indexan como fragmentos \codigo{USR-DEF-*}.
 
@@ -61,9 +61,11 @@ La confirmación habilita la generación para esa versión del corpus. Los agent
 
 \textbf{Control.} Debe existir al menos un fragmento utilizable y sus IDs deben ser únicos dentro del proyecto.
 
+\textbf{Medida.} Proporción de fragmentos con ID único y fuente existente (Tabla~\ref{tab:medidas-proceso}, fila «Segmentación»).
+
 \subsection{Etapa 2: recuperación contextual}
 
-\textbf{Objetivo.} Seleccionar evidencia pertinente para cada agente sin depender del orden de carga ni enviar indiscriminadamente todo el corpus.
+\textbf{Objetivo.} Seleccionar evidencia según la consulta de cada agente, en lugar de enviar los primeros fragmentos o el corpus completo.
 
 \textbf{Entrada.} Fragmentos documentales y de definición, metadatos del proyecto y consulta especializada del agente.
 
@@ -74,6 +76,8 @@ La confirmación habilita la generación para esa versión del corpus. Los agent
 \textbf{Salida.} Lista ordenada de IDs, puntuaciones o posiciones y texto suministrado al agente.
 
 \textbf{Control.} Los IDs recuperados deben pertenecer al proyecto; la colección vectorial se versiona por modelo y prefijos. Cuando se utiliza Jev, se registran para cada candidato su posición RRF, probabilidades devueltas, posición final y selección, además del proveedor, modelo, intentos, latencia, tokens y costo informado. Un fallo se comunica explícitamente y no activa otro reranker de manera silenciosa.
+
+\textbf{Medida.} Proporción de llamadas de recuperación con consulta reproducible, configuración e IDs registrados (Tabla~\ref{tab:medidas-proceso}, fila «Recuperación auditable»).
 
 \subsection{Etapa 3: generación estructurada}
 
@@ -89,6 +93,8 @@ La confirmación habilita la generación para esa versión del corpus. Los agent
 
 \textbf{Control.} La respuesta debe satisfacer el esquema y citar únicamente fragmentos permitidos. Una prioridad sin procedencia queda como \emph{No definida}. Si el número de artefactos supera el máximo elegido, se descarta el exceso y se registra el evento. Al completar cada tipo se guardan artefactos, recuperación y telemetría. Si el proceso se interrumpe, se reanuda desde el primer tipo pendiente con los límites y la configuración originales. Si se agotan los intentos de validación, se conserva el motivo del último rechazo.
 
+\textbf{Medida.} Proporción de artefactos persistidos que cumplen el esquema y solo apuntan a destinos permitidos (Tabla~\ref{tab:medidas-proceso}, fila «Esquema y contexto permitido»).
+
 \subsection{Etapa 4: construcción de trazabilidad}
 
 \textbf{Objetivo.} Hacer inspeccionable la procedencia y la correspondencia interna.
@@ -103,17 +109,21 @@ La confirmación habilita la generación para esa versión del corpus. Los agent
 
 \textbf{Control.} Se comprueban pertenencia y existencia de los destinos. Las citas documentales y las relaciones entre artefactos no son intercambiables; la pertinencia del enlace requiere revisión humana.
 
+\textbf{Medidas.} Proporción de artefactos con al menos una cita válida, proporción con citas inválidas y proporción de relaciones que apuntan a destinos inexistentes (Tabla~\ref{tab:medidas-proceso}, filas «Cobertura de trazabilidad», «Integridad de citas» e «Integridad de relaciones»).
+
 \subsection{Etapa 5: validación estructural}
 
 \textbf{Objetivo.} Comprobar los contratos antes de la evaluación experta.
 
 \textbf{Entrada.} Artefactos, contratos por tipo y catálogo vigente de fragmentos.
 
-\textbf{Operación.} Se identifican citas o relaciones ausentes e inexistentes, valores no permitidos, RF que no cumplen el patrón EARS declarado, RF o RNF sin criterio de verificación, RNF con datos de medición pendientes, prioridades sin procedencia, HU sin estructura mínima y HU sin criterios de aceptación. Parte de estas restricciones se aplica al recibir la salida del LLM y parte se consolida en el reporte del proyecto. Las ausencias producen observaciones para revisión y no provocan que el sistema invente información.
+\textbf{Operación.} Se identifican citas ausentes o con destino inexistente y relaciones declaradas con destino inexistente. Las demás reglas comprueban valores permitidos, patrón EARS de los RF, criterios de verificación de RF y RNF, datos de medición de RNF, procedencia de las prioridades y estructura y criterios de aceptación de las HU. Parte de estas restricciones se aplica al recibir la salida del LLM y parte se consolida en el reporte del proyecto. El reporte deja las ausencias como observaciones; no agrega contenido para suplirlas.
 
 \textbf{Salida.} Resultado general y observaciones asociadas con cada artefacto. El informe no lo modifica automáticamente.
 
 \textbf{Control.} Un incumplimiento del esquema se rechaza o se reintenta al recibir la respuesta; un defecto detectado por el reporte se mantiene como observación identificable para revisión. La conformidad estructural no acredita corrección del contenido.
+
+\textbf{Medida.} Proporción de artefactos incluidos en el informe de validación (Tabla~\ref{tab:medidas-proceso}, fila «Cobertura del informe de validación»).
 
 \subsection{Etapa 6: verificación de consistencia}
 
@@ -128,6 +138,8 @@ La confirmación habilita la generación para esa versión del corpus. Los agent
 \textbf{Salida.} Pares candidatos, puntuación, motivo y observaciones. Ninguna alerta fusiona, reclasifica o descarta un artefacto.
 
 \textbf{Control.} El analista inspecciona los pares y la evidencia antes de decidir un cambio. La ausencia de alertas no garantiza ausencia de contradicciones semánticas, que se examinan en la revisión del conjunto.
+
+\textbf{Medida.} Proporción de pares señalados como posibles duplicados que registran ambos IDs, motivo y similitud de Jaccard; no aplica si no se señala ningún par (Tabla~\ref{tab:medidas-proceso}, fila «Documentación de alertas de duplicación»).
 
 \section{Control posterior: revisión y exportación}
 
@@ -186,4 +198,4 @@ Para concretar el denominador del registro de configuración se definió retrosp
 
 \section{Verificación del objetivo específico 2}
 
-El objetivo 2 se considera desarrollado cuando sus seis etapas disponen de propósito, entrada, operación, salida, control y medida; se especifica el tratamiento de errores; la definición previa y revisión posterior tienen límites claros; y los contratos permiten seguir la procedencia. La Tabla~\ref{tab:verificacion-oe2} presenta la revisión técnica de suficiencia y continuidad; queda pendiente su comprobación académica. Las medidas de la ejecución conservada ilustran la aplicación del proceso, sin sustituir la revisión de la especificación, la aceptación del prototipo ni la evaluación semántica de OE4. Un denominador vacío se reporta como no aplicable o no calculable, nunca como cumplimiento automático.
+El objetivo 2 se considera desarrollado cuando sus seis etapas disponen de propósito, entrada, operación, salida, control y medida; se especifica el tratamiento de errores; la definición previa y revisión posterior tienen límites claros; y los contratos permiten seguir la procedencia. La Tabla~\ref{tab:verificacion-oe2} presenta la revisión técnica de suficiencia y continuidad. La directora emitió un dictamen académico favorable y sugirió vincular las medidas con cada etapa para facilitar su consulta. Las medidas de la ejecución conservada ilustran la aplicación del proceso, sin sustituir la revisión de la especificación, la aceptación del prototipo ni la evaluación semántica de OE4. Un denominador vacío se reporta como no aplicable o no calculable, nunca como cumplimiento automático.

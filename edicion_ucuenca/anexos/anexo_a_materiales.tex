@@ -4,10 +4,10 @@
 
 \section{Inventario}
 
-La entrega reproducible deberá incluir:
+El inventario siguiente identifica los materiales del estudio y sus respaldos. El código de T1 se enlaza a una versión fija; los registros con información de los evaluadores permanecen reservados.
 
 \begin{itemize}
-  \item corpus experimental SIGSAT-1.0, inventario, manifiesto y huellas de las 16 fuentes;
+  \item corpus SIGSAT-1.0, inventario y huellas de las 16 fuentes (Anexo~\ref{anexo:construccion-corpus});
   \item catálogo congelado de 135 fragmentos y reporte de validación técnica;
   \item perfil y respuestas de definición confirmadas;
   \item guía de elaboración de RF, RNF e historias;
@@ -16,7 +16,7 @@ La entrega reproducible deberá incluir:
   \item \emph{prompts} y parámetros congelados;
   \item registros de recuperación, puntos de control, artefactos, versiones, trazabilidad, validación y auditoría Jev cuando corresponda;
   \item rúbrica e instrucciones para expertos;
-  \item calificaciones humanas originales y, cuando corresponda, estimación del acuerdo y registro de adjudicaciones; y
+  \item calificaciones humanas originales y cálculo de acuerdo a partir de las devoluciones completas; y
   \item hojas o scripts empleados para calcular medidas.
 \end{itemize}
 
@@ -32,7 +32,12 @@ La revisión bibliográfica local dispone de tres registros conservados en los m
 
 El protocolo distingue expresamente la auditoría local ejecutada de las búsquedas externas previstas; no sustituye una bitácora de consultas ya realizadas.
 
-Para el cierre de OE1 y OE2 se conservarán las matrices de las Tablas~\ref{tab:verificacion-oe1} y~\ref{tab:verificacion-oe2} con sus dictámenes, identificación y función del revisor, fecha, versión, observaciones y evidencia de corrección. La revisión de estas especificaciones se distinguirá de las pruebas de aceptación de OE3 y de las calificaciones de calidad de OE4.
+Las Tablas~\ref{tab:verificacion-oe1} y~\ref{tab:verificacion-oe2} registran los resultados de la revisión técnica. El dictamen favorable de la directora se documenta por separado en el Capítulo~\ref{cap:evaluacion}, junto con las observaciones y los apartados donde se atendieron. La revisión de estas especificaciones no equivale a las pruebas de aceptación de OE3 ni al juicio experto de OE4.
+
+\subsection{Registros de aceptación funcional}
+\label{sec:registros-oe3}
+
+La Tabla~\ref{tab:resultados-pruebas} resume AT01--AT24. El material conservado de OE3 incluye \codigo{Resultados_aceptacion_OE3.md}, que vincula cada caso con su evidencia, \codigo{resultados_oe3.json}, con las pruebas controladas, y \codigo{evidencia_navegador/resultados_navegador.json}, con el recorrido en Docker. La corrección de persistencia comprobada en AT15 corresponde al \href{https://github.com/JhustynC/reqlab/commit/4357fef248fe19f81985b47c96d25c493e6ecb44}{commit posterior \texttt{4357fef}}; no forma parte de la versión ni de las salidas conservadas de T1.
 
 \subsection{Registros del juez LLM}
 \label{sec:registros-juez-llm}
@@ -58,7 +63,3 @@ Cada corrida evaluada deberá identificar como mínimo el corpus y sus huellas, 
 El repositorio \href{https://github.com/JhustynC/reqlab}{\textcolor{enlaceUcuenca}{\underline{ReqLab en GitHub}}} contiene el código y las instrucciones de instalación. La \href{https://github.com/JhustynC/reqlab/tree/0ab8046fe622b313dfc5377aacf86477d553406c}{\textcolor{enlaceUcuenca}{\underline{versión fija \texttt{0ab8046}}}} identifica el código evaluado sin depender de los cambios posteriores de la rama.
 
 T1 se ejecutó sobre el commit base \codigo{cb060ac} con un parche local en \codigo{agents.py}, \codigo{llm_schemas.py} y \codigo{test_rag_improvements.py}. Ese parche se incorporó posteriormente en \codigo{0ab8046}, que solo modifica esos tres archivos respecto al commit base. Se verificó que el contenido de los 73 archivos del inventario histórico coincide con el de esa versión al normalizar los finales de línea. El enlace identifica el código de T1; una nueva ejecución no garantiza obtener los mismos artefactos.
-
-\section{Procedencia de las fuentes experimentales}
-
-Los diálogos, registros y cifras operativas de SIGSAT simulan un escenario de trabajo; no son observaciones de una organización ni testimonios de participantes reales. La Resolución SPDP-SPD-2025-0006-R se conserva como fuente pública original, con procedencia y huella documentadas. El Anexo~\ref{anexo:construccion-corpus} documenta el paso del caso inicial al corpus evaluado, el encargo recuperado y los controles de las entradas.

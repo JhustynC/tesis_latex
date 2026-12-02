@@ -2,7 +2,7 @@
 
 Esta carpeta contiene una copia de trabajo independiente del manuscrito con formato UCuenca. El punto de entrada es **main.tex**. Los capítulos originales y su PDF permanecen fuera de esta carpeta. Desde ahora, aplicar a esta edición las correcciones destinadas al depósito, evitando editar las dos copias en paralelo.
 
-Para continuar en otra computadora, empieza por la [guía de continuidad](../CONTINUIDAD_TESIS.md). Resume el cierre de OE4, qué resultados sostienen las conclusiones y los pendientes de revisión.
+Para continuar en otra computadora, empieza por la [guía de continuidad](../CONTINUIDAD_TESIS.md). La [guía de lectura y defensa](../GUIA_LECTURA_DEFENSA.md) indica qué leer primero y cómo localizar las decisiones y evidencias de cada objetivo.
 
 ## Compilar el PDF
 
@@ -42,11 +42,18 @@ Resultado: **build/main.pdf**. Antes de enviar, comprueba que la Introducción, 
 - Vistas simplificadas en el cuerpo y vista integral apaisada en el Anexo B. Las tablas de respaldo técnico están en el Anexo D. El capítulo de implementación muestra la definición y la trazabilidad del prototipo, con capturas complementarias en el Anexo E. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
 - El capítulo 8 presenta las dos evaluaciones humanas completas, el acuerdo por criterio y la lectura cualitativa de ejemplos. El anexo D contiene las medianas por tipo de ficha. La revisión exploratoria con LLM se informa aparte. Los formularios, el informe identificativo y la clave no están en esta carpeta.
 
+## Revisión del 2 de diciembre de 2026
+
+- La Tabla 9.1 enlaza las evidencias de cada objetivo; el Anexo A identifica los registros de aceptación funcional y la corrección posterior de AT15, por separado de T1. La discusión explicita la diferencia entre revisores en verificabilidad y aclara el alcance de la medición del esfuerzo.
+- La declaración de uso de IA en metodología distingue la asistencia a la redacción y tareas de implementación de los usos experimentales. Se conservan los datos de M0 y T1 y las valoraciones originales. Los informes externos de revisión no se publican con el manuscrito.
+- El PDF comprobado tiene 92 páginas. La aceptación funcional quedó integrada en la p. 58; los índices y los enlaces internos se verificaron después de recompilar. El PDF se genera localmente y no forma parte del repositorio.
+
 ## Revisión del 1 de diciembre de 2026
 
+- Se incorporó el dictamen académico favorable de OE1 y OE2 y las observaciones de la directora sobre arquitectura, proceso, redacción y conclusiones. No se volvieron a ejecutar el prototipo ni la evaluación.
 - El [marco teórico](capitulos/03_marco_teorico.tex) incorpora el fundamento del juez LLM con referencias a Zheng et al. y Liu et al. La [metodología](capitulos/04_metodologia.tex) distingue la aplicación de la rúbrica por ficha y por conjunto. El [Anexo A](anexos/anexo_a_materiales.tex) identifica el protocolo, el programa, las huellas y las respuestas que respaldan las tablas 8.6 y 8.7 del capítulo de resultados.
 - La [configuración institucional](configuracion.tex) centra los títulos de capítulo, añade puntos guía a las entradas principales y reserva espacio para la numeración larga. El [índice de contenido](main.tex) enlaza los índices de figuras y tablas. Los [preliminares](preliminares.tex) dejan una línea en blanco antes de las palabras clave en español e inglés.
-- La rúbrica 4.6 mantiene sus ocho criterios en una sola página con celdas alineadas a la izquierda. La compilación de referencia tiene 91 páginas. Se comprobó la correspondencia de las entradas de los tres índices con las páginas del PDF.
+- La rúbrica 4.6 mantiene sus ocho criterios en una sola página con celdas alineadas a la izquierda. Verifica los índices después de cada revisión que cambie la paginación.
 
 ## Revisión del 26 de noviembre de 2026
 
@@ -72,7 +79,7 @@ La versión actual incorpora la revisión editorial de los capítulos, los diagr
 
 1. Confirmar el nombre administrativo de carrera, el rol que debe figurar en portada y la fecha de portada en `datos_tesis.tex`. La fecha actual es la de la revisión de trabajo, no la fecha de depósito. Usar la misma fecha en las cláusulas.
 2. Conservar intactos los formularios originales, el informe y la clave. Hasta que termine cualquier revisión adicional, enviar al evaluador solo su paquete ciego, no el manuscrito con resultados.
-3. Confirmar cualquier revisión académica de OE1/OE2 antes de declarar concluido ese trámite.
+3. Conservar por separado el dictamen favorable de OE1/OE2 y los registros de revisión técnica. Atender las observaciones adicionales de la revisión general del manuscrito, si las hay.
 4. Cotejar el PDF final con las guías institucionales y enviar las cláusulas firmadas en el archivo aparte indicado por Biblioteca. No entregar la carpeta de evidencias privadas.
 5. Confirmar con la carrera si admite la vista integral B.5 apaisada y qué estilo bibliográfico corresponde. Si exige IEEE, ordenar las referencias por primera cita. Los agradecimientos son opcionales según la guía general.
 
