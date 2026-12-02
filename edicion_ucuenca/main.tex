@@ -8,11 +8,12 @@
 \pagenumbering{arabic}
 \input{preliminares}
 
-\tableofcontents
-\clearpage
-\listoffigures
-\clearpage
-\listoftables
+\begingroup
+  \setlength{\parskip}{1.5pt}
+  \tableofcontents
+\endgroup
+\indiceComplementario{\listfigurename}{lof}
+\indiceComplementario{\listtablename}{lot}
 \clearpage
 
 \include{capitulos/01_introduccion}
