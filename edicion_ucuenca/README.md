@@ -42,6 +42,12 @@ Resultado: **build/main.pdf**. Antes de enviar, comprueba que la Introducción, 
 - Vistas simplificadas en el cuerpo y vista integral apaisada en el Anexo B. Las tablas de respaldo técnico están en el Anexo D. El capítulo de implementación muestra la definición y la trazabilidad del prototipo, con capturas complementarias en el Anexo E. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
 - El capítulo 8 presenta las dos evaluaciones humanas completas, el acuerdo por criterio y la lectura cualitativa de ejemplos. El anexo D contiene las medianas por tipo de ficha. La revisión exploratoria con LLM se informa aparte. Los formularios, el informe identificativo y la clave no están en esta carpeta.
 
+## Revisión del 1 de diciembre de 2026
+
+- El [marco teórico](capitulos/03_marco_teorico.tex) incorpora el fundamento del juez LLM con referencias a Zheng et al. y Liu et al. La [metodología](capitulos/04_metodologia.tex) distingue la aplicación de la rúbrica por ficha y por conjunto. El [Anexo A](anexos/anexo_a_materiales.tex) identifica el protocolo, el programa, las huellas y las respuestas que respaldan las tablas 8.6 y 8.7 del capítulo de resultados.
+- La [configuración institucional](configuracion.tex) centra los títulos de capítulo, añade puntos guía a las entradas principales y reserva espacio para la numeración larga. El [índice de contenido](main.tex) enlaza los índices de figuras y tablas. Los [preliminares](preliminares.tex) dejan una línea en blanco antes de las palabras clave en español e inglés.
+- La rúbrica 4.6 mantiene sus ocho criterios en una sola página con celdas alineadas a la izquierda. La compilación de referencia tiene 91 páginas. Se comprobó la correspondencia de las entradas de los tres índices con las páginas del PDF.
+
 ## Revisión del 26 de noviembre de 2026
 
 Trabaja en la carpeta **edicion_ucuenca** después de sincronizar la rama **main**. El PDF se genera en **edicion_ucuenca/build/main.pdf** siguiendo el procedimiento indicado arriba. El archivo compilado queda en **build/** y no se versiona; el repositorio contiene los archivos fuente y los recursos necesarios para reproducirlo.
