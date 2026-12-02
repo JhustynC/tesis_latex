@@ -220,9 +220,7 @@ Los coeficientes no respaldan tratar las notas de ambos revisores como intercamb
 \section{Evaluación documental complementaria mediante un LLM}
 \label{sec:resultados-juez-llm}
 
-Se aplicó el análisis documental complementario descrito en la Sección~\ref{sec:metodo-juez-llm}. A diferencia de las métricas de integridad, este análisis interpreta el contenido; a diferencia de la revisión humana, su resultado depende de una sola configuración del modelo.
-
-El 25 de noviembre de 2026 se realizó una revisión exploratoria adicional de las salidas congeladas con \codigo{gpt-6.2-sol}, configurado con esfuerzo de razonamiento medio. Se aplicaron los descriptores de la misma rúbrica ordinal de 1 a 4, en 12 sesiones aisladas, con códigos neutros y sin proporcionar las calificaciones humanas ni la correspondencia entre los conjuntos y sus procedimientos de producción. Se conservaron 415 calificaciones individuales (83 fichas por cinco criterios) y seis calificaciones globales (dos conjuntos por tres criterios). Las sesiones de conjunto recibieron el perfil, el catálogo de fragmentos y de aclaraciones confirmadas, y el texto extraído de las 16 fuentes. Los registros conservan las justificaciones y enlaces indicados por el modelo.
+El 25 de noviembre de 2026 se completó la corrida documentada en la Sección~\ref{sec:metodo-juez-llm}. Se aceptaron las respuestas de las 12 sesiones y se conservaron 415 valoraciones por ficha (83 fichas por cinco criterios) y seis valoraciones de conjunto (dos conjuntos por tres criterios). Todas las valoraciones recibieron una nota de 1 a 4. El registro incluye los fundamentos y las referencias indicadas por el modelo (Sección~\ref{sec:registros-juez-llm}).
 
 \begin{table}[H]
   \centering\small
@@ -251,12 +249,12 @@ El 25 de noviembre de 2026 se realizó una revisión exploratoria adicional de l
     Consistencia entre artefactos & 3 & 1 \\
     \bottomrule
   \end{tabularx}
-  \fuenteFigura{Elaboración propia a partir del registro de la ejecución complementaria descrita en esta sección.}
+  \fuenteFigura{Elaboración propia a partir de la corrida conservada del juez LLM (Sección~\ref{sec:registros-juez-llm}).}
 \end{table}
 
 Las medianas por ficha coinciden en cuatro criterios; el juez asignó a T1 una mediana mayor en pertinencia de la traza. En coherencia individual, una mediana de 4 para ambos métodos oculta una diferencia: el modelo asignó 1 a 11 de 63 fichas de T1 y a ninguna de las 20 de M0. A escala de conjunto, la revisión automatizada favoreció a M0 en coherencia y consistencia y calificó como insuficiente la completitud de ambos. Las puntuaciones globales no son promedios de las fichas, y ambos niveles se interpretan por separado.
 
-Se trata de un solo modelo y una sola ejecución sobre un caso. Aunque se ocultó el origen, el formato y el volumen de los conjuntos podían dar pistas. Las 415 calificaciones no son réplicas independientes y no se combinan con las humanas en un índice, una votación ni un coeficiente de acuerdo entre expertos. Esta revisión complementaria permite localizar discrepancias para inspección, no sustituir el juicio humano previsto.
+Las 415 notas corresponden a la evaluación de las fichas de un mismo caso en una única corrida. El análisis emplea esas valoraciones para localizar discrepancias y contrastarlas con las fuentes y las observaciones humanas.
 
 \section{Análisis comparativo}
 
@@ -279,7 +277,7 @@ La Tabla~\ref{tab:oe4-humano-llm} contrasta la corrida conservada del juez con c
     Pertinencia de la traza & \(-0{,}039\) & 45/83 & 0,169 & 41/83 \\
     \bottomrule
   \end{tabularx}
-  \fuenteFigura{Elaboración propia a partir de los formularios completos y la corrida conservada del juez LLM. Kappa ponderado lineal, redondeado a tres decimales.}
+  \fuenteFigura{Elaboración propia a partir de los formularios completos y la corrida conservada (Sección~\ref{sec:registros-juez-llm}). Kappa ponderado lineal, redondeado a tres decimales.}
 \end{table}
 
 La coincidencia exacta y el kappa no expresan lo mismo. En pertinencia de la traza, el LLM coincidió en más fichas con E02 que con E04 (45 frente a 41), pero el kappa fue menor al ajustar por la coincidencia esperada dadas las distribuciones de las notas y ponderar la distancia entre categorías. Ninguna medida permite decidir quién interpretó mejor la evidencia.
@@ -302,4 +300,4 @@ La generación secuencial permite que una interpretación equivocada en un RF co
 
 \section{Amenazas observadas}
 
-El caso principalmente sintético y la intervención del tesista en su construcción limitan la transferencia. Los conjuntos tienen tamaños diferentes y su presentación pudo dar pistas sobre su origen. Aunque se asignaron ambos órdenes, las dos devoluciones completas siguieron M0 antes de T1, por lo que no se descartan efectos de orden o fatiga. Hubo solo dos revisores completos y se declararon sus vínculos con el tesista; el acuerdo describe sus valoraciones sobre estas fichas, no la fiabilidad general de la rúbrica. El juez LLM depende de una sola corrida y del contexto de lectura. Se alcanzó el límite de generación en RF y no se aisló su efecto. Tampoco se dispuso de tiempos comparables de preparación, producción y revisión.
+El caso principalmente sintético y la intervención del tesista en su construcción limitan la transferencia. Los conjuntos tienen tamaños diferentes y su presentación pudo dar pistas sobre su origen. Aunque se asignaron ambos órdenes, las dos devoluciones completas siguieron M0 antes de T1, por lo que no se descartan efectos de orden o fatiga. Hubo solo dos revisores completos y se declararon sus vínculos con el tesista. El acuerdo caracteriza las valoraciones de esos revisores sobre las fichas de SIGSAT. En el caso del juez LLM, una única corrida y la variación de contexto entre lotes limitan las conclusiones sobre la estabilidad de sus notas. Se alcanzó el límite de generación en RF y no se aisló su efecto. Tampoco se dispuso de tiempos comparables de preparación, producción y revisión.

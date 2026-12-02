@@ -102,8 +102,16 @@ La trazabilidad permite establecer relaciones entre información de origen y art
 
 La separación evita utilizar una salida del modelo como si fuera fuente primaria. También distingue existencia y pertinencia: una cita puede identificar un fragmento real y aun así no respaldar la afirmación. El prototipo verifica automáticamente la existencia; los expertos examinan la pertinencia.
 
+\reservarEspacio{0.30\textheight}
 \section{Calidad y medición}
 
 La calidad de un requisito incluye propiedades como claridad, singularidad, verificabilidad, corrección, consistencia y trazabilidad \cite{iso29148}. La evaluación se divide en controles automáticos de forma, citas, relaciones, duplicación y campos obligatorios, y juicio experto sobre coherencia, completitud, pertinencia de la evidencia y calidad global.
 
 ISO/IEC/IEEE 15939:2017 orienta la definición de necesidades de información, medidas base, funciones de cálculo y criterios de interpretación \cite{iso15939}. Los umbrales heurísticos del prototipo son criterios configurables de esta investigación y no valores universales impuestos por la norma. La telemetría de latencia, tokens e intentos describe costo y reproducibilidad de la ejecución, pero no demuestra por sí sola calidad de los artefactos.
+
+\subsection{Evaluación mediante un modelo de lenguaje}
+\label{sec:fundamento-juez-llm}
+
+La evaluación mediante un modelo de lenguaje (\emph{LLM-as-a-judge}) emplea un LLM para emitir valoraciones sobre una salida. Zheng et al. distinguen, entre otras modalidades, la comparación entre dos salidas y la asignación de una puntuación a una salida individual \cite{zheng2023llmjudge}. En G-Eval, Liu et al. muestran cómo incorporar criterios explícitos en las instrucciones y recoger puntuaciones en un formato estructurado para tareas de generación de texto \cite{liu2023geval}.
+
+La consistencia de estas valoraciones depende de la tarea y del diseño de la evaluación. Zheng et al. observaron preferencias por respuestas más extensas y efectos del orden de presentación en comparaciones por pares \cite{zheng2023llmjudge}. Para evaluar requisitos, una valoración de coherencia o pertinencia debe poder contrastarse con las fuentes del proyecto. En esta investigación, el juez LLM apoya esa revisión documental al señalar posibles omisiones y contradicciones. La Sección~\ref{sec:metodo-juez-llm} especifica la rúbrica, la evidencia disponible y el alcance del contraste con las valoraciones humanas.

@@ -12,7 +12,7 @@ La Figura~\ref{fig:metodologia} sitúa esta comparación dentro del trabajo: la 
 
 \begin{figure}[H]
   \centering
-  \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. En la fase de ejecución comparativa, tanto el procedimiento manual (M0) como el multiagente (T1) parten de las mismas entradas. Las métricas y el juicio humano evalúan las salidas sin modificarlas.}
+  \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. El procedimiento manual (M0) y el multiagente (T1) parten de las mismas entradas. Las métricas automáticas, el juicio humano y la revisión complementaria con un LLM se aplican a las salidas congeladas.}
   \label{fig:metodologia}
   \includegraphics[width=0.97\linewidth]{tesis-metodologia.pdf}
   \fuenteFigura{Elaboración propia.}
@@ -156,7 +156,7 @@ M0 es la especificación que una analista elaboró manualmente según la guía, 
   \item \textbf{Definición del proceso:} especificar segmentación, recuperación, generación, trazabilidad, validación y consistencia, junto con sus entradas, salidas y controles.
   \item \textbf{Implementación:} completar y verificar el prototipo web, su API, persistencia y despliegue reproducible.
   \item \textbf{Ejecución comparativa:} producir M0 y ejecutar T1 con el corpus y la definición confirmada congelados.
-  \item \textbf{Evaluación y análisis:} aplicar métricas automáticas, juicio experto, análisis de errores y amenazas a la validez.
+  \item \textbf{Evaluación y análisis:} aplicar métricas automáticas y juicio experto, complementar la revisión con un LLM y analizar los errores y las amenazas a la validez.
 \end{enumerate}
 
 \section{Procedimiento experimental}
@@ -257,7 +257,9 @@ donde \(s_t\) es el valor sugerido y \(m_t\) el máximo seleccionable. La raíz 
 
 La versión \codigo{evidence-budget-v1} emplea coeficientes y topes propios del prototipo, no valores normativos. Para T1 se seleccionó un máximo de 24 por tipo antes de generar. El registro conserva la recomendación, la selección y las cantidades obtenidas. Alcanzar el máximo puede limitar la cobertura; quedar por debajo tampoco prueba completitud. La Tabla~\ref{tab:metricas-automaticas} informa la producción observada.
 
-\section{Juicio de expertos}
+\section{Evaluación mediante rúbrica}
+
+\subsection{Juicio de expertos}
 \label{sec:juicio-expertos}
 
 La evaluación de los conjuntos M0 y T1 se encomendó a tres profesionales con experiencia en análisis de software o ingeniería de requisitos. Los evaluadores no participaron ni en la elaboración manual de M0 ni en la generación de T1 con ReqLab. El formulario solicitó formación, experiencia, relación con el tesista, exposición previa, orden asignado y tiempo aproximado de revisión. Las calificaciones se registraron mediante códigos. De las tres revisiones, se recibieron dos devoluciones completas y un avance parcial.
@@ -307,13 +309,18 @@ Las instrucciones piden registrar puntuación y, para cada defecto u omisión, l
 El protocolo distingue el juicio individual del acuerdo entre evaluadores. Con un solo evaluador no se estima acuerdo. Para dos evaluadores con datos completos, el método previsto es kappa ponderado por criterio, con pesos lineales \(w_{ij}=1-|i-j|/3\) para las cuatro categorías ordinales \cite{cohen1968}. Con más evaluadores o datos faltantes, siempre que exista solapamiento suficiente entre calificaciones, el método previsto es alfa de Krippendorff ordinal \cite{hayes2007}. El acuerdo se calcula entre personas que califican las mismas unidades, no entre artefactos distintos de M0 y T1. A nivel de conjunto se prioriza describir las calificaciones y discrepancias porque solo hay dos conjuntos. Estos coeficientes describen la concordancia de los juicios, no la corrección de los artefactos; un valor indefinido o inestable no equivale a un acuerdo perfecto.
 
 \subsection{Revisión documental complementaria mediante un LLM}
-
 \label{sec:metodo-juez-llm}
-El análisis de OE4 distingue tres fuentes de evidencia: las métricas automáticas de estructura e integridad, el juicio humano con la rúbrica y una revisión documental complementaria con un modelo de lenguaje como evaluador (\emph{LLM-as-a-judge}). Esta tercera fuente se incorporó como análisis exploratorio después de congelar las salidas M0 y T1. No cambió las condiciones de producción, la rúbrica humana ni las salidas conservadas.
 
-El modelo recibió identificadores neutros y los descriptores de la rúbrica original, sin las calificaciones humanas ni la clave de correspondencia. Por ficha evaluó claridad, coherencia, completitud, verificabilidad y pertinencia de la traza utilizando las citas y la evidencia relacionada. Por conjunto evaluó coherencia, completitud y consistencia con el catálogo y el texto extraído de las fuentes comunes. Las medianas por ficha y las notas por conjunto se informan por separado.
+La revisión con un juez LLM se incorporó a OE4 después de congelar M0 y T1, con el propósito de localizar posibles omisiones y contradicciones. Se aplicaron los descriptores y la escala ordinal de 1 a 4 de la Tabla~\ref{tab:rubrica-expertos}. Se puntuó cada ficha y cada conjunto por separado, siguiendo la modalidad de calificación directa descrita en la Sección~\ref{sec:fundamento-juez-llm}. El programa sustituyó los identificadores de las fichas y sus referencias cruzadas por códigos neutros. El material enviado al modelo omitió las calificaciones humanas y la correspondencia entre cada conjunto y su procedimiento de origen.
 
-El propósito es localizar posibles omisiones o contradicciones que puedan contrastarse con las fuentes. Una corrida no constituye una nueva réplica ni sustituye a un experto. Como análisis exploratorio, se emparejaron las notas conservadas del LLM con las de cada revisor por identificador de ficha y criterio. Para cada par se calcularon el mismo kappa ponderado lineal y el número de coincidencias exactas. Este contraste no modifica el acuerdo entre humanos ni combina los tres juicios en una sola nota. Las puntuaciones globales de los dos conjuntos se compararon solo de forma descriptiva.
+\begin{itemize}
+  \item \textbf{Por ficha.} Se organizaron las 83 fichas en diez sesiones aisladas, con hasta nueve fichas por lote. Cada sesión recibió el perfil, las aclaraciones confirmadas, los fragmentos y textos de las fuentes citadas en el lote y las fichas enlazadas como contexto. El modelo calificó coherencia, completitud individual, claridad, verificabilidad y pertinencia de la traza. Para este último criterio, el respaldo se limitó a las citas consignadas en la propia ficha.
+  \item \textbf{Por conjunto.} Cada conjunto se evaluó en una sesión independiente con todas sus fichas, el perfil, el catálogo completo y el texto extraído de las 16 fuentes. El modelo examinó los ocho temas del perfil y asignó directamente las notas de coherencia con el alcance, completitud y consistencia.
+\end{itemize}
+
+La ejecución se realizó mediante Codex CLI con el modelo solicitado \codigo{gpt-6.2-sol} y esfuerzo de razonamiento medio. Cada nota debía incluir un fundamento y, cuando correspondiera, los identificadores de la evidencia utilizada. El programa comprobó cobertura, criterios, escala y referencias de las respuestas estructuradas. La comprobación del respaldo semántico requiere cotejar el fundamento con las fuentes. La Sección~\ref{sec:registros-juez-llm} identifica el protocolo, el programa y los registros de las sesiones.
+
+Las notas del LLM se emparejaron por ficha y criterio con las de cada revisor humano. Se calcularon por separado las coincidencias exactas y el kappa ponderado lineal \cite{cohen1968}. Estos dos cruces describen concordancia con el modelo. Las notas de conjunto se compararon de forma descriptiva y el acuerdo entre los revisores humanos se estimó con sus propias calificaciones.
 
 \section{Análisis de los datos}
 
@@ -343,7 +350,7 @@ El análisis es descriptivo: las fichas relacionadas no constituyen réplicas in
     \endlastfoot
     Validez interna & Ajustar parámetros o presupuestos después de observar los resultados finales. & Congelar corpus, definición, código, modelo, presupuestos, parámetros y \emph{prompts}. \\
   \separarFila
-    Validez de constructo & Confundir estructura válida con corrección semántica. & Separar controles automáticos de juicio experto. \\
+    Validez de constructo & Confundir estructura válida con corrección semántica. & Contrastar los hallazgos de contenido con la rúbrica y las fuentes. \\
   \separarFila
     Validez de conclusión & Pocos evaluadores o ejecuciones. & Describir las calificaciones y sus límites; estimar el acuerdo solo si hay juicios comparables. \\
   \separarFila
@@ -358,5 +365,7 @@ El análisis es descriptivo: las fichas relacionadas no constituyen réplicas in
     Propagación entre agentes & Una interpretación errónea de RF puede orientar RNF o HU. & Distinguir contexto generado de evidencia y revisar si las fuentes respaldan los artefactos relacionados. \\
 \end{longtable}
 \endgroup
+
+En la revisión con LLM, los códigos neutros ocultaron la procedencia declarada de las fichas. Su formato y el tamaño de los conjuntos seguían siendo visibles. La evidencia disponible también varió entre lotes, pues se seleccionó a partir de las fuentes citadas en cada uno. Con una sola corrida sobre SIGSAT, el análisis caracteriza las valoraciones de esa configuración y los hallazgos que se pudieron contrastar con las fuentes.
 
 Las quince fuentes construidas para SIGSAT son sintéticas y no contienen datos confidenciales. La fuente normativa es un documento público oficial y se utiliza como entrada del caso. Se conservaron las huellas de las fuentes, las respuestas de definición, la versión del código, la configuración, las salidas y las rúbricas.
