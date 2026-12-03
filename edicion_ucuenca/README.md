@@ -44,6 +44,11 @@ La bibliografía sigue el estilo IEEE y se mantiene en [referencias.tex](referen
 - Vistas simplificadas en el cuerpo y vista integral apaisada en el Anexo B. Las tablas de respaldo técnico están en el Anexo D. El capítulo de implementación muestra la definición y la trazabilidad del prototipo, con capturas complementarias en el Anexo E. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
 - El capítulo 8 presenta las dos evaluaciones humanas completas, el acuerdo por criterio y la lectura cualitativa de ejemplos. El anexo D contiene las medianas por tipo de ficha. La revisión exploratoria con LLM se informa aparte. Los formularios, el informe identificativo y la clave no están en esta carpeta.
 
+## Revisión del 3 de diciembre de 2026
+
+- La bibliografía IEEE sigue el orden de primera aparición. En el PDF de 92 páginas se verificó que la primera cita fuera `[1]` y que las 33 referencias aparecieran consecutivamente.
+- Las [vistas previas y el borrador de refuerzo editorial](../figuras_revision/resultados_oe4/README.md) están disponibles para decidir su incorporación. La guía señala las ubicaciones sugeridas, la fuente de los datos y el propósito de cada propuesta.
+
 ## Revisión del 2 de diciembre de 2026
 
 - La Tabla 9.1 enlaza las evidencias de cada objetivo; el Anexo A identifica los registros de aceptación funcional y la corrección posterior de AT15, por separado de T1. La discusión explicita la diferencia entre revisores en verificabilidad y aclara el alcance de la medición del esfuerzo.

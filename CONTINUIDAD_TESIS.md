@@ -6,7 +6,7 @@
 
 1. En el clon de `tesis_latex`, comprueba el estado con `git status --short --branch`. Si tienes cambios locales, revísalos antes de cambiar de rama o actualizar. En `main`, ejecuta `git pull --ff-only origin main`.
 2. Trabaja en [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex) y sigue las [instrucciones de compilación](edicion_ucuenca/README.md). El PDF se genera localmente en `edicion_ucuenca/build/main.pdf` tras estabilizar los índices y las referencias.
-3. Para continuar en otro chat, comparte esta guía y pide que lea los capítulos 3, 4, 8 y 9 y el Anexo A para retomar el juez LLM. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) reúne los recorridos, las decisiones y sus evidencias.
+3. Para continuar en otro chat, comparte esta guía y las [propuestas de figuras y redacción](figuras_revision/resultados_oe4/README.md). Para retomar el juez LLM, consulta los capítulos 3, 4, 8 y 9 y el Anexo A. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) reúne los recorridos, las decisiones y sus evidencias.
 4. El prototipo se desarrolla en la rama `integration/jev-rag-agents` del [repositorio ReqLab](https://github.com/JhustynC/reqlab). La revisión editorial se apoya en las salidas conservadas de T1.
 
 ## Cambios de esta revisión
@@ -44,6 +44,8 @@ La fuente de edición es el [capítulo 8](edicion_ucuenca/capitulos/08_evaluacio
 **Conclusión defendible:** ReqLab fue técnicamente viable en SIGSAT y ambos revisores humanos valoraron mejor la completitud de T1. No se observó una mejora uniforme en calidad ni se demostró superioridad general.
 
 ### Cómo revisar resultados, discusión y conclusiones
+
+Las [propuestas para el capítulo 8](figuras_revision/resultados_oe4/README.md) reúnen las gráficas de trazabilidad documental y completitud, un esquema opcional del caso de las pausas y un borrador para reforzar el texto. El tesista prefirió las barras agrupadas para la completitud. La selección de figuras y la redacción siguen pendientes de aprobación para incorporarlas a la edición institucional.
 
 | Qué revisar | Qué debe quedar visible |
 | --- | --- |
