@@ -1,6 +1,6 @@
 # Continuidad de la tesis ReqLab
 
-**Actualizado el 2 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
+**Actualizado el 3 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
 
 ## Retomar desde otra computadora
 
@@ -11,6 +11,7 @@
 
 ## Cambios de esta revisión
 
+- **Referencias IEEE.** La directora confirmó el estilo IEEE. Las 33 entradas se ordenaron según su primera cita y se cotejaron los datos de revistas, congresos y capítulos con los registros de publicación. Si las anotaciones del capítulo 1 introducen una cita nueva o cambian su ubicación, actualiza el orden en [referencias.tex](edicion_ucuenca/referencias/referencias.tex) y vuelve a compilar.
 - **Coherencia y evidencia.** El capítulo 8 responde explícitamente sobre coherencia por ficha y verificabilidad; los tiempos siguen siendo descriptivos y no comparables de extremo a extremo. La tabla de cumplimiento enlaza a la evidencia de cada objetivo y el Anexo A identifica los registros de OE3 y la corrección posterior a T1. La metodología diferencia el apoyo editorial y técnico de la IA de sus usos experimentales. No se volvieron a generar ni valorar los artefactos.
 - **Observaciones de la directora.** Se incorporaron sobre la edición institucional más reciente. El capítulo 5 justifica los controles no generativos y delimita la Figura 5.2; el capítulo 6 enlaza cada etapa con sus medidas. Los capítulos 8 y 9 distinguen el dictamen académico favorable de las cifras de revisión técnica. Se actualizaron la brecha, las conclusiones, las limitaciones y el trabajo futuro sin tocar los resultados ni las salidas de T1.
 - **Juez LLM.** El [marco teórico](edicion_ucuenca/capitulos/03_marco_teorico.tex) fundamenta el método con Zheng et al. y Liu et al. La [metodología](edicion_ucuenca/capitulos/04_metodologia.tex) documenta la rúbrica, la evidencia disponible por sesión y los límites de interpretación. El capítulo 8 enlaza las tablas 8.6 y 8.7 con el inventario del [Anexo A](edicion_ucuenca/anexos/anexo_a_materiales.tex). El capítulo 9 recoge la coincidencia en la omisión de la reapertura y la discrepancia en consistencia global.
@@ -61,7 +62,7 @@ La fuente de edición es el [capítulo 8](edicion_ucuenca/capitulos/08_evaluacio
 
 1. **Lectura del autor:** usar la [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) para revisar introducción, resultados, conclusiones, metodología y las decisiones técnicas. Verificar personalmente que el resumen, el abstract y la declaración de IA describan el trabajo realizado. Los informes de Turnitin disponibles corresponden a una versión anterior y se conservan fuera del repositorio; si se requiere un informe actualizado, asociarlo al PDF exacto enviado.
 2. **Revisión académica general:** el dictamen de OE1 y OE2 ya se recibió y sus observaciones se incorporaron. Atender únicamente los comentarios nuevos del manuscrito completo que se reciban; guardar el dictamen y el PDF anotado en el material privado.
-3. **Formato:** confirmar con la carrera los requisitos de entrega, el estilo bibliográfico y si admite la lámina B.5 apaisada. Si pide IEEE, verificar el orden por primera cita. La lámina está en la p. 79 de esta compilación; no cambiarla antes de recibir confirmación.
+3. **Revisión del capítulo 1 y formato:** atender las anotaciones de la directora sobre la justificación cuando llegue el PDF comentado. Confirmar con la carrera los demás requisitos de entrega y la admisión de la lámina B.5 apaisada.
 4. **Depósito:** verificar la denominación de carrera y del título, el rol en portada y la fecha oficial. Hacer coincidir los datos requeridos con las cláusulas, recompilar y revisar índices y enlaces. Entregar el PDF autorizado y tramitar las cláusulas por separado; no publicar los registros privados.
 
 No reabrir T1 ni modificar el prototipo para resolver observaciones editoriales. Si llega otra evaluación después del corte, conservar el original y decidir expresamente si se amplía el análisis; no mezclarla con las devoluciones anteriores sin documentarlo.

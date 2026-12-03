@@ -34,6 +34,8 @@ try {
 
 Resultado: **build/main.pdf**. Antes de enviar, comprueba que la Introducción, las figuras y las tablas aparecen en las páginas anunciadas por sus índices. No es necesario convertir el manuscrito a Word.
 
+La bibliografía sigue el estilo IEEE y se mantiene en [referencias.tex](referencias/referencias.tex). La numeración la determina el orden de los `\bibitem`. Después de añadir o mover una primera cita, reordena la entrada correspondiente, recompila y comprueba que la primera cita sea `[1]` y que las demás fuentes se incorporen consecutivamente.
+
 ## Qué quedó incorporado
 
 - Formato de Biblioteca: A4 vertical, márgenes de 2,54 cm, Arial 11, interlineado de 1,5, texto justificado y sin sangría. Portada, resumen bilingüe, marca, paginación continua y referencias antes de anexos.
@@ -81,7 +83,7 @@ La versión actual incorpora la revisión editorial de los capítulos, los diagr
 2. Conservar intactos los formularios originales, el informe y la clave. Hasta que termine cualquier revisión adicional, enviar al evaluador solo su paquete ciego, no el manuscrito con resultados.
 3. Conservar por separado el dictamen favorable de OE1/OE2 y los registros de revisión técnica. Atender las observaciones adicionales de la revisión general del manuscrito, si las hay.
 4. Cotejar el PDF final con las guías institucionales y enviar las cláusulas firmadas en el archivo aparte indicado por Biblioteca. No entregar la carpeta de evidencias privadas.
-5. Confirmar con la carrera si admite la vista integral B.5 apaisada y qué estilo bibliográfico corresponde. Si exige IEEE, ordenar las referencias por primera cita. Los agradecimientos son opcionales según la guía general.
+5. Confirmar con la carrera si admite la vista integral B.5 apaisada. Revisar el orden de las referencias IEEE si cambia el orden de las citas. Los agradecimientos son opcionales según la guía general.
 
 ## Código evaluado en T1
 
