@@ -2,7 +2,7 @@
 \chapter{Vistas de detalle de la arquitectura}
 \label{anexo:vistas-arquitectura}
 
-Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura-componentes} y la secuencia de la Figura~\ref{fig:orquestacion-resumida}. La vista integral reúne los componentes y las conexiones en una página apaisada.
+Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura-componentes} y la secuencia de la Figura~\ref{fig:orquestacion-resumida}. Los recuadros naranjas destacan el componente que se amplía o, en la vista integral, la coordinación y el registro de los resultados. El gris agrupa componentes. Una punta de flecha indica la dirección de la interacción; dos puntas indican intercambio. Las flechas naranjas indican contexto entregado por el orquestador y las grises discontinuas, acciones a solicitud o según configuración.
 
 \newcommand{\vistaArquitectura}[4]{%
   \begin{figure}[H]
@@ -27,7 +27,7 @@ Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura
 \setlength{\intextsep}{3pt}
 \begin{figure}[H]
   \centering
-  \caption[Vista integral de la arquitectura]{Vista integral de la arquitectura. Los artefactos se guardan sin requerir una revisión asistida. La exportación devuelve al usuario un documento generado a partir de esos registros; no constituye un almacén adicional.}
+  \caption[Vista integral de la arquitectura]{Vista integral de la arquitectura. Entre RF, RNF y HU, las flechas naranjas representan el contexto que entrega el orquestador, no llamadas directas entre agentes. Los artefactos se guardan sin requerir una revisión asistida; la exportación no constituye un almacén adicional.}
   \label{fig:anexo-arquitectura-integral}
   \includegraphics[width=0.90\linewidth,height=0.746\textheight,keepaspectratio]{tesis-arquitectura-integral.pdf}
   \fuenteFigura{Elaboración propia.}

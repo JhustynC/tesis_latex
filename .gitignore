@@ -1,4 +1,5 @@
 build/
+/output/
 /edicion_ucuenca/main.pdf
 __pycache__/
 *.aux

@@ -4,13 +4,15 @@
 
 \section{Alcance y procedimiento de revisión}
 
-Se realizó una revisión estructurada de una colección bibliográfica local de 47 documentos, disponible en la carpeta de referencias descargadas de la tesis. Se clasificaron los documentos, con lectura profunda de los trabajos directamente comparables y lectura dirigida de las fuentes de apoyo. Los términos \emph{requirements engineering}, \emph{large language model}, \emph{multi-agent}, RAG, \emph{traceability}, \emph{provenance}, \emph{unstructured documents} y \emph{user stories} orientaron la clasificación temática y el protocolo de actualización.
+La revisión partió de una colección bibliográfica previamente reunida de 47 documentos. Primero se clasificaron las fuentes por tema y por relación con la pregunta de revisión. Luego se examinaron en profundidad los antecedentes directamente comparables para registrar sus entradas, salidas, mecanismos de recuperación y trazabilidad, y formas de evaluación. Las fuentes de apoyo se leyeron de manera dirigida para documentar los fundamentos del estudio. Los términos \emph{requirements engineering}, \emph{large language model}, \emph{multi-agent}, RAG, \emph{traceability}, \emph{provenance}, \emph{unstructured documents} y \emph{user stories} orientaron la clasificación y el protocolo de actualización.
 
 La selección priorizó artículos revisados por pares, capítulos académicos, normas y páginas oficiales. Los preprints se conservaron cuando no se identificó una versión publicada. El registro de cobertura y la matriz comparativa permiten seguir las decisiones de inclusión y el uso de cada fuente. No se dispone de una bitácora que permita atribuir la obtención original de los 47 documentos a búsquedas ejecutadas en bases concretas; por ello, no se afirma que ese conjunto resulte de consultar sistemáticamente IEEE Xplore, ACM Digital Library, Scopus u otras bases. El protocolo propone consultarlas en la actualización, registrando fecha, cadena, resultados y exclusiones, pero esa propuesta no se contabiliza como búsqueda ya realizada. El Anexo~\ref{anexo:materiales} identifica los registros disponibles.
 
 La ventana de 2015 a julio de 2026 para NLP y trazabilidad concentra la comparación en técnicas recientes, sin excluir fundamentos anteriores. La ventana de 2020 a julio de 2026 para LLM y agentes delimita la evolución contemporánea de generación asistida; no establece una fecha de origen de estos enfoques. Los trabajos clásicos y normativos se incluyen sin límite inferior por su función conceptual. El corte de julio corresponde a la auditoría documentada, no a una afirmación de exhaustividad hasta la fecha de entrega; las incorporaciones posteriores se distinguen de ese conjunto inicial.
 
-\begin{table}[H]
+La Tabla~\ref{tab:criterios-revision} resume los criterios de selección y los campos de comparación.
+
+\begin{table}[!htb]
   \centering
   \caption[Criterios aplicados en la revisión del estado del arte]{Criterios aplicados en la revisión del estado del arte. Delimita qué estudios se consideraron y qué información se extrajo para comparar su aporte al problema de investigación.}
   \label{tab:criterios-revision}
@@ -91,7 +93,6 @@ La revisión incluyó el preprint de QUARE (arXiv:2603.11890). La referencia bib
 
 QUARE coordina agentes especializados y un orquestador, negocia atributos de calidad y emplea RAG normativo \cite{quare2026}. TraceLLM, por su parte, diseña y evalúa \emph{prompts} para recuperar enlaces entre artefactos existentes en varios \emph{benchmarks} \cite{tracellm2026}. El primero recupera normativa y el segundo aborda trazabilidad posterior; ninguno evalúa exactamente la conservación de procedencia durante la generación de RF, RNF e historias desde múltiples fuentes del mismo proyecto.
 
-\reservarEspacio{10\baselineskip}
 \section{Comparación de antecedentes directos}
 
 \begingroup
@@ -131,4 +132,4 @@ QUARE coordina agentes especializados y un orquestador, negocia atributos de cal
 
 Los antecedentes de la Tabla~\ref{tab:comparacion-antecedentes} ya muestran cómo repartir actividades de especificación entre agentes, recuperar información y establecer vínculos entre artefactos. Sin embargo, resuelven problemas distintos. MARE e iReDev generan artefactos a partir de descripciones del proyecto; QUARE incorpora recuperación de normativa; y TraceLLM busca vínculos entre artefactos ya existentes. En los trabajos comparados, queda abierta la evaluación conjunta de la generación de RF, RNF e historias de usuario a partir de fuentes heterogéneas de un mismo proyecto y de la conservación de su procedencia desde la generación.
 
-La tesis aborda esa combinación con agentes especializados, recuperación de fragmentos del proyecto y controles de trazabilidad que dejan observaciones para el analista. El aporte consiste en integrar estas técnicas en un mismo proceso y contrastar sus salidas con las de una elaboración manual que parte de las mismas entradas en SIGSAT.
+La distinción de ReqLab está en el tratamiento de la procedencia durante la transformación: cada generador recibe fragmentos recuperados para su tarea y puede consultar artefactos previos como contexto, pero los contratos reservan las citas para fragmentos documentales o decisiones confirmadas. Los controles verifican los destinos de las citas y relaciones, y dejan observaciones para el analista sin corregir el enunciado automáticamente. La comparación con una elaboración manual que parte de las mismas entradas examina el alcance de este diseño en SIGSAT.

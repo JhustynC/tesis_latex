@@ -12,7 +12,7 @@ La Figura~\ref{fig:metodologia} sitúa esta comparación dentro del trabajo: la 
 
 \begin{figure}[H]
   \centering
-  \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. El procedimiento manual (M0) y el multiagente (T1) parten de las mismas entradas. Las métricas automáticas, el juicio humano y la revisión complementaria con un LLM se aplican a las salidas congeladas.}
+  \caption[Fases metodológicas y relación entre diseño, implementación y evaluación]{Fases metodológicas y relación entre diseño, implementación y evaluación. El recuadro naranja destaca la ejecución comparativa: el procedimiento manual (M0) y el multiagente (T1) parten de las mismas entradas. Las métricas automáticas, el juicio humano y la revisión complementaria con un LLM se aplican a las salidas congeladas.}
   \label{fig:metodologia}
   \includegraphics[width=0.97\linewidth]{tesis-metodologia.pdf}
   \fuenteFigura{Elaboración propia.}
@@ -117,15 +117,21 @@ M0 es la especificación que una analista elaboró manualmente según la guía, 
 
 \section{Variables y controles}
 
-\begin{table}[H]
-  \centering
+La Tabla~\ref{tab:variables} especifica las variables y los controles de la comparación.
+
+\begingroup\small
+\begin{longtable}{@{}p{3cm}p{3.5cm}>{\RaggedRight\arraybackslash}p{8.7cm}@{}}
   \caption[Variables del estudio]{Variables del estudio. Identifica el procedimiento de producción como variable independiente, las dimensiones evaluadas como dependientes y las entradas y reglas comunes como controles.}
-  \label{tab:variables}
-  \small
-  \begin{tabularx}{\textwidth}{p{3.0cm}p{3.5cm}Y}
+  \label{tab:variables}\\
     \toprule
     Tipo & Variable & Operacionalización \\
     \midrule
+  \endfirsthead
+    \multicolumn{3}{@{}l@{}}{\footnotesize Tabla~\thetable\ (continuación)}\\
+    \toprule
+    Tipo & Variable & Operacionalización \\
+    \midrule
+  \endhead
     Independiente & Procedimiento de producción & M0 o T1. \\
   \separarFila
     Dependiente & Coherencia & Ausencia de contradicción interna y correspondencia comprensible entre elementos. \\
@@ -144,9 +150,9 @@ M0 es la especificación que una analista elaboró manualmente según la guía, 
   \separarFila
     Control & T1 & Versión de código, modelo, \emph{prompts}, recuperación, segmentación y umbrales congelados. \\
     \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+    \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.}\\
+\end{longtable}
+\endgroup
 
 \section{Fases de la investigación}
 

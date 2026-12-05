@@ -12,7 +12,7 @@ Ejecutar en esta carpeta, con XeLaTeX, xdvipdfmx y la fuente Arial disponibles. 
 $salida = Join-Path (Get-Location).Path 'build'
 $temporal = Join-Path $salida ('tex-' + [guid]::NewGuid().ToString('N').Substring(0,8))
 New-Item -ItemType Directory -Force -Path $temporal | Out-Null
-Copy-Item -LiteralPath main.tex,configuracion.tex,datos_tesis.tex,preliminares.tex,capitulos,anexos,figuras,referencias -Destination $temporal -Recurse -ErrorAction Stop
+Copy-Item -LiteralPath main.tex,configuracion.tex,datos_tesis.tex,preliminares.tex,paginas_personales.tex,capitulos,anexos,figuras,referencias -Destination $temporal -Recurse -ErrorAction Stop
 Push-Location -LiteralPath $temporal
 try {
     $anterior = $null
@@ -43,6 +43,13 @@ La bibliografía sigue el estilo IEEE y se mantiene en [referencias.tex](referen
 - Los recursos de marca, ORCID y licencia se tomaron de la plantilla Word. El nombre y ORCID de la directora se cotejaron con su [perfil institucional](https://investigacion.ucuenca.edu.ec/en/persons/ana-gabriela-nu%C3%B1ez-avila/).
 - Vistas simplificadas en el cuerpo y vista integral apaisada en el Anexo B. Las tablas de respaldo técnico están en el Anexo D. El capítulo de implementación muestra la definición y la trazabilidad del prototipo, con capturas complementarias en el Anexo E. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
 - El capítulo 8 presenta las dos evaluaciones humanas completas, el acuerdo por criterio y la lectura cualitativa de ejemplos. El anexo D contiene las medianas por tipo de ficha. La revisión exploratoria con LLM se informa aparte. Los formularios, el informe identificativo y la clave no están en esta carpeta.
+
+## Revisión del 4 de diciembre de 2026
+
+- La dedicatoria y los agradecimientos son páginas independientes después del índice de tablas y antes de la Introducción, según la guía institucional. El texto inicial es editable en [paginas_personales.tex](paginas_personales.tex); revísalo antes del depósito.
+- En la discusión, el esfuerzo pertenece a PI3 y los errores que requieren intervención humana a PI4. Los tiempos de M0 y T1 no miden las mismas actividades; no se volvieron a generar artefactos ni se modificaron las valoraciones.
+- El capítulo 8 y el Anexo A distinguen los 73/73 archivos de la versión fija de T1 de los 71/73 de la copia de trabajo comprobada al cerrar OE3. El commit posterior de AT15 incluye también un cambio en el archivo de pruebas.
+- La figura de completitud individual por tipo quedó integrada en el capítulo 8. Las leyendas precisan el significado de los colores y las conexiones en los diagramas revisados. Las capturas SIGSAT muestran registros de T1 en el frontend, sin volver a ejecutar el experimento.
 
 ## Revisión del 3 de diciembre de 2026
 
@@ -78,7 +85,7 @@ Trabaja en la carpeta **edicion_ucuenca** después de sincronizar la rama **main
 
 La revisión posterior conserva la figura B.5 apaisada, ajusta saltos y tablas, y presenta las capturas de la interfaz en tema claro. La síntesis de OE4 se cerró con dos devoluciones completas al 30 de noviembre de 2026. El avance parcial se registra por separado y no interviene en el acuerdo.
 
-Las capturas en tema claro se obtuvieron con el script de ReqLab `frontend/scripts/capture-thesis-light.cjs`, usando Angular y respuestas de demostración aisladas. No utilizan el corpus ni la ejecución de SIGSAT.
+Las capturas en tema claro del 26 de noviembre se obtuvieron con el script de ReqLab `frontend/scripts/capture-thesis-light.cjs` y respuestas de demostración aisladas. Las que las sustituyen en la revisión del 4 de diciembre se obtuvieron con [el script de captura de SIGSAT](../figuras_fuente/revision-tutora/capturar-sigsat.cjs), que reproduce en el frontend los registros conservados de T1 en modo de solo lectura.
 
 La versión actual incorpora la revisión editorial de los capítulos, los diagramas actualizados y la historia de SIGSAT en el Anexo C: origen, corpus inicial, encargo recuperado y verificación de la versión evaluada. El script [analizar_oe4_humano.py](analisis/analizar_oe4_humano.py) recalcula los resultados descriptivos y el acuerdo a partir de los originales reservados. La consolidación de OE4 no modifica las salidas ni los resultados automáticos.
 

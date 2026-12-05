@@ -78,7 +78,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--fonts", type=Path)
+    parser.add_argument("--figure", action="append", choices=REVISED, help="Export only the selected figure(s).")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, section in revised_sections().items():
-        export_section(section, args.output / (name+".pdf"), args.fonts)
+    sections = revised_sections()
+    for name in args.figure or REVISED:
+        export_section(sections[name], args.output / (name+".pdf"), args.fonts)

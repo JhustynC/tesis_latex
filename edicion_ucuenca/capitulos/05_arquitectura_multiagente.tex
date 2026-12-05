@@ -45,7 +45,7 @@ La figura~\ref{fig:arquitectura-componentes} separa las responsabilidades en cua
 
 \begin{figure}[htbp]
   \centering
-  \caption[Arquitectura de ReqLab por capas]{Arquitectura de ReqLab por capas. La interfaz concentra las decisiones del usuario, la API valida solicitudes y la capa de aplicación coordina agentes y herramientas. La persistencia conserva el estado y las fuentes; las llamadas a proveedores externos salen desde la capa de aplicación.}
+  \caption[Arquitectura de ReqLab por capas]{Arquitectura de ReqLab por capas. La aplicación coordina cinco roles que usan el LLM, un rol de control por reglas y dos servicios compartidos: extracción y recuperación. Los proveedores están fuera del límite de ReqLab. Las flechas muestran intercambios entre capas, no el orden de ejecución.}
   \label{fig:arquitectura-componentes}
   \includegraphics[width=0.97\linewidth]{tesis-arquitectura-capas.pdf}
   \fuenteFigura{Elaboración propia.}
@@ -100,7 +100,7 @@ La Figura~\ref{fig:orquestacion-resumida} es una vista parcial de la generación
 
 \begin{figure}[htbp]
   \centering
-  \caption[Vista parcial de la secuencia de generación]{Vista parcial de la secuencia de generación de RF, RNF y HU. El orquestador ejecuta los tres agentes en ese orden y entrega sus salidas a los controles de trazabilidad, validación y consistencia. Los artefactos previos sirven de contexto al siguiente agente, pero no sustituyen las fuentes citables. No se muestran la definición ni la revisión asistida.}
+  \caption[Vista parcial de la secuencia de generación]{Vista parcial de la secuencia de generación de RF, RNF y HU. Las flechas grises muestran la coordinación y el envío de resultados a los controles. Las naranjas indican que el orquestador entrega artefactos previos como contexto, sin llamadas directas entre agentes ni sustitución de la evidencia citable. No se muestran la definición ni la revisión asistida.}
   \label{fig:orquestacion-resumida}
   \includegraphics[width=0.97\linewidth]{tesis-orquestacion.pdf}
   \fuenteFigura{Elaboración propia.}
@@ -124,14 +124,20 @@ La interacción principal sigue una secuencia controlada:
 
 Una fuente duplicada se detecta mediante su huella; una extracción vacía, esquema inválido o error de proveedor se informa explícitamente. El análisis de definición conserva un punto de control por lote y la generación guarda la salida al terminar cada agente. Ante una interrupción, una nueva ejecución reutiliza únicamente los lotes o tipos completados cuya entrada y configuración siguen siendo compatibles. Las alertas de contenido no se resuelven silenciosamente y una propuesta de revisión no sustituye al artefacto hasta que el usuario la acepte.
 
-\reservarEspacio{0.38\textheight}
 \section{Vista de información y trazabilidad}
 
-\begin{figure}[H]
+La Figura~\ref{fig:arquitectura-informacion} distingue las citas a los fragmentos de las relaciones entre artefactos.
+
+\begin{figure}[!htb]
   \centering
-  \caption[Procedencia documental, relaciones entre artefactos y registro de ejecución]{Procedencia documental, relaciones entre artefactos y registro de ejecución. Distingue los enlaces de un artefacto a un fragmento de evidencia de las relaciones entre artefactos. Vincula ambos con el registro de la ejecución para poder inspeccionar su procedencia.}
+  \caption[Procedencia documental, relaciones entre artefactos y registro de ejecución]{Procedencia documental, relaciones entre artefactos y registro de ejecución. Las citas permiten volver al fragmento original; las relaciones internas enlazan fichas entre sí. Son enlaces distintos y se inspeccionan por separado.}
   \label{fig:arquitectura-informacion}
   \includegraphics[width=0.97\linewidth]{tesis-trazabilidad.pdf}
+  \par\smallskip
+  {\footnotesize
+   {\color[HTML]{C1522B}\rule{7pt}{7pt}}\, Fragmentos y fichas que los citan\quad
+   {\color[HTML]{9AA3AF}\rule{7pt}{7pt}}\, Etapa\quad
+   \(\rightarrow\)\, Dirección de la operación\par}
   \fuenteFigura{Elaboración propia.}
 \end{figure}
 
@@ -155,7 +161,8 @@ Esta separación permite consultar el historial transaccional, buscar por simili
 
 \section{Decisiones arquitectónicas}
 
-\begin{longtable}{p{3.4cm}>{\RaggedRight\arraybackslash}p{5.55cm}>{\RaggedRight\arraybackslash}p{5.55cm}}
+\begingroup\small\setstretch{1.18}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{3.4cm}>{\RaggedRight\arraybackslash}p{5.8cm}>{\RaggedRight\arraybackslash}p{6cm}@{}}
   \caption[Decisiones y justificación]{Decisiones y justificación. Relaciona cada decisión con su razonamiento y su límite. Las alternativas adoptadas describen el diseño evaluado, sin atribuir a un componente una mejora que no se midió por separado.}
   \label{tab:decisiones-arquitectura}\\
     \toprule
@@ -189,6 +196,7 @@ Esta separación permite consultar el historial transaccional, buscar por simili
     \bottomrule
     \multicolumn{3}{c}{\footnotesize\emph{Fuente:} Elaboración propia.}\\
 \end{longtable}
+\endgroup
 
 Como decisiones complementarias, la validación semántica con Jev se mantiene en modo \emph{shadow} y los puntos de control solo se reutilizan cuando coinciden la huella de entrada, los límites y la configuración de la ejecución original. Ninguno de estos mecanismos modifica o aprueba artefactos por sí mismo.
 
@@ -198,6 +206,6 @@ La revisión vinculó las vistas de arquitectura con siete grupos de implementac
 
 \section{Verificación del objetivo específico 1}
 
-La lista de comprobación contrasta las vistas entre sí y con la implementación: para cada responsabilidad se busca el componente que la asume, la información que intercambia y la evidencia que permite verificar esa correspondencia.
+La lista de comprobación contrasta responsabilidades, intercambios y evidencias entre las vistas y el código. Exige documentar todos los elementos aplicables y justificar discrepancias; no aplica un porcentaje prescrito por ISO/IEC/IEEE 42010. La Tabla~\ref{tab:verificacion-oe1} reúne la evidencia técnica.
 
-El criterio del proyecto exige documentar todos los elementos aplicables y justificar cualquier discrepancia entre vistas; no es un porcentaje impuesto por ISO/IEC/IEEE 42010. La Tabla~\ref{tab:verificacion-oe1} presenta las evidencias y el resultado de la revisión técnica. La directora emitió un dictamen académico favorable para OE1, con observaciones sobre la justificación del rol de control y el alcance de la vista de generación. El Capítulo~\ref{cap:evaluacion} distingue este dictamen de la evaluación de artefactos de OE4.
+La directora emitió un dictamen favorable para OE1, con observaciones sobre el rol de control y el alcance de la vista de generación. El Capítulo~\ref{cap:evaluacion} distingue este dictamen de la evaluación de artefactos de OE4.

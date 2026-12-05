@@ -10,14 +10,14 @@ La versión documentada de la API es 0.3.0. El prototipo completó la aceptació
 
 \section{Tecnologías y despliegue}
 
-La Figura~\ref{fig:reqlab-interfaz-completa} ubica las cinco etapas dentro del espacio de trabajo de un mismo proyecto. Las figuras de este capítulo y del Anexo~\ref{anexo:capturas-prototipo} muestran el frontend Angular con respuestas de demostración aisladas; no corresponden a la corrida de SIGSAT ni miden rendimiento o usabilidad.
+La Figura~\ref{fig:reqlab-interfaz-completa} ubica las cinco etapas del espacio de trabajo de SIGSAT. Las capturas de este capítulo y del Anexo~\ref{anexo:capturas-prototipo} se obtuvieron después del experimento, al cargar los registros conservados de T1 en la interfaz Angular. No se volvió a ejecutar el flujo ni se modificaron los artefactos evaluados.
 
 \begin{figure}[!htbp]
   \centering
-  \caption[Espacio de trabajo completo de ReqLab]{Espacio de trabajo completo de ReqLab. Desde una misma vista se accede a fuentes, definición, generación, revisión y exportación. En el ejemplo, el panel central muestra la matriz de trazabilidad; a la izquierda están las fuentes y a la derecha el resumen de resultados.}
+  \caption[Espacio de trabajo de ReqLab en SIGSAT]{Espacio de trabajo de ReqLab en SIGSAT. Arriba se muestran las cinco etapas del proyecto; a la izquierda, las fuentes; en el centro, la matriz de trazabilidad; y a la derecha, el resumen de los 63 artefactos de T1.}
   \label{fig:reqlab-interfaz-completa}
   \includegraphics[width=\linewidth]{reqlab-interfaz-completa.png}
-  \fuenteFigura{Captura propia del proyecto sintético Mesa de ayuda, en tema claro.}
+  \fuenteFigura{Captura propia en tema claro a partir del registro conservado de T1.}
 \end{figure}
 
 \begin{table}[H]
@@ -77,15 +77,15 @@ Al confirmar la definición, la API guarda las respuestas en SQLite y las indexa
 
 La API rechaza respuestas obligatorias vacías; no puede determinar si su contenido resuelve una contradicción. Esa decisión corresponde al usuario, según el procedimiento del Capítulo~\ref{cap:proceso}.
 
-La Figura~\ref{fig:reqlab-definicion} muestra un campo editable, la cita que respalda la interpretación y el estado de confirmación. Corresponde al mismo proyecto de demostración que la Figura~\ref{fig:reqlab-interfaz-completa}.
+La Figura~\ref{fig:reqlab-definicion} muestra cómo se documentó una aclaración de SIGSAT sobre las pausas en el cómputo del tiempo de servicio. El análisis del Capítulo~\ref{cap:evaluacion} retoma esta decisión al contrastar un requisito de T1 con lo confirmado.
 
 \begin{figure}[H]
   \centering
-  \caption[Definición en la interfaz de ReqLab]{Definición en la interfaz de ReqLab. El recorte superior muestra la formulación editable y la cita documental. El inferior muestra el estado y las acciones de confirmación.}
+  \caption[Aclaración y confirmación de la definición en SIGSAT]{Aclaración y confirmación de la definición en SIGSAT. Arriba se muestran la pregunta sobre las pausas, el inicio de la respuesta confirmada y sus citas documentales. Abajo se indica que la definición ya fue confirmada.}
   \label{fig:reqlab-definicion}
   \includegraphics[width=\linewidth]{reqlab-definicion-formulario.png}\par\smallskip
   \includegraphics[width=\linewidth]{reqlab-definicion-confirmada.png}
-  \fuenteFigura{Capturas propias de la demostración local.}
+  \fuenteFigura{Capturas propias a partir de la definición conservada de SIGSAT.}
 \end{figure}
 
 \section{Recuperación híbrida}
@@ -118,29 +118,27 @@ El piloto opcional de validación semántica envía a Jev el artefacto y sus fra
 
 El módulo \codigo{exporters.py} genera las salidas JSON y DOCX a partir de los artefactos y enlaces persistidos; el formato documental se especifica en el Capítulo~\ref{cap:proceso}.
 
-La Figura~\ref{fig:reqlab-trazabilidad} muestra cómo se abre un fragmento desde la matriz de trazabilidad. El Anexo~\ref{anexo:capturas-prototipo} incluye las vistas de fuentes, generación y exportación del mismo proyecto de demostración.
+La Figura~\ref{fig:reqlab-trazabilidad} muestra cómo se abre un fragmento desde la matriz de trazabilidad. El Anexo~\ref{anexo:capturas-prototipo} incluye las vistas de fuentes, generación y exportación de SIGSAT.
 
 \begin{figure}[H]
   \centering
-  \caption[Matriz de trazabilidad y fragmento de origen]{Matriz de trazabilidad y fragmento de origen. A la izquierda se muestra la fila de RF-001, enlazada con SRC-001-F001. A la derecha, el panel que permite consultar el archivo y el pasaje original.}
+  \caption[Matriz de trazabilidad y fragmento de origen]{Matriz de trazabilidad y fragmento de origen. El requisito RF-007 sobre la agenda de visitas enlaza con un diálogo simulado del corpus donde se describe cómo se acuerda la ventana de atención. El recuadro naranja identifica la misma cita (SRC-003-F006) en la matriz y en el panel de evidencia.}
   \label{fig:reqlab-trazabilidad}
-  \begin{minipage}[c]{0.62\linewidth}\centering
+  \begin{minipage}[c]{0.45\linewidth}\centering
     \includegraphics[width=\linewidth]{reqlab-trazabilidad.png}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.35\linewidth}\centering
+  \begin{minipage}[c]{0.53\linewidth}\centering
     \includegraphics[width=\linewidth]{reqlab-fragmento.png}
   \end{minipage}
-  \fuenteFigura{Capturas propias de la demostración local.}
+  \fuenteFigura{Capturas propias a partir del registro conservado de T1.}
 \end{figure}
 
 \section{Observabilidad y reproducibilidad}
 
-Cada agente y el orquestador registran inicio, fin, estado y error. Las llamadas al LLM capturan latencia, tokens reportados por el proveedor e intentos de validación. La ejecución principal agrega esas medidas y almacena una instantánea del modelo, embeddings, prefijos, proveedor y modelo de reranking, pesos de RRF, \(top\_k\), tamaño de fragmento, solapamiento, umbrales y versión de \emph{prompts}. La interfaz separa el consumo registrado para definición, generación, revisiones, validación semántica y Jev.
-
-La telemetría permite auditar costos y comparar ejecuciones, pero no se interpreta como medida directa de calidad. Si el proveedor no informa tokens, el valor se registra como no disponible y no como cero.
+Los agentes y el orquestador registran inicio, fin, estado y error. La ejecución guarda la configuración descrita en el Capítulo~\ref{cap:proceso}, la latencia, los intentos y los tokens reportados. La interfaz desglosa el consumo por etapa y marca los tokens no informados como no disponibles, no como cero. La telemetría sirve para examinar el costo y la ejecución, no para medir la calidad de los artefactos.
 
 \section{Pruebas y aceptación funcional}
 
 La suite completó 67 de 67 pruebas sin omisiones (Tabla~\ref{tab:pruebas-prototipo}). Otras 12 pruebas controladas verificaron casos de la matriz, como la concordancia de las exportaciones JSON y DOCX. La compilación de Angular terminó con un aviso no bloqueante de tamaño.
 
-La aceptación de OE3 se apoyó en T1, las pruebas controladas y un recorrido en Docker con el modelo y el índice vectorial simulados. El recorrido comprobó la interfaz y la persistencia sin repetir T1. La Tabla~\ref{tab:resultados-pruebas} resume los 24 casos y la Sección~\ref{sec:registros-oe3} identifica sus registros.
+La aceptación de OE3 combinó T1, pruebas controladas y un recorrido en Docker con modelo e índice vectorial simulados. Este último comprobó la interfaz y la persistencia sin repetir T1. La Tabla~\ref{tab:resultados-pruebas} resume los 24 casos y la Sección~\ref{sec:registros-oe3} identifica sus registros.

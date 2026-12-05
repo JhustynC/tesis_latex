@@ -14,12 +14,13 @@ Una ejecución parte de un proyecto con nombre, descripción y dominio. El usuar
 
 El proceso automatiza extracción, segmentación, recuperación, generación y controles. No aprueba requisitos ni elige por sí mismo entre reglas contradictorias. Los artefactos resultantes son propuestas revisables.
 
-\reservarEspacio{0.48\textheight}
 \section{Flujo general}
 
-\begin{figure}[H]
+La Figura~\ref{fig:proceso-transformacion} muestra el recorrido desde la ingesta hasta la entrega y el punto en que interviene el analista.
+
+\begin{figure}[!htbp]
   \centering
-  \caption[Flujo operativo de transformación y controles de entrada y salida]{Flujo operativo de transformación y controles de entrada y salida. Durante la generación se comprueba el esquema de cada respuesta antes de guardar los artefactos. Después, el informe del proyecto reúne las observaciones de trazabilidad, validación y consistencia sin corregir las salidas.}
+  \caption[Flujo operativo de transformación y controles de entrada y salida]{Flujo operativo de transformación y controles de entrada y salida. Solo se generan artefactos después de que el analista confirma la definición. El sistema comprueba el esquema y registra observaciones sin modificar por sí solo las fichas. El analista decide qué acepta o corrige y solicita la exportación.}
   \label{fig:proceso-transformacion}
   \includegraphics[width=0.97\linewidth]{tesis-proceso.pdf}
   \fuenteFigura{Elaboración propia.}
@@ -153,15 +154,19 @@ La exportación produce JSON para análisis y DOCX para lectura. El DOCX present
 
 \section{Tratamiento de incidencias}
 
-\begin{table}[H]
-  \centering
+\begingroup\small
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{3.8cm}>{\RaggedRight\arraybackslash}p{5.6cm}>{\RaggedRight\arraybackslash}p{5.8cm}@{}}
   \caption[Reglas de tratamiento de incidencias]{Reglas de tratamiento de incidencias. Indica qué condición debe detener el flujo, cuándo puede reanudarse una etapa y qué observaciones se conservan para revisión humana, en lugar de tratarlas como errores de ejecución.}
-  \label{tab:incidencias-proceso}
-  \small
-  \begin{tabularx}{\textwidth}{p{4.1cm}YY}
+  \label{tab:incidencias-proceso}\\
     \toprule
     Situación & Respuesta automática & Acción posterior \\
     \midrule
+  \endfirsthead
+    \multicolumn{3}{@{}l@{}}{\footnotesize Tabla~\thetable\ (continuación)}\\
+    \toprule
+    Situación & Respuesta automática & Acción posterior \\
+    \midrule
+  \endhead
     Formato no admitido, extracción vacía o fuente duplicada & Rechazar la fuente e informar la causa. & Convertir, corregir o seleccionar otra fuente. \\
   \separarFila
     Cambio de fuente tras definición & Invalidar perfil confirmado y resultados dependientes. & Repetir análisis y confirmación. \\
@@ -180,9 +185,9 @@ La exportación produce JSON para análisis y DOCX para lectura. El DOCX present
   \separarFila
     Error de proveedor & Finalizar la ejecución como fallida y conservar el mensaje. & Reintentar cuando el servicio esté disponible. \\
     \bottomrule
-  \end{tabularx}
-  \fuenteFigura{Elaboración propia.}
-\end{table}
+    \multicolumn{3}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia.}\\
+\end{longtable}
+\endgroup
 
 \section{Registros de evidencia}
 

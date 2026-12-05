@@ -1,6 +1,6 @@
 # Tesis de ReqLab
 
-La versión activa del manuscrito en la rama **main** es la [edición institucional UCuenca](edicion_ucuenca/), cuyo punto de entrada es [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex). Los capítulos de la raíz se conservan como versión anterior: no se editan en paralelo.
+La versión activa del manuscrito es la [edición institucional UCuenca](edicion_ucuenca/), cuyo punto de entrada es [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex). Los capítulos de la raíz se conservan como versión anterior: no se editan en paralelo. Esta revisión está en `revision/tutora-2026-12-04`, separada de `main`.
 
 - [Continuidad del trabajo](CONTINUIDAD_TESIS.md): estado de los objetivos, resultados y cautelas de OE4, revisión pendiente y forma de retomar en otra computadora.
 - [Compilación y formato institucional](edicion_ucuenca/README.md): XeLaTeX, salida PDF y pasos para el depósito.

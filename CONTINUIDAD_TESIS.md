@@ -1,22 +1,24 @@
 # Continuidad de la tesis ReqLab
 
-**Actualizado el 3 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
+**Actualizado el 4 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
 
 ## Retomar desde otra computadora
 
-1. En el clon de `tesis_latex`, comprueba el estado con `git status --short --branch`. Si tienes cambios locales, revísalos antes de cambiar de rama o actualizar. En `main`, ejecuta `git pull --ff-only origin main`.
+1. La edición de revisión está en `revision/tutora-2026-12-04`, separada de `main`. En el clon de `tesis_latex`, comprueba el estado con `git status --short --branch`; con el árbol limpio, ejecuta `git fetch origin` y `git switch revision/tutora-2026-12-04`. Si ya existía localmente, sincronízala con `git pull --ff-only origin revision/tutora-2026-12-04`.
 2. Trabaja en [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex) y sigue las [instrucciones de compilación](edicion_ucuenca/README.md). El PDF se genera localmente en `edicion_ucuenca/build/main.pdf` tras estabilizar los índices y las referencias.
 3. Para continuar en otro chat, comparte esta guía y las [propuestas de figuras y redacción](figuras_revision/resultados_oe4/README.md). Para retomar el juez LLM, consulta los capítulos 3, 4, 8 y 9 y el Anexo A. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) reúne los recorridos, las decisiones y sus evidencias.
 4. El prototipo se desarrolla en la rama `integration/jev-rag-agents` del [repositorio ReqLab](https://github.com/JhustynC/reqlab). La revisión editorial se apoya en las salidas conservadas de T1.
 
 ## Cambios de esta revisión
 
+- **Auditoría de resultados y correcciones.** Las tablas y la figura de completitud coinciden con las devoluciones originales y los registros conservados. El capítulo 8 discute el esfuerzo en PI3 y reserva PI4 para los errores, ambigüedades e inconsistencias que requieren intervención humana. Se distinguen la versión fija de T1 (73/73 archivos) y la copia de trabajo comparada al cerrar OE3 (71/73). Las salidas de T1 y el diseño del experimento no cambiaron.
+- **Páginas personales.** Se añadieron dedicatoria y agradecimientos después de los índices, antes de la Introducción. El borrador de ambas páginas está en [paginas_personales.tex](edicion_ucuenca/paginas_personales.tex), pendiente del visto bueno del autor antes del depósito.
 - **Referencias IEEE.** La directora confirmó el estilo IEEE. Las 33 entradas se ordenaron según su primera cita y se cotejaron los datos de revistas, congresos y capítulos con los registros de publicación. Si las anotaciones del capítulo 1 introducen una cita nueva o cambian su ubicación, actualiza el orden en [referencias.tex](edicion_ucuenca/referencias/referencias.tex) y vuelve a compilar.
 - **Coherencia y evidencia.** El capítulo 8 responde explícitamente sobre coherencia por ficha y verificabilidad; los tiempos siguen siendo descriptivos y no comparables de extremo a extremo. La tabla de cumplimiento enlaza a la evidencia de cada objetivo y el Anexo A identifica los registros de OE3 y la corrección posterior a T1. La metodología diferencia el apoyo editorial y técnico de la IA de sus usos experimentales. No se volvieron a generar ni valorar los artefactos.
 - **Observaciones de la directora.** Se incorporaron sobre la edición institucional más reciente. El capítulo 5 justifica los controles no generativos y delimita la Figura 5.2; el capítulo 6 enlaza cada etapa con sus medidas. Los capítulos 8 y 9 distinguen el dictamen académico favorable de las cifras de revisión técnica. Se actualizaron la brecha, las conclusiones, las limitaciones y el trabajo futuro sin tocar los resultados ni las salidas de T1.
 - **Juez LLM.** El [marco teórico](edicion_ucuenca/capitulos/03_marco_teorico.tex) fundamenta el método con Zheng et al. y Liu et al. La [metodología](edicion_ucuenca/capitulos/04_metodologia.tex) documenta la rúbrica, la evidencia disponible por sesión y los límites de interpretación. El capítulo 8 enlaza las tablas 8.6 y 8.7 con el inventario del [Anexo A](edicion_ucuenca/anexos/anexo_a_materiales.tex). El capítulo 9 recoge la coincidencia en la omisión de la reapertura y la discrepancia en consistencia global.
 - **Formato institucional.** Los encabezados de capítulo están centrados y hay una línea en blanco antes de las palabras clave del Resumen y el Abstract. El índice de contenido usa puntos guía, separa los números de los títulos y enlaza las listas de figuras y tablas. La rúbrica 4.6 cabe completa en una página, con texto alineado a la izquierda.
-- **Control del PDF.** La compilación de esta revisión tiene 92 páginas. Se cotejaron las 200 entradas de los tres índices, los 387 enlaces internos y la correspondencia de las 33 referencias con sus citas. En esta compilación, la declaración de IA está en la p. 36, la aceptación de OE3 en la p. 58, la discusión de PI1 en la p. 68, la tabla de cumplimiento en la p. 70 y los registros de OE3 en la p. 75. El PDF no se versiona; recompílalo y vuelve a verificar esos destinos si cambia la edición.
+- **Control del PDF.** El PDF de esta revisión tiene 92 páginas. La dedicatoria está en la p. 10; los agradecimientos, en la p. 11; el contraste de versiones, en las pp. 59 y 75–76; la discusión de PI3 y PI4, en la p. 69. Se comprobó la compilación y los destinos de la dedicatoria, los agradecimientos y la Introducción en el índice. El PDF no se versiona.
 
 ## Estado de los objetivos
 
@@ -45,7 +47,7 @@ La fuente de edición es el [capítulo 8](edicion_ucuenca/capitulos/08_evaluacio
 
 ### Cómo revisar resultados, discusión y conclusiones
 
-Las [propuestas para el capítulo 8](figuras_revision/resultados_oe4/README.md) reúnen las gráficas de trazabilidad documental y completitud, un esquema opcional del caso de las pausas y un borrador para reforzar el texto. El tesista prefirió las barras agrupadas para la completitud. La selección de figuras y la redacción siguen pendientes de aprobación para incorporarlas a la edición institucional.
+Las [propuestas para el capítulo 8](figuras_revision/resultados_oe4/README.md) conservan las alternativas que se evaluaron. En el manuscrito se incorporó únicamente la figura de barras agrupadas para la completitud, con una discusión de los ejemplos de reapertura y pausas. Las demás figuras se mantienen como alternativas fuera del PDF.
 
 | Qué revisar | Qué debe quedar visible |
 | --- | --- |

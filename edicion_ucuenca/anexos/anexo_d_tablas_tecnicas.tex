@@ -267,17 +267,19 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
 
 \section{Matrices de comprobación técnica}
 
-\begin{table}[H]
-\centering
-\small
-\setstretch{1.06}
-\setlength{\tabcolsep}{4pt}
+\begingroup\small\setstretch{1.06}
+\begin{longtable}{@{}p{0.9cm}>{\RaggedRight\arraybackslash}p{3.6cm}>{\RaggedRight\arraybackslash}p{8.5cm}p{1.85cm}@{}}
 \caption[Matriz de revisión técnica del OE1]{Matriz de revisión técnica del OE1. Los 10 criterios se cumplieron en la revisión técnica que contrastó las vistas, los contratos y el código. El resultado no constituye dictamen académico ni certificación de conformidad con una norma.}
-\label{tab:verificacion-oe1}
-\begin{tabular}{p{0.9cm}>{\RaggedRight\arraybackslash}p{3.7cm}>{\RaggedRight\arraybackslash}p{7.1cm}p{1.8cm}}
+\label{tab:verificacion-oe1}\\
   \toprule
   ID & Criterio & Evidencia y resultado observado & Resultado \\
   \midrule
+\endfirsthead
+  \multicolumn{4}{@{}l@{}}{\footnotesize Tabla~\thetable\ (continuación)}\\
+  \toprule
+  ID & Criterio & Evidencia y resultado observado & Resultado \\
+  \midrule
+\endhead
   A01 & Propósito, contexto y límites. & El Capítulo~\ref{cap:arquitectura} delimita entradas, RF/RNF/HU, ejecución monousuario, proveedores externos y exclusiones. & Cumple \\
   \separarFila
   A02 & Interesados y preocupaciones. & Cinco de cinco interesados tienen una preocupación y respuesta en el diseño (Tabla~\ref{tab:interesados-arquitectura}). & Cumple \\
@@ -298,9 +300,9 @@ Las tablas reúnen los registros que permiten inspeccionar la correspondencia co
   \separarFila
   A10 & Correspondencia entre vistas y código. & En AR-2026-11-10 se localizaron 7/7 grupos, coincidieron las huellas de 73/73 archivos con la copia de T1 y pasaron 67/67 pruebas controladas (Tabla~\ref{tab:correspondencia-codigo}). & Cumple \\
   \bottomrule
-\end{tabular}
-  \fuenteFigura{Elaboración propia a partir del registro de revisión técnica de OE1.}
-\end{table}
+  \multicolumn{4}{@{}l@{}}{\footnotesize\emph{Fuente:} Elaboración propia a partir del registro de revisión técnica de OE1.}\\
+\end{longtable}
+\endgroup
 
 \begin{table}[H]
 \centering
