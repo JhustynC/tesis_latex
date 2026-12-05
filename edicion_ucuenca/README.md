@@ -44,6 +44,12 @@ La bibliografía sigue el estilo IEEE y se mantiene en [referencias.tex](referen
 - Vistas simplificadas en el cuerpo y vista integral apaisada en el Anexo B. Las tablas de respaldo técnico están en el Anexo D. El capítulo de implementación muestra la definición y la trazabilidad del prototipo, con capturas complementarias en el Anexo E. Se conservaron las tablas editables del manuscrito; no se copiaron como capturas las tablas de UIC 2.
 - El capítulo 8 presenta las dos evaluaciones humanas completas, el acuerdo por criterio y la lectura cualitativa de ejemplos. El anexo D contiene las medianas por tipo de ficha. La revisión exploratoria con LLM se informa aparte. Los formularios, el informe identificativo y la clave no están en esta carpeta.
 
+## Versión candidata a entrega del 6 de diciembre de 2026
+
+- El PDF verificado tiene 92 páginas. La metodología (§4.12.1, p. 36) remite al paquete de evaluación con registro en blanco del Anexo A.1 (p. 75). Se revisaron los anexos A–E y se conservó B.5 en horizontal.
+- La discusión y las conclusiones (pp. 68–71) delimitan el alcance del caso SIGSAT. Los resultados y las valoraciones no cambiaron respecto del corte documentado.
+- La entrega se compone del mismo PDF evaluado por Strike Plagiarism, su reporte y la rúbrica del director completada. Consulta la [guía de continuidad](../CONTINUIDAD_TESIS.md) antes de regenerar el PDF o ampliar la evaluación.
+
 ## Revisión del 4 de diciembre de 2026
 
 - La dedicatoria y los agradecimientos son páginas independientes después del índice de tablas y antes de la Introducción, según la guía institucional. El texto inicial es editable en [paginas_personales.tex](paginas_personales.tex); revísalo antes del depósito.
