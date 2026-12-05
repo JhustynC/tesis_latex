@@ -4,15 +4,17 @@
 
 \section{Conclusiones}
 
-El objetivo general se alcanzó con una arquitectura que convierte fuentes textuales y decisiones confirmadas en propuestas de requisitos e historias de usuario. En SIGSAT, el analista pudo inspeccionar las fichas y consultar su evidencia de origen en la misma interfaz.
+El objetivo general se alcanzó en el caso evaluado, SIGSAT. La arquitectura multiagente implementada en ReqLab recuperó fragmentos para dar contexto a la generación, produjo propuestas estructuradas de requisitos funcionales (RF), requisitos no funcionales (RNF) e historias de usuario (HU) a partir de fuentes textuales heterogéneas y conservó enlaces consultables hacia la evidencia de origen. La definición confirmada orientó la generación sin sustituir las fuentes originales.
 
-En OE1, el diseño separó la interpretación generativa de los controles por reglas y distinguió el contexto de la evidencia citable. La revisión técnica y el dictamen académico respaldan su correspondencia con la implementación (Tabla~\ref{tab:verificacion-oe1}).
+Se cumplió el OE1 al diseñar una arquitectura con roles, responsabilidades y flujos de información definidos. El diseño separó la interpretación generativa de los controles por reglas y distinguió el contexto generado de la evidencia citable. La revisión técnica y el dictamen académico respaldan su correspondencia con la implementación (Tabla~\ref{tab:verificacion-oe1}).
 
-En OE2, se documentó el recorrido de la fuente al artefacto y qué controles pueden repetirse a partir del registro. El registro de configuración no fue completo y los controles formales no sustituyen la revisión semántica (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
+Se cumplió el OE2 al definir y verificar documentalmente el proceso de transformación desde la segmentación de las fuentes hasta la validación y la comprobación de consistencia de los artefactos. Se identificó qué controles pueden repetirse a partir del registro. El registro de configuración no fue completo y los controles formales no sustituyen la revisión semántica (Tablas~\ref{tab:verificacion-oe2} y~\ref{tab:medidas-oe2-observadas}).
 
-En OE3, la aceptación funcional comprobó que el prototipo opera desde la incorporación de fuentes hasta la revisión y exportación. El resultado no acredita usabilidad ni aptitud para producción (Tabla~\ref{tab:resultados-pruebas}).
+Se cumplió el OE3 con un prototipo que procesa documentos y transcripciones de entrevistas mediante recuperación aumentada y generación multiagente. Las pruebas de aceptación comprobaron que el flujo opera desde la incorporación de fuentes hasta la revisión y exportación. El resultado no acredita usabilidad ni aptitud para producción (Tabla~\ref{tab:resultados-pruebas}).
 
-En OE4, ambos revisores valoraron mejor la completitud de los RF de T1. Este hallazgo no demuestra cobertura total ni superioridad general sobre M0. El juez LLM aportó ejemplos para inspeccionar y discrepó de los humanos en consistencia global; su revisión es complementaria (Figura~\ref{fig:completitud-individual-oe4} y Tabla~\ref{tab:juez-llm-oe4}). La aceptación de los requisitos sigue a cargo del analista.
+Se cumplió el OE4 al comparar la salida de ReqLab (T1) con la elaboración manual (M0) mediante controles automáticos y juicio experto. Los dos revisores humanos valoraron mejor la completitud de las fichas de RF de T1. Este hallazgo no demuestra que T1 cubra todo el alcance ni que sea superior en general a M0. La evaluación complementaria con un LLM aportó ejemplos para inspeccionar y discrepó de ambos revisores en consistencia global (Figura~\ref{fig:completitud-individual-oe4} y Tabla~\ref{tab:juez-llm-oe4}).
+
+En el caso estudiado, ReqLab ofreció un punto de partida revisable para pasar de fuentes dispersas a propuestas con evidencia consultable. El analista puede contrastar cada ficha con sus referencias y corregirla antes de aceptar el requisito. Esa posibilidad de revisión es parte del aporte; la decisión de aceptar los artefactos sigue siendo humana.
 
 \section{Cumplimiento de objetivos}
 
@@ -39,14 +41,14 @@ En OE4, ambos revisores valoraron mejor la completitud de los RF de T1. Este hal
 
 \section{Limitaciones}
 
-\textbf{Metodológicas.} Se estudió un solo caso, principalmente sintético, en español y construido con intervención del tesista. No se dispuso de un inventario independiente de necesidades ni de tiempos equivalentes de preparación, producción y revisión. Por ello, la completitud se interpreta con la rúbrica del caso y no se estima ahorro de esfuerzo de extremo a extremo.
+\textbf{Metodológicas.} Se estudió un solo caso en español, principalmente sintético y construido con intervención del tesista. Sin un inventario independiente ni tiempos equivalentes por fase, no se estimó la cobertura total del caso ni el ahorro de esfuerzo de extremo a extremo.
 
-\textbf{Experimentales.} Solo se analizó una ejecución de T1 y se alcanzó el límite de RF. Esto impide estimar la variación entre corridas y deja abierto el efecto del límite sobre la cobertura. Las dos revisiones humanas completas comenzaron por M0 y el acuerdo varió entre criterios (Tabla~\ref{tab:oe4-acuerdo}); no se descartan efectos de orden o fatiga.
+\textbf{Experimentales.} Con una sola ejecución de T1, que alcanzó el límite de RF, no se estimó la variación entre corridas ni el efecto del límite sobre la cobertura. Las dos devoluciones completas registraron M0 antes de T1 como orden recibido. El acuerdo varió por criterio (Tabla~\ref{tab:oe4-acuerdo}); no se descartan efectos de orden o fatiga.
 
-\textbf{Tecnológicas.} Se empleó una sola configuración de generación y no se aisló el aporte del \emph{reranking}. La generación secuencial puede propagar errores de interpretación. Los servicios externos pueden recibir consultas y pasajes; aplicar ReqLab a documentos confidenciales exigiría evaluar esos flujos y aplicar controles de minimización.
+\textbf{Tecnológicas.} No se aisló el aporte del \emph{reranking}. La generación secuencial puede propagar errores. El uso con documentos confidenciales exige revisar qué consultas y pasajes se envían a servicios externos y aplicar controles de minimización.
 
 \section{Trabajo futuro}
 
-Conviene replicar la comparación en proyectos de distintos dominios y realizar varias ejecuciones por caso. Un conjunto de referencia adjudicado antes de puntuar las salidas permitiría analizar omisiones y estudiar el efecto del límite de RF. También se propone contrastar la arquitectura con un agente único con RAG y aislar el aporte de la recuperación, el \emph{reranking} y la validación semántica.
+Conviene repetir la comparación en distintos dominios y realizar varias ejecuciones por caso. Un inventario validado por expertos antes de calificar las salidas ayudaría a identificar omisiones y estudiar el efecto del límite de RF. Se propone comparar con un agente único con RAG y aislar el aporte de la recuperación, el \emph{reranking} y la validación semántica.
 
-Una evaluación posterior debería incorporar más revisores, equilibrar el orden de lectura y registrar por separado tiempos de preparación, producción y revisión con el mismo criterio para ambos procedimientos. Para extender el uso a fuentes reales, habría que validar por separado los controles de protección de datos.
+Una evaluación posterior debería incorporar más revisores, equilibrar el orden de lectura y medir por separado la preparación, la producción y la revisión con el mismo criterio para M0 y T1. Antes de usar fuentes reales, habría que validar los controles de protección de datos.

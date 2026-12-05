@@ -92,7 +92,7 @@ El rol de trazabilidad y consistencia no requiere un agente generativo. Validar 
 
 La Tabla~\ref{tab:agentes-prompts} localiza las instrucciones versionadas y las vincula con los roles que las emplean.
 
-La versión común se obtiene de \codigo{PROMPT_VERSION} y se registra como \codigo{prompt_version} en la configuración experimental; su valor predeterminado es \codigo{reqlab-v2}. Como esa etiqueta no cambia automáticamente al editar una instrucción, la versión de T1 conserva el código de las instrucciones y contratos con sus huellas, además de la revisión Git base. La implementación no mantiene un identificador de versión independiente para cada prompt. Los metadatos y la evidencia recuperada de cada proyecto son entradas variables, no cambios de la plantilla.
+ReqLab registra en \codigo{prompt_version} una etiqueta común para las plantillas de instrucciones que los agentes envían al modelo. En T1 fue \codigo{reqlab-v2}. Como la etiqueta no cambia automáticamente al editar una plantilla, se conservaron también el código utilizado y sus huellas para identificar las instrucciones exactas.
 
 \section{Vista de interacción}
 
@@ -141,7 +141,7 @@ La Figura~\ref{fig:arquitectura-informacion} distingue las citas a los fragmento
   \fuenteFigura{Elaboración propia.}
 \end{figure}
 
-La procedencia comienza en una fuente original o en una respuesta de definición confirmada. La segmentación produce un fragmento estable; la recuperación registra su posición o puntuación; y el artefacto conserva el identificador en \codigo{source_fragments}. De forma separada, \codigo{related_artifacts} relaciona RF, RNF y HU. La ejecución almacena la configuración y telemetría necesarias para interpretar cómo se obtuvo la salida.
+El campo \codigo{source_fragments} identifica la evidencia que respalda un artefacto: fragmentos de las fuentes o decisiones de la definición confirmada. Por ejemplo, en T1, \codigo{RF-007} cita el fragmento de entrevista \codigo{SRC-003-F006} y la decisión \codigo{USR-DEF-004}. En cambio, \codigo{related_artifacts} guarda vínculos entre artefactos: \codigo{HU-006} enlaza a \codigo{RF-007}, pero ese vínculo no sustituye la cita de evidencia. El registro de la ejecución conserva la posición o puntuación de los fragmentos recuperados, la configuración y la telemetría.
 
 \section{Contratos de información}
 
@@ -153,7 +153,7 @@ La persistencia se distribuye de acuerdo con la naturaleza de la información:
 
 \begin{itemize}
   \item SQLite conserva proyectos, fuentes, fragmentos, preguntas, perfiles, artefactos, versiones, propuestas, validaciones, ejecuciones y puntos de control;
-  \item ChromaDB conserva los embeddings y el índice semántico separado por proyecto y versión de modelo; y
+  \item ChromaDB conserva los vectores en colecciones identificadas por el modelo y sus prefijos, con búsquedas filtradas por proyecto; y
   \item el sistema de archivos conserva documentos originales y caché local de modelos; las exportaciones se construyen para descarga y no constituyen otro almacén del servidor.
 \end{itemize}
 
@@ -198,7 +198,7 @@ Esta separación permite consultar el historial transaccional, buscar por simili
 \end{longtable}
 \endgroup
 
-Como decisiones complementarias, la validación semántica con Jev se mantiene en modo \emph{shadow} y los puntos de control solo se reutilizan cuando coinciden la huella de entrada, los límites y la configuración de la ejecución original. Ninguno de estos mecanismos modifica o aprueba artefactos por sí mismo.
+En modo observacional (\emph{shadow}), Jev informa si las citas respaldan el artefacto, sin cambiar su contenido ni su estado. En T1 este control estuvo desactivado: Jev solo reordenó fragmentos. Los puntos de control se reutilizan si coinciden la huella de entrada, los límites y la configuración.
 
 \section{Correspondencia entre diseño e implementación}
 
@@ -206,6 +206,4 @@ La revisión vinculó las vistas de arquitectura con siete grupos de implementac
 
 \section{Verificación del objetivo específico 1}
 
-La lista de comprobación contrasta responsabilidades, intercambios y evidencias entre las vistas y el código. Exige documentar todos los elementos aplicables y justificar discrepancias; no aplica un porcentaje prescrito por ISO/IEC/IEEE 42010. La Tabla~\ref{tab:verificacion-oe1} reúne la evidencia técnica.
-
-La directora emitió un dictamen favorable para OE1, con observaciones sobre el rol de control y el alcance de la vista de generación. El Capítulo~\ref{cap:evaluacion} distingue este dictamen de la evaluación de artefactos de OE4.
+La lista contrasta responsabilidades, intercambios y evidencias entre las vistas y el código. Documenta los elementos aplicables y justifica las discrepancias, sin aplicar un umbral prescrito por ISO/IEC/IEEE 42010 (Tabla~\ref{tab:verificacion-oe1}). El dictamen académico favorable y sus observaciones se detallan en el Capítulo~\ref{cap:evaluacion}.

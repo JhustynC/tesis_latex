@@ -16,7 +16,7 @@ Estas vistas amplían la arquitectura general de la Figura~\ref{fig:arquitectura
 \vistaArquitectura{tesis-detalle-web.pdf}{Vista de la interfaz web}{El analista aporta las fuentes, confirma las aclaraciones y decide qué cambios acepta.}{fig:anexo-interfaz}
 \vistaArquitectura{tesis-detalle-api.pdf}{Vista de la capa API}{FastAPI valida y dirige las solicitudes de la interfaz a los casos de uso.}{fig:anexo-api}
 \vistaArquitectura{tesis-detalle-servicios.pdf}{Vista de aplicación y orquestación}{El servicio coordina la generación y sus controles. Una vez guardados los artefactos, el analista puede solicitar una propuesta de revisión; solo su aceptación cambia la versión vigente.}{fig:anexo-orquestacion}
-\vistaArquitectura{tesis-detalle-persistencia.pdf}{Vista de persistencia}{SQLite conserva el estado y el historial, ChromaDB mantiene el índice y los archivos locales guardan los originales.}{fig:anexo-persistencia}
+\vistaArquitectura{tesis-detalle-persistencia.pdf}{Vista de persistencia}{SQLite conserva el estado y el historial; los archivos locales guardan los originales. ChromaDB usa colecciones por modelo y prefijos y filtra las búsquedas por proyecto.}{fig:anexo-persistencia}
 
 \begin{landscape}
 \thispagestyle{empty}

@@ -65,13 +65,13 @@ Las fuentes pueden cargarse como archivos o registrarse pegando texto con un tí
 
 \section{Segmentación e indexación incremental}
 
-\codigo{TextSegmentationService} recibe \codigo{source_kind} y aplica reglas acordes al contenido: correo, entrevista, conversación, notas o documento general. Si una unidad natural excede el tamaño máximo, utiliza ventanas con solapamiento. Cada fragmento conserva un ID generado y la referencia a su fuente.
+La clase de segmentación \codigo{TextSegmentationService} elige las reglas mediante el parámetro \codigo{source_kind}, que indica el tipo de fuente (correo, entrevista, conversación, notas o documento general), no la extensión del archivo. Si una unidad natural excede el tamaño máximo, utiliza ventanas con solapamiento. Cada fragmento conserva un identificador y la referencia a su fuente.
 
-\codigo{ChromaProjectVectorStore} calcula embeddings locales y realiza \emph{upsert} o eliminación selectiva. De esta forma, una nueva fuente no obliga a recalcular todo el proyecto. La colección incluye una huella del modelo y de los prefijos de consulta/pasaje; si cambia el espacio vectorial se utiliza una colección compatible y se evita mezclar dimensiones.
+El componente de indexación vectorial \codigo{ChromaProjectVectorStore} solicita los vectores al proveedor local de \emph{embeddings} y los guarda en ChromaDB. Inserta, actualiza o elimina solo los vectores afectados, sin recalcular todo el proyecto. Una huella del modelo y de los prefijos de consulta y pasaje identifica la colección compatible y evita mezclar vectores de configuraciones distintas.
 
 \section{Etapa de definición}
 
-\codigo{ProjectDefinitionAgent} evita asumir que la información importante se encuentra en los primeros fragmentos. Divide el corpus completo en lotes configurables de 18\,000 caracteres y utiliza hasta tres trabajadores para analizarlos en paralelo. Cada lote completado se almacena como punto de control junto con una huella de su contenido. Después consolida localmente las coincidencias textuales por dimensión, reúne sus citas y conserva por separado las formulaciones distintas. Con esa entrada construye un perfil provisional y formula preguntas para dimensiones ausentes o de baja confianza, contradicciones y decisiones relevantes. Si falla la síntesis final, el siguiente intento reutiliza los lotes cuya huella no cambió y repite únicamente la operación pendiente.
+El agente de definición \codigo{ProjectDefinitionAgent} prepara un perfil provisional del proyecto y formula preguntas para aclarar vacíos, contradicciones y decisiones pendientes. Analiza el corpus completo en lotes configurables de 18\,000 caracteres, hasta tres en paralelo. Guarda como punto de control cada lote completado junto con una huella de su contenido. Después, reúne las coincidencias textuales y sus citas por dimensión, conservando por separado las formulaciones distintas. Si falla la síntesis final, el siguiente intento reutiliza los lotes cuya huella no cambió y repite únicamente la operación pendiente.
 
 Al confirmar la definición, la API guarda las respuestas en SQLite y las indexa como fragmentos \codigo{USR-DEF-*}. Los campos de definición admiten hasta 20\,000 caracteres. Cambiar una fuente invalida la confirmación. Si ya existen resultados, Angular advierte antes de reiniciar la generación y la API exige \codigo{reset_generation}: se conservan fuentes y respuestas, pero se eliminan los artefactos, versiones, observaciones y ejecuciones de generación anteriores.
 
@@ -81,7 +81,7 @@ La Figura~\ref{fig:reqlab-definicion} muestra cómo se documentó una aclaració
 
 \begin{figure}[H]
   \centering
-  \caption[Aclaración y confirmación de la definición en SIGSAT]{Aclaración y confirmación de la definición en SIGSAT. Arriba se muestran la pregunta sobre las pausas, el inicio de la respuesta confirmada y sus citas documentales. Abajo se indica que la definición ya fue confirmada.}
+  \caption[Definición del proyecto SIGSAT en ReqLab: aclaración y confirmación]{Definición del proyecto SIGSAT en ReqLab: aclaración y confirmación. Arriba se muestran la pregunta sobre las pausas, el inicio de la respuesta y sus citas documentales. Abajo se indica que la definición ya fue confirmada.}
   \label{fig:reqlab-definicion}
   \includegraphics[width=\linewidth]{reqlab-definicion-formulario.png}\par\smallskip
   \includegraphics[width=\linewidth]{reqlab-definicion-confirmada.png}
@@ -90,7 +90,7 @@ La Figura~\ref{fig:reqlab-definicion} muestra cómo se documentó una aclaració
 
 \section{Recuperación híbrida}
 
-\codigo{HybridRetrievalAgent} combina una lista léxica TF--IDF con una lista semántica obtenida desde ChromaDB. Los resultados se fusionan mediante RRF y pesos configurables. El soporte de prefijos distintos para consultas y pasajes permite utilizar correctamente familias de embeddings que requieren esa convención. Cuando el reranker está habilitado, la configuración del proyecto selecciona el \emph{cross-encoder} multilingüe local o Jev vía OpenRouter antes de limitar el contexto. La selección se conserva en SQLite y se incluye en la instantánea experimental.
+El componente de recuperación híbrida \codigo{HybridRetrievalAgent} combina una lista léxica TF--IDF con una lista semántica obtenida desde ChromaDB. Los resultados se fusionan mediante RRF y pesos configurables. El soporte de prefijos distintos para consultas y pasajes permite utilizar correctamente familias de embeddings que requieren esa convención. Cuando el reranker está habilitado, la configuración del proyecto selecciona el \emph{cross-encoder} multilingüe local o Jev vía OpenRouter antes de limitar el contexto. La selección se conserva en SQLite y se incluye en la instantánea experimental.
 
 El reranker Jev registra todos los candidatos considerados, su posición y puntuación RRF, las probabilidades de relevancia y evidencia útil, el promedio aplicado, la posición final y la selección. También conserva modelo solicitado y servido, proveedor, intentos, tokens, costo informado y latencia. Los errores 429 y 5xx se reintentan de forma acotada; si el servicio falla no se sustituye silenciosamente por el modelo local.
 
@@ -98,7 +98,7 @@ Cada contrato define una consulta orientada a su tipo de artefacto. La consulta 
 
 \section{Generación multiagente}
 
-El servicio ejecuta tres instancias de \codigo{SpecializedGenerationAgent} en secuencia: RF, RNF y HU. Cada una recibe un contrato con identificador, tarea, reglas y consulta de recuperación. Los artefactos consolidados en pasos anteriores se añaden como contexto para reducir aislamiento y favorecer relaciones, pero el \emph{prompt} prohíbe convertirlos en \codigo{source_fragments}. Al completar cada tipo, el servicio persiste sus artefactos, recuperación y telemetría como punto de control. Una ejecución interrumpida puede continuar desde el primer agente pendiente y reutiliza los límites y la configuración de la corrida original.
+El servicio ejecuta en secuencia tres agentes de generación, uno por cada tipo de artefacto: RF, RNF y HU. Los tres utilizan la clase \codigo{SpecializedGenerationAgent} con un contrato propio que indica identificador, tarea, reglas y consulta de recuperación. Los artefactos ya consolidados sirven de contexto para establecer relaciones; las instrucciones impiden citarlos como evidencia en \codigo{source_fragments}. Al completar cada tipo, el servicio guarda como punto de control los artefactos, el registro de recuperación y la telemetría. Una ejecución interrumpida puede continuar desde el primer agente pendiente con los límites y la configuración originales.
 
 El módulo \codigo{generation_budget.py} calcula los intervalos por tipo. Angular obtiene las recomendaciones con una petición GET y envía a la API los tres máximos elegidos. El campo \codigo{limit_per_type} se conserva para clientes anteriores. Al finalizar, la pantalla distingue el máximo solicitado de la cantidad efectivamente producida. Ambas cifras quedan disponibles para interpretar la corrida.
 
@@ -108,17 +108,17 @@ Los modelos Pydantic comprueban el contrato específico del tipo de artefacto (T
 
 La secuencia de generación facilita compartir contexto, pero también puede propagar una interpretación errónea de RF hacia RNF o HU. La separación entre contexto generado y fragmentos citables limita la confusión de procedencia, sin eliminar ese riesgo. Su inspección semántica corresponde a la revisión humana y al análisis de errores del experimento.
 
-\codigo{TraceabilityConsistencyAgent} verifica citas y relaciones, conformidad EARS de RF, criterios de verificación, completitud de medición de RNF, procedencia de prioridad, conformidad de HU, indicios de clasificación y duplicación. Los posibles duplicados se separan entre pares del mismo tipo y pares cruzados. Cada observación se asocia con los artefactos correspondientes y la interfaz la presenta como alerta, no como corrección automática.
+El validador de trazabilidad y consistencia \codigo{TraceabilityConsistencyAgent} comprueba las citas y relaciones, el uso de EARS en los RF, los criterios de verificación, los campos de medición de los RNF, la procedencia de la prioridad y la estructura de las HU. También señala posibles errores de clasificación y duplicados, distinguiendo los pares del mismo tipo de los pares de tipos distintos. La interfaz muestra estas observaciones como alertas, sin corregir automáticamente los artefactos.
 
-Cada observación enlaza con el artefacto afectado. La edición manual crea una versión; \codigo{RevisionAgent}, en cambio, guarda una propuesta separada hasta que el usuario la acepta. Una reclasificación también versiona las relaciones afectadas y desencadena una nueva validación.
+Cada observación enlaza con el artefacto afectado. La edición manual crea una versión. En la revisión asistida, \codigo{RevisionAgent} propone un cambio y ReqLab lo guarda sin aplicarlo hasta que el usuario lo acepta. Una reclasificación también versiona las relaciones afectadas y desencadena una nueva validación.
 
 El gestor de prioridades y la edición individual registran la misma procedencia humana. La aprobación masiva exige confirmación y no elimina el historial de observaciones.
 
-El piloto opcional de validación semántica envía a Jev el artefacto y sus fragmentos citados, y almacena un informe independiente sobre el respaldo de las citas. En modo \emph{shadow}, el informe no cambia el contenido, la clasificación ni el estado del artefacto. En T1 esta validación estuvo desactivada: Jev solo reordenó los candidatos recuperados. El juez LLM de OE4 evaluó después las salidas conservadas y no intervino en su generación.
+El piloto de validación semántica envía a Jev el artefacto y sus citas para registrar un informe separado, sin cambios en la ficha. En T1, Jev solo reordenó los candidatos recuperados. El juez LLM de OE4 intervino después de la generación, al evaluar las salidas conservadas.
 
 El módulo \codigo{exporters.py} genera las salidas JSON y DOCX a partir de los artefactos y enlaces persistidos; el formato documental se especifica en el Capítulo~\ref{cap:proceso}.
 
-La Figura~\ref{fig:reqlab-trazabilidad} muestra cómo se abre un fragmento desde la matriz de trazabilidad. El Anexo~\ref{anexo:capturas-prototipo} incluye las vistas de fuentes, generación y exportación de SIGSAT.
+La Figura~\ref{fig:reqlab-trazabilidad} muestra el acceso a un fragmento desde la matriz. El Anexo~\ref{anexo:capturas-prototipo} reúne las demás capturas de SIGSAT.
 
 \begin{figure}[H]
   \centering
@@ -135,7 +135,7 @@ La Figura~\ref{fig:reqlab-trazabilidad} muestra cómo se abre un fragmento desde
 
 \section{Observabilidad y reproducibilidad}
 
-Los agentes y el orquestador registran inicio, fin, estado y error. La ejecución guarda la configuración descrita en el Capítulo~\ref{cap:proceso}, la latencia, los intentos y los tokens reportados. La interfaz desglosa el consumo por etapa y marca los tokens no informados como no disponibles, no como cero. La telemetría sirve para examinar el costo y la ejecución, no para medir la calidad de los artefactos.
+Los agentes y el orquestador registran inicio, fin, estado y error. La ejecución conserva la configuración, la latencia, los intentos y los tokens informados (Capítulo~\ref{cap:proceso}). La interfaz desglosa el consumo por etapa y distingue los datos no disponibles de los ceros. Esta telemetría permite examinar la ejecución y sus costos, no la calidad de los artefactos.
 
 \section{Pruebas y aceptación funcional}
 

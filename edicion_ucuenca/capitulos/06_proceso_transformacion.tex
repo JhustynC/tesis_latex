@@ -34,6 +34,8 @@ La extracción convierte el contenedor en texto y rechaza formatos no admitidos,
 
 Inmediatamente después se ejecutan la segmentación y la indexación descritas como etapa 1. La definición interactiva opera sobre ese catálogo completo de fragmentos; por tanto, nunca precede a la segmentación ni supone que la información relevante se encuentra en los primeros documentos.
 
+\FloatBarrier
+\reservarEspacio{6\baselineskip}
 \subsection{Definición interactiva}
 
 El agente de definición recorre todos los fragmentos documentales. Para no enviar el corpus completo en una sola solicitud, agrupa los fragmentos en lotes de hasta 18\,000 caracteres y procesa hasta tres lotes en paralelo. Cada lote produce hallazgos e incertidumbres clasificados por dimensión y acompañados por sus identificadores de evidencia.
@@ -148,7 +150,7 @@ El usuario puede editar o reclasificar un artefacto, o solicitar una propuesta s
 
 La aprobación conjunta requiere confirmación. Cambiar una prioridad, de forma individual o masiva, registra una decisión humana; aprobar no equivale a resolver las observaciones.
 
-De manera opcional, Jev puede ejecutar una validación semántica separada sobre el respaldo de las citas. Opera exclusivamente en modo \emph{shadow}: clasifica el respaldo y conserva su auditoría, pero no edita, aprueba, rechaza ni reclasifica artefactos. Una modificación posterior del artefacto o de su evidencia marca el informe como obsoleto. Este piloto no sustituye la validación determinista ni el juicio experto del experimento.
+Como control opcional, Jev informa sobre el respaldo de las citas en modo observacional, sin intervenir en la revisión. Si cambia el artefacto o su evidencia, el informe se marca como obsoleto. El piloto no sustituye los controles por reglas ni el juicio experto.
 
 La exportación produce JSON para análisis y DOCX para lectura. El DOCX presenta cada artefacto en una ficha tabular propia de su tipo y permite contrastar sus citas mediante una matriz con la fuente y el extracto correspondiente. Los datos sin sustento quedan pendientes.
 
@@ -195,12 +197,10 @@ El proceso conserva el documento y sus fragmentos, las decisiones confirmadas, l
 
 \section{Medidas de verificación}
 
-Las medidas comprueban la cobertura de segmentación, la recuperación y los controles sobre las salidas. La Tabla~\ref{tab:medidas-proceso} especifica sus unidades, denominadores y reglas de cálculo.
-
-Los porcentajes son criterios de aceptación de esta investigación. Las normas orientan cómo definir y comunicar medidas, pero no establecen esos umbrales de forma universal.
+La Tabla~\ref{tab:medidas-proceso} define las unidades, denominadores y cálculos para verificar la segmentación, la recuperación y los controles de salida. Las normas orientan la definición y comunicación de las medidas; sus umbrales son criterios propios de esta investigación. Si el denominador está vacío, el resultado no aplica o no puede calcularse.
 
 Para concretar el denominador del registro de configuración se definió retrospectivamente una lista de 26 campos: cinco del LLM (modelo, URL, modo de razonamiento, límite de salida y temperatura), tres de embeddings (modelo y dos prefijos), tres de reranking (habilitación, proveedor y modelo), cuatro de recuperación (método, \(top\_k\) y dos pesos), dos de segmentación (tamaño y solapamiento), tres de definición (límite del lote, trabajadores y máximo de preguntas), dos umbrales de consistencia, la versión común de instrucciones y tres presupuestos de generación. Esta medida inspecciona parámetros funcionales seleccionados; no acredita repetición exacta del resultado ni mide rendimiento del equipo. Su valor se reporta en la Tabla~\ref{tab:medidas-oe2-observadas}.
 
 \section{Verificación del objetivo específico 2}
 
-El objetivo 2 se considera desarrollado cuando sus seis etapas disponen de propósito, entrada, operación, salida, control y medida; se especifica el tratamiento de errores; la definición previa y revisión posterior tienen límites claros; y los contratos permiten seguir la procedencia. La Tabla~\ref{tab:verificacion-oe2} presenta la revisión técnica de suficiencia y continuidad. La directora emitió un dictamen académico favorable y sugirió vincular las medidas con cada etapa para facilitar su consulta. Las medidas de la ejecución conservada ilustran la aplicación del proceso, sin sustituir la revisión de la especificación, la aceptación del prototipo ni la evaluación semántica de OE4. Un denominador vacío se reporta como no aplicable o no calculable, nunca como cumplimiento automático.
+La revisión de OE2 verifica el propósito, la entrada, la operación, la salida, el control y la medida de cada etapa, así como el tratamiento de errores, los límites de la definición y la revisión, y la trazabilidad de los contratos (Tabla~\ref{tab:verificacion-oe2}). El dictamen académico fue favorable y sugirió vincular cada etapa con sus medidas. Los valores de la ejecución conservada ilustran la aplicación del proceso; no sustituyen la revisión del diseño, la aceptación funcional ni la evaluación semántica de OE4.
