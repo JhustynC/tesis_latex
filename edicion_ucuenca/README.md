@@ -2,6 +2,8 @@
 
 Esta carpeta contiene una copia de trabajo independiente del manuscrito con formato UCuenca. El punto de entrada es **main.tex**. Los capítulos originales y su PDF permanecen fuera de esta carpeta. Desde ahora, aplicar a esta edición las correcciones destinadas al depósito, evitando editar las dos copias en paralelo.
 
+> **Nota de estado (16-dic-2026).** Esta edición corresponde a la rama `revision/tutora-2026-12-04` (commit de manuscrito `be7adc0`). Las menciones a `main` en las secciones históricas describen revisiones anteriores y no indican la rama de trabajo actual.
+
 Para continuar en otra computadora, empieza por la [guía de continuidad](../CONTINUIDAD_TESIS.md). La [guía de lectura y defensa](../GUIA_LECTURA_DEFENSA.md) indica qué leer primero y cómo localizar las decisiones y evidencias de cada objetivo.
 
 ## Compilar el PDF

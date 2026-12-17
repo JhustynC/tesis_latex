@@ -1,10 +1,14 @@
 # Continuidad de la tesis ReqLab
 
-**Actualizado el 5 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y los pasos para el envío de UIC2 y el depósito.
+**Actualizado el 5 de diciembre de 2026. Nota de estado añadida el 16 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y los pasos para el envío de UIC2 y el depósito.
+
+> **Estado de la rama (16-dic-2026).** La versión vigente del manuscrito está en `revision/tutora-2026-12-04`, en el commit de manuscrito `be7adc0`. El árbol quedó limpio y sincronizado con `origin` tras incorporar el último ajuste de redacción en `edicion_ucuenca/capitulos/09_conclusiones.tex`. El PDF recompilado desde ese commit tiene 92 páginas y el mismo texto que `output/pdf/Trabajo de Titulación - última revisión.pdf`; el archivo original no se modificó.
+
+> **Variante de título no oficial.** En esta copia local, `edicion_ucuenca/build/variante-titulo-2026-12-08/` y `output/pdf/Trabajo de Titulación - título actualizado.pdf` contienen una prueba de portada con un título reformulado. No está versionada, no es la versión vigente y no modifica el título de `edicion_ucuenca/datos_tesis.tex`.
 
 ## Retomar desde otra computadora
 
-1. La edición de revisión está en `revision/tutora-2026-12-04`, separada de `main`. En el clon de `tesis_latex`, comprueba el estado con `git status --short --branch`; con el árbol limpio, ejecuta `git fetch origin` y `git switch revision/tutora-2026-12-04`. Si la rama ya existía localmente, con esa rama activa basta `git pull --ff-only`: solo sincroniza si no necesita fusionar cambios divergentes.
+1. La edición de revisión está en `revision/tutora-2026-12-04`, separada de `main`. No trabajes sobre `main`: conserva la edición anterior del 3 de diciembre. En el clon de `tesis_latex`, comprueba el estado con `git status --short --branch`; con el árbol limpio, ejecuta `git fetch origin` y `git switch revision/tutora-2026-12-04`. Si la rama ya existía localmente, con esa rama activa basta `git pull --ff-only`: solo sincroniza si no necesita fusionar cambios divergentes.
 2. Trabaja en [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex) y sigue las [instrucciones de compilación](edicion_ucuenca/README.md). El PDF se genera localmente en `edicion_ucuenca/build/main.pdf` tras estabilizar los índices y las referencias.
 3. Para continuar en otro chat, comparte esta guía y las [propuestas de figuras y redacción](figuras_revision/resultados_oe4/README.md). Para retomar el juez LLM, consulta los capítulos 3, 4, 8 y 9 y el Anexo A. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) reúne los recorridos, las decisiones y sus evidencias.
 4. El prototipo se desarrolla en la rama `integration/jev-rag-agents` del [repositorio ReqLab](https://github.com/JhustynC/reqlab). La revisión editorial se apoya en las salidas conservadas de T1.
