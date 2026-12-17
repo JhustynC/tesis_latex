@@ -2,6 +2,22 @@
 
 Esta guía es para tu revisión personal. El documento que se entrega es el PDF institucional ([cómo compilarlo](edicion_ucuenca/README.md#compilar-el-pdf)); conserva la numeración de secciones y tablas como referencia si cambia la paginación. No envíes con el PDF las evaluaciones originales, la clave de correspondencia ni los informes identificativos de los revisores.
 
+## Ensayar la defensa
+
+Abre la [presentación Cobalt Grid](defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.html) en un navegador. Usa las flechas para avanzar y retroceder, **N** para abrir el guion, **I** para el índice y **F** para pantalla completa. El [grafo de temas](defensa_reqlab/Grafo-Temas-Defensa-ReqLab-UIC2.html) enlaza a momentos concretos del recorrido. Guarda ambos HTML en la misma carpeta.
+
+| Tiempo previsto | Diapositivas | Qué explicar |
+| --- | --- | --- |
+| 00:00–05:45 | 1–6 | Abrir con la regla de pausas, formular el problema y adelantar los resultados que se van a sostener. |
+| 05:45–15:15 | 7–13 | Pasar de la brecha y el corpus SIGSAT a la definición, la recuperación, la coordinación de agentes y las citas. |
+| 15:15–20:45 | 14–17 | Recorrer ReqLab, explicar la corrección AT15 y mostrar la evidencia de OE1–OE3. |
+| 20:45–34:40 | 18–27 | Comparar M0 y T1. Distinguir volumen, citas localizables y valoración del contenido. Mostrar las omisiones y los límites. |
+| 34:40–37:30 | 28–30 | Cerrar el aporte observado en SIGSAT y volver al ejemplo que abrió la defensa. |
+
+- **Arquitectura (12, 1:35).** Recorre el diagrama desde la confirmación humana hasta el control por reglas y la revisión asistida. El orquestador entrega evidencia a cada generador y reutiliza como contexto las fichas previas que corresponden. Destaca los seis roles lógicos y los nueve contratos. Para ampliar el detalle, abre los anexos 32 y 33 o consulta las Figuras 5.1 y 5.2 y el Anexo B del manuscrito.
+- **Demo (15, 1:30).** Usa la flecha derecha para pasar por las fuentes, la interpretación, la aclaración, la generación, la revisión y la apertura de la cita antes de mostrar la exportación. Una pulsación más tras la exportación abre la diapositiva 16. La demo presenta registros conservados de SIGSAT. El capítulo 6 documenta las seis etapas del proceso de OE2.
+- **Preguntas (31–41).** Abre el índice con **I** para saltar al anexo que corresponda. Los controles formales se detallan en el 34 y el esfuerzo en el 40. Para explicar la diferencia entre el corpus previsto y el realizado, consulta la Tabla 4.2 del manuscrito.
+
 ## Orden de lectura para dos días
 
 1. **Primera vuelta (90–120 min): introducción, conclusiones y capítulo 8.** Lee primero la pregunta, los objetivos y el alcance (cap. 1); luego las conclusiones y la Tabla 9.1. Regresa a las Tablas 8.1–8.7 para comprobar cómo se obtuvo cada número y qué límite tiene. Tapa la columna de resultados e intenta explicar quién midió cada cosa, cuál fue el denominador y qué se puede concluir.

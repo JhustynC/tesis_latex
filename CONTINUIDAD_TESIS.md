@@ -1,6 +1,6 @@
 # Continuidad de la tesis ReqLab
 
-**Actualizado el 5 de diciembre de 2026. Nota de estado añadida el 16 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y los pasos para el envío de UIC2 y el depósito.
+**Actualizado el 17 de diciembre de 2026 para la defensa UIC2.** Esta guía reúne el estado del manuscrito, el material de defensa, la evidencia del estudio y los pasos para el envío y el depósito.
 
 > **Estado de la rama (16-dic-2026).** La versión vigente del manuscrito está en `revision/tutora-2026-12-04`, en el commit de manuscrito `be7adc0`. El árbol quedó limpio y sincronizado con `origin` tras incorporar el último ajuste de redacción en `edicion_ucuenca/capitulos/09_conclusiones.tex`. El PDF recompilado desde ese commit tiene 92 páginas y el mismo texto que `output/pdf/Trabajo de Titulación - última revisión.pdf`; el archivo original no se modificó.
 
@@ -12,6 +12,13 @@
 2. Trabaja en [edicion_ucuenca/main.tex](edicion_ucuenca/main.tex) y sigue las [instrucciones de compilación](edicion_ucuenca/README.md). El PDF se genera localmente en `edicion_ucuenca/build/main.pdf` tras estabilizar los índices y las referencias.
 3. Para continuar en otro chat, comparte esta guía y las [propuestas de figuras y redacción](figuras_revision/resultados_oe4/README.md). Para retomar el juez LLM, consulta los capítulos 3, 4, 8 y 9 y el Anexo A. Para OE1 y OE2, consulta los capítulos 5 y 6 y las matrices del Anexo D. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) reúne los recorridos, las decisiones y sus evidencias.
 4. El prototipo se desarrolla en la rama `integration/jev-rag-agents` del [repositorio ReqLab](https://github.com/JhustynC/reqlab). La revisión editorial se apoya en las salidas conservadas de T1.
+
+## Material vigente de la defensa
+
+- La [presentación Cobalt Grid](defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.html) es la copia versionada. Ábrela en el navegador junto al [grafo de temas](defensa_reqlab/Grafo-Temas-Defensa-ReqLab-UIC2.html). Ambos archivos se pueden usar localmente sin conexión. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) recoge los tiempos y las teclas.
+- La **diapositiva 12** explica cómo se coordinan los seis roles lógicos, dónde intervienen la persona analista y los servicios compartidos, y qué función cumplen los nueve contratos tipados. Las flechas desde el orquestador indican las entregas a cada generador. Los anexos 32 y 33 contienen el detalle de roles y contratos.
+- La **diapositiva 15** recorre la interfaz de ReqLab en 90 segundos sobre datos conservados de SIGSAT. La 16 explica la corrección posterior de AT15 y la 17 distingue las seis etapas metodológicas de las cinco pantallas de la demo. Las diapositivas 19–28 enlazan el diseño de la comparación, las valoraciones y los contraejemplos de reapertura y pausas.
+- El guion destina **37:30** a las diapositivas 1–30. Las 31–41 son de consulta para preguntas. El comparativo del corpus se consulta en la Tabla 4.2 del manuscrito. Las cifras de esfuerzo quedan en el anexo 40 de la presentación.
 
 ## Versión candidata a envío
 

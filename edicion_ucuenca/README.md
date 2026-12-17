@@ -6,6 +6,8 @@ Esta carpeta contiene una copia de trabajo independiente del manuscrito con form
 
 Para continuar en otra computadora, empieza por la [guía de continuidad](../CONTINUIDAD_TESIS.md). La [guía de lectura y defensa](../GUIA_LECTURA_DEFENSA.md) indica qué leer primero y cómo localizar las decisiones y evidencias de cada objetivo.
 
+La [presentación de la defensa UIC2](../defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.html) se mantiene como HTML en el repositorio. Su diagrama de coordinación adapta las vistas del capítulo 5 y del Anexo B para la exposición. Los pies de las diapositivas remiten a la edición institucional.
+
 ## Compilar el PDF
 
 Ejecutar en esta carpeta, con XeLaTeX, xdvipdfmx y la fuente Arial disponibles. La compilación se hace en una carpeta nueva bajo **build/** para que no recoja índices o referencias de un intento anterior. No usa Perl:
