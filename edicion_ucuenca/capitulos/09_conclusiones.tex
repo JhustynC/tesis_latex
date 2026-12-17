@@ -45,10 +45,12 @@ En el caso estudiado, ReqLab ofreció un punto de partida revisable para pasar d
 
 \textbf{Experimentales.} Con una sola ejecución de T1, que alcanzó el límite de RF, no se estimó la variación entre corridas ni el efecto del límite sobre la cobertura. Las dos devoluciones completas registraron M0 antes de T1 como orden recibido. El acuerdo varió por criterio (Tabla~\ref{tab:oe4-acuerdo}); no se descartan efectos de orden o fatiga.
 
-\textbf{Tecnológicas.} No se aisló el aporte del \emph{reranking}. La generación secuencial puede propagar errores. El uso con documentos confidenciales exige revisar qué consultas y pasajes se envían a servicios externos y aplicar controles de minimización.
+\textbf{Tecnológicas.} No se aisló el aporte del \emph{reranking} y la generación secuencial puede propagar errores. Los servicios externos pueden recibir consultas y fragmentos con datos personales.
 
 \section{Trabajo futuro}
 
-Conviene repetir la comparación en distintos dominios y realizar varias ejecuciones por caso. Un inventario validado por expertos antes de calificar las salidas ayudaría a identificar omisiones y estudiar el efecto del límite de RF. Se propone comparar con un agente único con RAG y aislar el aporte de la recuperación, el \emph{reranking} y la validación semántica.
+Conviene replicar la comparación en otros dominios, con varias ejecuciones por caso. Un inventario de necesidades validado antes de puntuar las salidas permitiría detectar omisiones y estudiar el límite de RF. También se propone comparar con un agente único con RAG y aislar el aporte de la recuperación, el \emph{reranking} y la validación semántica.
 
-Una evaluación posterior debería incorporar más revisores, equilibrar el orden de lectura y medir por separado la preparación, la producción y la revisión con el mismo criterio para M0 y T1. Antes de usar fuentes reales, habría que validar los controles de protección de datos.
+Una evaluación posterior debería sumar revisores, equilibrar el orden de lectura y medir por separado la preparación, la producción y la revisión con el mismo criterio para M0 y T1.
+
+Para trabajar con fuentes de proyectos reales, se propone anonimizar o seudonimizar los datos personales de forma local antes de enviar consultas o fragmentos a terceros. Habría que evaluar el riesgo residual de identificación y el efecto sobre la recuperación y la trazabilidad.
