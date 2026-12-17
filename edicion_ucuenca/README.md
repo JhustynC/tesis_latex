@@ -1,5 +1,7 @@
 # Edición institucional en LaTeX
 
+> **Aviso (16-dic-2026): documento histórico de `main` (3-dic-2026).** La edición vigente y sus instrucciones de compilación están en la rama `revision/tutora-2026-12-04`.
+
 Esta carpeta contiene una copia de trabajo independiente del manuscrito con formato UCuenca. El punto de entrada es **main.tex**. Los capítulos originales y su PDF permanecen fuera de esta carpeta. Desde ahora, aplicar a esta edición las correcciones destinadas al depósito, evitando editar las dos copias en paralelo.
 
 Para continuar en otra computadora, empieza por la [guía de continuidad](../CONTINUIDAD_TESIS.md). La [guía de lectura y defensa](../GUIA_LECTURA_DEFENSA.md) indica qué leer primero y cómo localizar las decisiones y evidencias de cada objetivo.

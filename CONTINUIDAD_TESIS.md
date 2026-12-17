@@ -1,5 +1,7 @@
 # Continuidad de la tesis ReqLab
 
+> **Aviso (16-dic-2026): documento histórico de `main`.** Describe la versión del 3 de diciembre de 2026. La versión vigente está en la rama `revision/tutora-2026-12-04`; usa la `CONTINUIDAD_TESIS.md` de esa rama. Las instrucciones siguientes no deben seguirse para continuar el manuscrito actual.
+
 **Actualizado el 3 de diciembre de 2026.** Esta guía reúne el estado del manuscrito, la evidencia del estudio y las comprobaciones pendientes para el depósito.
 
 ## Retomar desde otra computadora
