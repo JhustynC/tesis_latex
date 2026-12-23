@@ -1,6 +1,6 @@
 # Contexto de la presentación de defensa de ReqLab
 
-Este archivo registra las decisiones de diseño y contenido para continuar la presentación desde otra computadora o en otra conversación con Codex. La [guía de lectura y defensa](../GUIA_LECTURA_DEFENSA.md) contiene el orden de ensayo, los tiempos por bloque y las referencias para responder preguntas.
+Este archivo registra las decisiones de diseño y contenido para continuar la presentación desde otra computadora o en otra conversación con Codex. La [guía de lectura y defensa](../GUIA_LECTURA_DEFENSA.md) contiene los tiempos y las referencias para responder preguntas. La [guía oral del grafo](GUIA_PRESENTACION_GRAFO.md) explica por qué se ordenaron así los temas y cómo exponerlos.
 
 ## Punto de partida
 

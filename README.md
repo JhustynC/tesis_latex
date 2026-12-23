@@ -15,6 +15,8 @@ La [presentación Cobalt Grid](defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.ht
 
 El [grafo de temas](defensa_reqlab/Grafo-Temas-Defensa-ReqLab-UIC2.html) enlaza a las diapositivas de la presentación. Para usar esos enlaces, conserva los dos HTML en la misma carpeta.
 
+La [guía oral del grafo](defensa_reqlab/GUIA_PRESENTACION_GRAFO.md) explica el propósito de cada rama y propone transiciones para el ensayo.
+
 El [contexto de la presentación](defensa_reqlab/CONTEXTO_PRESENTACION.md) registra el skill, el diseño, los cambios solicitados y los pasos para seguir editando desde otro equipo.
 
 Los PDF compilados se generan localmente. No subir formularios de evaluación, claves de correspondencia, datos reservados ni archivos temporales.

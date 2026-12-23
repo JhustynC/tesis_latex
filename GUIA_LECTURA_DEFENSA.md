@@ -8,6 +8,8 @@ Abre la [presentación Cobalt Grid](defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Gr
 
 Si vas a editar la presentación, consulta el [contexto de diseño y continuidad](defensa_reqlab/CONTEXTO_PRESENTACION.md).
 
+La [guía oral del grafo](defensa_reqlab/GUIA_PRESENTACION_GRAFO.md) explica el orden de las ramas, lo que sostiene cada subtema y cómo pasar de un bloque al siguiente.
+
 | Tiempo previsto | Diapositivas | Qué explicar |
 | --- | --- | --- |
 | 00:00–05:45 | 1–6 | Abrir con la regla de pausas, formular el problema y adelantar los resultados que se van a sostener. |
