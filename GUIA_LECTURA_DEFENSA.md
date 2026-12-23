@@ -6,6 +6,8 @@ Esta guía es para tu revisión personal. El documento que se entrega es el PDF 
 
 Abre la [presentación Cobalt Grid](defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.html) en un navegador. Usa las flechas para avanzar y retroceder, **N** para abrir el guion, **I** para el índice y **F** para pantalla completa. El [grafo de temas](defensa_reqlab/Grafo-Temas-Defensa-ReqLab-UIC2.html) enlaza a momentos concretos del recorrido. Guarda ambos HTML en la misma carpeta.
 
+Si vas a editar la presentación, consulta el [contexto de diseño y continuidad](defensa_reqlab/CONTEXTO_PRESENTACION.md).
+
 | Tiempo previsto | Diapositivas | Qué explicar |
 | --- | --- | --- |
 | 00:00–05:45 | 1–6 | Abrir con la regla de pausas, formular el problema y adelantar los resultados que se van a sostener. |

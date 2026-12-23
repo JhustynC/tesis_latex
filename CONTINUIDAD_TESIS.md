@@ -19,6 +19,7 @@
 - La **diapositiva 12** explica cómo se coordinan los seis roles lógicos, dónde intervienen la persona analista y los servicios compartidos, y qué función cumplen los nueve contratos tipados. Las flechas desde el orquestador indican las entregas a cada generador. Los anexos 32 y 33 contienen el detalle de roles y contratos.
 - La **diapositiva 15** recorre la interfaz de ReqLab en 90 segundos sobre datos conservados de SIGSAT. La 16 explica la corrección posterior de AT15 y la 17 distingue las seis etapas metodológicas de las cinco pantallas de la demo. Las diapositivas 19–28 enlazan el diseño de la comparación, las valoraciones y los contraejemplos de reapertura y pausas.
 - El guion destina **37:30** a las diapositivas 1–30. Las 31–41 son de consulta para preguntas. El comparativo del corpus se consulta en la Tabla 4.2 del manuscrito. Las cifras de esfuerzo quedan en el anexo 40 de la presentación.
+- Para seguir editando la defensa desde otra computadora, consulta el [contexto de la presentación](defensa_reqlab/CONTEXTO_PRESENTACION.md), con la paleta, los criterios de diseño y la ubicación del guion y de la demo en el HTML.
 
 ## Versión candidata a envío
 
