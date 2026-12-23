@@ -8,6 +8,8 @@ Para continuar en otra computadora, empieza por la [guía de continuidad](../CON
 
 La [presentación de la defensa UIC2](../defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.html) se mantiene como HTML en el repositorio. Su diagrama de coordinación adapta las vistas del capítulo 5 y del Anexo B para la exposición. Los pies de las diapositivas remiten a la edición institucional.
 
+Desde el [índice de materiales de defensa](../README.md#defensa-uic2) puedes abrir el grafo de temas, la guía oral para ensayar y el contexto de diseño para retomar la edición.
+
 ## Compilar el PDF
 
 Ejecutar en esta carpeta, con XeLaTeX, xdvipdfmx y la fuente Arial disponibles. La compilación se hace en una carpeta nueva bajo **build/** para que no recoja índices o referencias de un intento anterior. No usa Perl:

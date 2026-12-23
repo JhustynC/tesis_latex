@@ -2,7 +2,7 @@
 
 **Actualizado el 17 de diciembre de 2026 para la defensa UIC2.** Esta guía reúne el estado del manuscrito, el material de defensa, la evidencia del estudio y los pasos para el envío y el depósito.
 
-> **Estado de la rama (16-dic-2026).** La versión vigente del manuscrito está en `revision/tutora-2026-12-04`, en el commit de manuscrito `be7adc0`. El árbol quedó limpio y sincronizado con `origin` tras incorporar el último ajuste de redacción en `edicion_ucuenca/capitulos/09_conclusiones.tex`. El PDF recompilado desde ese commit tiene 92 páginas y el mismo texto que `output/pdf/Trabajo de Titulación - última revisión.pdf`; el archivo original no se modificó.
+> **Estado de la rama.** Para retomar la defensa, usa la punta de `revision/tutora-2026-12-04`, que reúne la presentación y sus guías. El último cambio del manuscrito es `be7adc0`, que ajustó `edicion_ucuenca/capitulos/09_conclusiones.tex`. El PDF recompilado desde ese commit tiene 92 páginas y el mismo texto que `output/pdf/Trabajo de Titulación - última revisión.pdf`.
 
 > **Variante de título no oficial.** En esta copia local, `edicion_ucuenca/build/variante-titulo-2026-12-08/` y `output/pdf/Trabajo de Titulación - título actualizado.pdf` contienen una prueba de portada con un título reformulado. No está versionada, no es la versión vigente y no modifica el título de `edicion_ucuenca/datos_tesis.tex`.
 
@@ -16,6 +16,7 @@
 ## Material vigente de la defensa
 
 - La [presentación Cobalt Grid](defensa_reqlab/Defensa-ReqLab-UIC2-Cobalt-Grid.html) es la copia versionada. Ábrela en el navegador junto al [grafo de temas](defensa_reqlab/Grafo-Temas-Defensa-ReqLab-UIC2.html). Ambos archivos se pueden usar localmente sin conexión. La [guía de lectura y defensa](GUIA_LECTURA_DEFENSA.md) recoge los tiempos y las teclas.
+- Para ensayar el hilo de la exposición, usa la [guía oral del grafo](defensa_reqlab/GUIA_PRESENTACION_GRAFO.md). Explica el orden de los bloques, cómo presentar sus once subtemas y cómo volver al ejemplo inicial en el cierre.
 - La **diapositiva 12** explica cómo se coordinan los seis roles lógicos, dónde intervienen la persona analista y los servicios compartidos, y qué función cumplen los nueve contratos tipados. Las flechas desde el orquestador indican las entregas a cada generador. Los anexos 32 y 33 contienen el detalle de roles y contratos.
 - La **diapositiva 15** recorre la interfaz de ReqLab en 90 segundos sobre datos conservados de SIGSAT. La 16 explica la corrección posterior de AT15 y la 17 distingue las seis etapas metodológicas de las cinco pantallas de la demo. Las diapositivas 19–28 enlazan el diseño de la comparación, las valoraciones y los contraejemplos de reapertura y pausas.
 - El guion destina **37:30** a las diapositivas 1–30. Las 31–41 son de consulta para preguntas. El comparativo del corpus se consulta en la Tabla 4.2 del manuscrito. Las cifras de esfuerzo quedan en el anexo 40 de la presentación.
