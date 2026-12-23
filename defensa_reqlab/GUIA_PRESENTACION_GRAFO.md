@@ -6,7 +6,7 @@ Usa esta guía junto al [grafo interactivo](Grafo-Temas-Defensa-ReqLab-UIC2.html
 
 La defensa abre con una pregunta concreta. **¿Cuándo se puede descontar una pausa del tiempo de atención?** Para responderla hay que localizar la regla, saber cómo llegó a la ficha y leer si la ficha conserva su sentido. Ese problema permite explicar la tesis a partir de una decisión que el público puede seguir de principio a fin.
 
-El nodo principal adelanta el mensaje que la exposición tiene que justificar. En SIGSAT, ReqLab produjo propuestas con evidencia consultable y los dos revisores asignaron a sus requisitos funcionales una mediana mayor de completitud que a los de la elaboración manual. Las dos afirmaciones requieren evidencias distintas. La primera se puede inspeccionar en el prototipo y en los controles de citas. La segunda depende del diseño de la comparación y de la valoración de los revisores.
+El nodo principal resume el aporte de la tesis. **La evaluación confirma que ReqLab generó propuestas de requisitos que el analista puede contrastar con la evidencia de origen.** La demo muestra cómo consultar esa evidencia. En la rama de resultados se explica qué observaron los revisores al evaluar las fichas.
 
 | Bloque | Pregunta que responde | Por qué va ahí |
 | --- | --- | --- |
